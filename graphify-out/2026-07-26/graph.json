@@ -11,7 +11,7 @@
       "_origin": "ast",
       "community": 19,
       "norm_label": "robots.ts",
-      "community_name": "Community 11",
+      "community_name": "robots.ts",
       "id": "app_robots"
     },
     {
@@ -22,7 +22,7 @@
       "_origin": "ast",
       "community": 19,
       "norm_label": "robots()",
-      "community_name": "Community 11",
+      "community_name": "robots.ts",
       "id": "app_robots_robots"
     },
     {
@@ -33,7 +33,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "sitemap.ts",
-      "community_name": "Community 12",
+      "community_name": "sitemap.ts",
       "id": "app_sitemap"
     },
     {
@@ -44,7 +44,7 @@
       "_origin": "ast",
       "community": 20,
       "norm_label": "sitemap()",
-      "community_name": "Community 12",
+      "community_name": "sitemap.ts",
       "id": "app_sitemap_sitemap"
     },
     {
@@ -55,7 +55,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "components.json",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components"
     },
     {
@@ -66,7 +66,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "$schema",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_schema"
     },
     {
@@ -77,7 +77,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "style",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_style"
     },
     {
@@ -88,7 +88,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "rsc",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_rsc"
     },
     {
@@ -99,7 +99,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "tsx",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tsx"
     },
     {
@@ -110,7 +110,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "tailwind",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind"
     },
     {
@@ -121,7 +121,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "config",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind_config"
     },
     {
@@ -132,7 +132,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "css",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind_css"
     },
     {
@@ -143,7 +143,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "basecolor",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind_basecolor"
     },
     {
@@ -154,7 +154,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "cssvariables",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind_cssvariables"
     },
     {
@@ -165,7 +165,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "prefix",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_tailwind_prefix"
     },
     {
@@ -176,7 +176,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "aliases",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases"
     },
     {
@@ -187,7 +187,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "components",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases_components"
     },
     {
@@ -198,7 +198,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "utils",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases_utils"
     },
     {
@@ -209,7 +209,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "ui",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases_ui"
     },
     {
@@ -220,7 +220,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "lib",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases_lib"
     },
     {
@@ -231,7 +231,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "hooks",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_aliases_hooks"
     },
     {
@@ -242,7 +242,7 @@
       "_origin": "ast",
       "community": 3,
       "norm_label": "iconlibrary",
-      "community_name": "Community 4",
+      "community_name": "components.json",
       "id": "components_iconlibrary"
     },
     {
@@ -341,7 +341,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "preloader.tsx",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "components_shared_preloader"
     },
     {
@@ -352,7 +352,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "preloader()",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "components_shared_preloader_preloader"
     },
     {
@@ -418,7 +418,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "button.tsx",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_button"
     },
     {
@@ -429,7 +429,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "buttonvariants",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_button_buttonvariants"
     },
     {
@@ -440,7 +440,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "buttonprops",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_button_buttonprops"
     },
     {
@@ -451,7 +451,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "button",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_button_button"
     },
     {
@@ -495,7 +495,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "input.tsx",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_input"
     },
     {
@@ -506,7 +506,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "input",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_input_input"
     },
     {
@@ -517,7 +517,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "red-banner-heading.tsx",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_red_banner_heading"
     },
     {
@@ -528,7 +528,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "redbannerheadingprops",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_red_banner_heading_redbannerheadingprops"
     },
     {
@@ -539,7 +539,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "redbannerheading()",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_red_banner_heading_redbannerheading"
     },
     {
@@ -583,7 +583,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "textarea.tsx",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_textarea"
     },
     {
@@ -594,7 +594,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "textarea",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "components_ui_textarea_textarea"
     },
     {
@@ -704,7 +704,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "dependencies",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies"
     },
     {
@@ -715,7 +715,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "@radix-ui/react-slot",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_radix_ui_react_slot"
     },
     {
@@ -726,7 +726,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "@radix-ui/react-slot",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "radix_ui_react_slot"
     },
     {
@@ -737,7 +737,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "@studio-freight/lenis",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_studio_freight_lenis"
     },
     {
@@ -748,7 +748,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "@studio-freight/lenis",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "studio_freight_lenis"
     },
     {
@@ -759,7 +759,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "class-variance-authority",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_class_variance_authority"
     },
     {
@@ -770,7 +770,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "class-variance-authority",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "class_variance_authority"
     },
     {
@@ -781,7 +781,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "clsx",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_clsx"
     },
     {
@@ -792,7 +792,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "clsx",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "clsx"
     },
     {
@@ -803,7 +803,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "framer-motion",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_framer_motion"
     },
     {
@@ -814,7 +814,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "framer-motion",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "framer_motion"
     },
     {
@@ -825,7 +825,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "lucide-react",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_lucide_react"
     },
     {
@@ -836,7 +836,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "lucide-react",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "lucide_react"
     },
     {
@@ -847,7 +847,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "next",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_next"
     },
     {
@@ -858,7 +858,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "next",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "next"
     },
     {
@@ -869,7 +869,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "react",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_react"
     },
     {
@@ -880,7 +880,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "react",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "react"
     },
     {
@@ -891,7 +891,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "react-dom",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_react_dom"
     },
     {
@@ -902,7 +902,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "react-dom",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "react_dom"
     },
     {
@@ -913,7 +913,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "swiper",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_swiper"
     },
     {
@@ -924,7 +924,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "swiper",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "swiper"
     },
     {
@@ -935,7 +935,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "tailwind-merge",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "package_dependencies_tailwind_merge"
     },
     {
@@ -946,7 +946,7 @@
       "_origin": "ast",
       "community": 0,
       "norm_label": "tailwind-merge",
-      "community_name": "Community 1",
+      "community_name": "dependencies",
       "id": "tailwind_merge"
     },
     {
@@ -957,7 +957,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "devdependencies",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies"
     },
     {
@@ -968,7 +968,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/node",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_types_node"
     },
     {
@@ -979,7 +979,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/node",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "types_node"
     },
     {
@@ -990,7 +990,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/react",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_types_react"
     },
     {
@@ -1001,7 +1001,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/react",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "types_react"
     },
     {
@@ -1012,7 +1012,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/react-dom",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_types_react_dom"
     },
     {
@@ -1023,7 +1023,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "@types/react-dom",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "types_react_dom"
     },
     {
@@ -1034,7 +1034,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "autoprefixer",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_autoprefixer"
     },
     {
@@ -1045,7 +1045,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "autoprefixer",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "autoprefixer"
     },
     {
@@ -1056,7 +1056,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "eslint",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_eslint"
     },
     {
@@ -1067,7 +1067,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "eslint",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "eslint"
     },
     {
@@ -1078,7 +1078,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "eslint-config-next",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_eslint_config_next"
     },
     {
@@ -1089,7 +1089,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "eslint-config-next",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "eslint_config_next"
     },
     {
@@ -1100,7 +1100,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "postcss",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_postcss"
     },
     {
@@ -1111,7 +1111,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "postcss",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "postcss"
     },
     {
@@ -1122,7 +1122,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "tailwindcss",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_tailwindcss"
     },
     {
@@ -1133,7 +1133,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "tailwindcss",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "tailwindcss"
     },
     {
@@ -1144,7 +1144,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "typescript",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "package_devdependencies_typescript"
     },
     {
@@ -1155,7 +1155,7 @@
       "_origin": "ast",
       "community": 1,
       "norm_label": "typescript",
-      "community_name": "Community 2",
+      "community_name": "devDependencies",
       "id": "typescript"
     },
     {
@@ -1166,7 +1166,7 @@
       "_origin": "ast",
       "community": 24,
       "norm_label": "postcss.config.mjs",
-      "community_name": "Community 14",
+      "community_name": "postcss.config.mjs",
       "id": "postcss_config"
     },
     {
@@ -1177,7 +1177,7 @@
       "_origin": "ast",
       "community": 24,
       "norm_label": "config",
-      "community_name": "Community 14",
+      "community_name": "postcss.config.mjs",
       "id": "postcss_config_config"
     },
     {
@@ -1188,7 +1188,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "loading-context.tsx",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "scripts_hooks_loading_context"
     },
     {
@@ -1199,7 +1199,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "loadingcontexttype",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "scripts_hooks_loading_context_loadingcontexttype"
     },
     {
@@ -1210,7 +1210,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "loadingcontext",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "scripts_hooks_loading_context_loadingcontext"
     },
     {
@@ -1221,7 +1221,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "loadingprovider()",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "scripts_hooks_loading_context_loadingprovider"
     },
     {
@@ -1232,7 +1232,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "useloading()",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "scripts_hooks_loading_context_useloading"
     },
     {
@@ -1265,7 +1265,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "utils.ts",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "scripts_lib_utils"
     },
     {
@@ -1276,7 +1276,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "cn()",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "scripts_lib_utils_cn"
     },
     {
@@ -1287,7 +1287,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "contact-form.tsx",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "sections_contact_form"
     },
     {
@@ -1298,7 +1298,7 @@
       "_origin": "ast",
       "community": 4,
       "norm_label": "contactform()",
-      "community_name": "Community 6",
+      "community_name": "contact-form.tsx",
       "id": "sections_contact_form_contactform"
     },
     {
@@ -1463,7 +1463,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "wings.tsx",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "sections_wings"
     },
     {
@@ -1474,7 +1474,7 @@
       "_origin": "ast",
       "community": 6,
       "norm_label": "wings()",
-      "community_name": "Community 5",
+      "community_name": "loading-context.tsx",
       "id": "sections_wings_wings"
     },
     {
@@ -1485,7 +1485,7 @@
       "_origin": "ast",
       "community": 25,
       "norm_label": "tailwind.config.ts",
-      "community_name": "Community 15",
+      "community_name": "tailwind.config.ts",
       "id": "tailwind_config"
     },
     {
@@ -1507,7 +1507,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "compileroptions",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions"
     },
     {
@@ -1518,7 +1518,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "lib",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_lib"
     },
     {
@@ -1529,7 +1529,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "dom",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "ref_dom"
     },
     {
@@ -1540,7 +1540,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "dom.iterable",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "ref_dom_iterable"
     },
     {
@@ -1551,7 +1551,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "esnext",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "ref_esnext"
     },
     {
@@ -1562,7 +1562,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "allowjs",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_allowjs"
     },
     {
@@ -1573,7 +1573,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "target",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_target"
     },
     {
@@ -1584,7 +1584,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "skiplibcheck",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_skiplibcheck"
     },
     {
@@ -1595,7 +1595,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "strict",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_strict"
     },
     {
@@ -1606,7 +1606,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "noemit",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_noemit"
     },
     {
@@ -1617,7 +1617,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "esmoduleinterop",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_esmoduleinterop"
     },
     {
@@ -1628,7 +1628,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "module",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_module"
     },
     {
@@ -1639,7 +1639,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "moduleresolution",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_moduleresolution"
     },
     {
@@ -1650,7 +1650,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "resolvejsonmodule",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_resolvejsonmodule"
     },
     {
@@ -1661,7 +1661,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "isolatedmodules",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_isolatedmodules"
     },
     {
@@ -1672,7 +1672,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "jsx",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_jsx"
     },
     {
@@ -1683,7 +1683,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "incremental",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_incremental"
     },
     {
@@ -1694,7 +1694,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "plugins",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_plugins"
     },
     {
@@ -1705,7 +1705,7 @@
       "_origin": "ast",
       "community": 2,
       "norm_label": "paths",
-      "community_name": "Community 3",
+      "community_name": "compilerOptions",
       "id": "tsconfig_compileroptions_paths"
     },
     {
@@ -1802,9 +1802,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_layout",
       "community": 5,
-      "norm_label": "layout.tsx"
+      "norm_label": "layout.tsx",
+      "id": "app_layout",
+      "community_name": "layout.tsx"
     },
     {
       "label": "plusJakarta",
@@ -1812,9 +1813,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L7",
       "_origin": "ast",
-      "id": "app_layout_plusjakarta",
       "community": 5,
-      "norm_label": "plusjakarta"
+      "norm_label": "plusjakarta",
+      "id": "app_layout_plusjakarta",
+      "community_name": "layout.tsx"
     },
     {
       "label": "metadata",
@@ -1822,9 +1824,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L16",
       "_origin": "ast",
-      "id": "app_layout_metadata",
       "community": 5,
-      "norm_label": "metadata"
+      "norm_label": "metadata",
+      "id": "app_layout_metadata",
+      "community_name": "layout.tsx"
     },
     {
       "label": "personSchema",
@@ -1832,9 +1835,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L101",
       "_origin": "ast",
-      "id": "app_layout_personschema",
       "community": 5,
-      "norm_label": "personschema"
+      "norm_label": "personschema",
+      "id": "app_layout_personschema",
+      "community_name": "layout.tsx"
     },
     {
       "label": "websiteSchema",
@@ -1842,9 +1846,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L148",
       "_origin": "ast",
-      "id": "app_layout_websiteschema",
       "community": 5,
-      "norm_label": "websiteschema"
+      "norm_label": "websiteschema",
+      "id": "app_layout_websiteschema",
+      "community_name": "layout.tsx"
     },
     {
       "label": "RootLayout()",
@@ -1852,9 +1857,10 @@
       "source_file": "app/layout.tsx",
       "source_location": "L160",
       "_origin": "ast",
-      "id": "app_layout_rootlayout",
       "community": 5,
-      "norm_label": "rootlayout()"
+      "norm_label": "rootlayout()",
+      "id": "app_layout_rootlayout",
+      "community_name": "layout.tsx"
     },
     {
       "label": "page.tsx",
@@ -1862,9 +1868,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_page",
       "community": 10,
-      "norm_label": "page.tsx"
+      "norm_label": "page.tsx",
+      "id": "app_page",
+      "community_name": "page.tsx"
     },
     {
       "label": "Experience",
@@ -1872,9 +1879,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L21",
       "_origin": "ast",
-      "id": "app_page_experience",
       "community": 10,
-      "norm_label": "experience"
+      "norm_label": "experience",
+      "id": "app_page_experience",
+      "community_name": "page.tsx"
     },
     {
       "label": "ContactForm",
@@ -1882,9 +1890,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L22",
       "_origin": "ast",
-      "id": "app_page_contactform",
       "community": 10,
-      "norm_label": "contactform"
+      "norm_label": "contactform",
+      "id": "app_page_contactform",
+      "community_name": "page.tsx"
     },
     {
       "label": "PageSection()",
@@ -1892,9 +1901,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L24",
       "_origin": "ast",
-      "id": "app_page_pagesection",
       "community": 10,
-      "norm_label": "pagesection()"
+      "norm_label": "pagesection()",
+      "id": "app_page_pagesection",
+      "community_name": "page.tsx"
     },
     {
       "label": "PROJECTS",
@@ -1902,9 +1912,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L49",
       "_origin": "ast",
-      "id": "app_page_projects",
       "community": 10,
-      "norm_label": "projects"
+      "norm_label": "projects",
+      "id": "app_page_projects",
+      "community_name": "page.tsx"
     },
     {
       "label": "Portfolio()",
@@ -1912,9 +1923,10 @@
       "source_file": "app/page.tsx",
       "source_location": "L100",
       "_origin": "ast",
-      "id": "app_page_portfolio",
       "community": 10,
-      "norm_label": "portfolio()"
+      "norm_label": "portfolio()",
+      "id": "app_page_portfolio",
+      "community_name": "page.tsx"
     },
     {
       "label": "preloader-wrapper.tsx",
@@ -1922,9 +1934,10 @@
       "source_file": "components/shared/preloader-wrapper.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "components_shared_preloader_wrapper",
       "community": 5,
-      "norm_label": "preloader-wrapper.tsx"
+      "norm_label": "preloader-wrapper.tsx",
+      "id": "components_shared_preloader_wrapper",
+      "community_name": "layout.tsx"
     },
     {
       "label": "Preloader",
@@ -1932,9 +1945,10 @@
       "source_file": "components/shared/preloader-wrapper.tsx",
       "source_location": "L7",
       "_origin": "ast",
-      "id": "components_shared_preloader_wrapper_preloader",
       "community": 5,
-      "norm_label": "preloader"
+      "norm_label": "preloader",
+      "id": "components_shared_preloader_wrapper_preloader",
+      "community_name": "layout.tsx"
     },
     {
       "label": "PreloaderWrapper()",
@@ -1942,9 +1956,10 @@
       "source_file": "components/shared/preloader-wrapper.tsx",
       "source_location": "L12",
       "_origin": "ast",
-      "id": "components_shared_preloader_wrapper_preloaderwrapper",
       "community": 5,
-      "norm_label": "preloaderwrapper()"
+      "norm_label": "preloaderwrapper()",
+      "id": "components_shared_preloader_wrapper_preloaderwrapper",
+      "community_name": "layout.tsx"
     },
     {
       "label": "next.config.mjs",
@@ -1952,9 +1967,10 @@
       "source_file": "next.config.mjs",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "next_config",
       "community": 23,
-      "norm_label": "next.config.mjs"
+      "norm_label": "next.config.mjs",
+      "id": "next_config",
+      "community_name": "next.config.mjs"
     },
     {
       "label": "nextConfig",
@@ -1962,9 +1978,10 @@
       "source_file": "next.config.mjs",
       "source_location": "L2",
       "_origin": "ast",
-      "id": "next_config_nextconfig",
       "community": 23,
-      "norm_label": "nextconfig"
+      "norm_label": "nextconfig",
+      "id": "next_config_nextconfig",
+      "community_name": "next.config.mjs"
     },
     {
       "label": "experience.tsx",
@@ -1972,9 +1989,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_experience",
       "community": 12,
-      "norm_label": "experience.tsx"
+      "norm_label": "experience.tsx",
+      "id": "sections_experience",
+      "community_name": "experience.tsx"
     },
     {
       "label": "experiences",
@@ -1982,9 +2000,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L7",
       "_origin": "ast",
-      "id": "sections_experience_experiences",
       "community": 12,
-      "norm_label": "experiences"
+      "norm_label": "experiences",
+      "id": "sections_experience_experiences",
+      "community_name": "experience.tsx"
     },
     {
       "label": "ExperienceItem",
@@ -1992,9 +2011,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L44",
       "_origin": "ast",
-      "id": "sections_experience_experienceitem",
       "community": 12,
-      "norm_label": "experienceitem"
+      "norm_label": "experienceitem",
+      "id": "sections_experience_experienceitem",
+      "community_name": "experience.tsx"
     },
     {
       "label": "Experience",
@@ -2002,9 +2022,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L85",
       "_origin": "ast",
-      "id": "sections_experience_experience",
       "community": 12,
-      "norm_label": "experience"
+      "norm_label": "experience",
+      "id": "sections_experience_experience",
+      "community_name": "experience.tsx"
     }
   ],
   "links": [
@@ -3876,9 +3897,9 @@
       "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_metadata",
-      "confidence_score": 1.0
+      "target": "app_layout_metadata"
     },
     {
       "relation": "contains",
@@ -3887,9 +3908,9 @@
       "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_personschema",
-      "confidence_score": 1.0
+      "target": "app_layout_personschema"
     },
     {
       "relation": "contains",
@@ -3898,9 +3919,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_plusjakarta",
-      "confidence_score": 1.0
+      "target": "app_layout_plusjakarta"
     },
     {
       "relation": "contains",
@@ -3909,9 +3930,9 @@
       "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_rootlayout",
-      "confidence_score": 1.0
+      "target": "app_layout_rootlayout"
     },
     {
       "relation": "contains",
@@ -3920,9 +3941,9 @@
       "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_websiteschema",
-      "confidence_score": 1.0
+      "target": "app_layout_websiteschema"
     },
     {
       "relation": "imports_from",
@@ -3932,9 +3953,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "components_shared_preloader_wrapper",
-      "confidence_score": 1.0
+      "target": "components_shared_preloader_wrapper"
     },
     {
       "relation": "imports",
@@ -3944,9 +3965,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "components_shared_preloader_wrapper_preloaderwrapper",
-      "confidence_score": 1.0
+      "target": "components_shared_preloader_wrapper_preloaderwrapper"
     },
     {
       "relation": "contains",
@@ -3955,9 +3976,9 @@
       "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_contactform",
-      "confidence_score": 1.0
+      "target": "app_page_contactform"
     },
     {
       "relation": "contains",
@@ -3966,9 +3987,9 @@
       "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_experience",
-      "confidence_score": 1.0
+      "target": "app_page_experience"
     },
     {
       "relation": "contains",
@@ -3977,9 +3998,9 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_pagesection",
-      "confidence_score": 1.0
+      "target": "app_page_pagesection"
     },
     {
       "relation": "contains",
@@ -3988,9 +4009,9 @@
       "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_portfolio",
-      "confidence_score": 1.0
+      "target": "app_page_portfolio"
     },
     {
       "relation": "contains",
@@ -3999,9 +4020,9 @@
       "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_projects",
-      "confidence_score": 1.0
+      "target": "app_page_projects"
     },
     {
       "relation": "contains",
@@ -4010,9 +4031,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_shared_preloader_wrapper",
-      "target": "components_shared_preloader_wrapper_preloader",
-      "confidence_score": 1.0
+      "target": "components_shared_preloader_wrapper_preloader"
     },
     {
       "relation": "contains",
@@ -4021,9 +4042,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_shared_preloader_wrapper",
-      "target": "components_shared_preloader_wrapper_preloaderwrapper",
-      "confidence_score": 1.0
+      "target": "components_shared_preloader_wrapper_preloaderwrapper"
     },
     {
       "relation": "contains",
@@ -4032,9 +4053,9 @@
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "next_config",
-      "target": "next_config_nextconfig",
-      "confidence_score": 1.0
+      "target": "next_config_nextconfig"
     },
     {
       "relation": "contains",
@@ -4043,9 +4064,9 @@
       "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experience",
-      "confidence_score": 1.0
+      "target": "sections_experience_experience"
     },
     {
       "relation": "contains",
@@ -4054,9 +4075,9 @@
       "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experienceitem",
-      "confidence_score": 1.0
+      "target": "sections_experience_experienceitem"
     },
     {
       "relation": "contains",
@@ -4065,9 +4086,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experiences",
-      "confidence_score": 1.0
+      "target": "sections_experience_experiences"
     }
   ],
   "hyperedges": [],

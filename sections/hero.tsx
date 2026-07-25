@@ -312,7 +312,7 @@ export function Hero() {
             const distance = Math.sqrt(distSq)
             ctx.beginPath()
             ctx.strokeStyle = p.isMoving || n.isMoving
-              ? "rgba(0, 0, 0, 0.35)"
+              ? "rgba(251, 156, 40, 0.8)" /* Signature orange color on hover */
               : `rgba(0, 0, 0, ${0.2 - distance / 120})`
             ctx.lineWidth = 0.3
             ctx.moveTo(p.x, p.y)

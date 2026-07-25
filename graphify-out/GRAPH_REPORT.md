@@ -1,15 +1,16 @@
-# Graph Report - .  (2026-07-26)
+# Graph Report - PORTFOLIO  (2026-07-26)
 
 ## Corpus Check
-- cluster-only mode — file stats not available
+- 33 files · ~70,338 words
+- Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 184 nodes · 182 edges · 26 communities (16 shown, 10 thin omitted)
+- 185 nodes · 184 edges · 25 communities (17 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b2d715a8`
+- Built from commit: `dcc4e96c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,8 +25,6 @@
 - Community 7
 - Community 8
 - Community 9
-- page.tsx
-- useMobile
 - experience.tsx
 - projects.tsx
 - parallax.tsx
@@ -38,15 +37,15 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `tailwind` - 6 edges
-3. `aliases` - 6 edges
-4. `cn()` - 6 edges
-5. `Quadtree` - 6 edges
+2. `Quadtree` - 6 edges
+3. `tailwind` - 6 edges
+4. `aliases` - 6 edges
+5. `cn()` - 6 edges
 6. `include` - 6 edges
 7. `scripts` - 5 edges
 8. `useLoading()` - 5 edges
-9. `lib` - 4 edges
-10. `useMobile()` - 3 edges
+9. `Hero()` - 4 edges
+10. `lib` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
@@ -55,13 +54,11 @@
   components/ui/red-banner-heading.tsx → scripts/lib/utils.ts
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
-- `Navbar()` --calls--> `useMobile()`  [EXTRACTED]
-  sections/navbar.tsx → scripts/hooks/use-mobile.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 10 thin omitted)
+## Communities (25 total, 8 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -99,18 +96,18 @@ Nodes (8): name, private, scripts, build, dev, lint, start, version
 Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
-### Community 10 - "page.tsx"
-Cohesion: 0.33
-Nodes (3): ContactForm, Experience, PROJECTS
+### Community 9 - "Community 9"
+Cohesion: 0.16
+Nodes (7): ContactForm, Experience, PROJECTS, Hero(), Quadtree, Navbar(), navItems
 
 ### Community 12 - "experience.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ## Knowledge Gaps
-- **90 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+85 more)
+- **91 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `navItems`, `$schema` (+86 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -120,9 +117,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
   _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _90 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
+  _91 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

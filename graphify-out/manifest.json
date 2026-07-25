@@ -5,9 +5,9 @@
     "semantic_hash": "bdbf3d9ee916965ab92b5548d4a3a833"
   },
   "app/page.tsx": {
-    "mtime": 1784748501.354532,
-    "ast_hash": "cdbdc1318ab9e0cc3d4630870f154438",
-    "semantic_hash": "cdbdc1318ab9e0cc3d4630870f154438"
+    "mtime": 1785011201.8246925,
+    "ast_hash": "a59e6dc66e9c7f6fc10c398bb9f44738",
+    "semantic_hash": ""
   },
   "app/robots.ts": {
     "mtime": 1784106272.5493448,
@@ -125,14 +125,14 @@
     "semantic_hash": "c141f33f78736fc14be82751aa1814f3"
   },
   "sections/hero.tsx": {
-    "mtime": 1780673986.2318647,
-    "ast_hash": "1a1eb109afaad3a3b1632163c39324b4",
-    "semantic_hash": "1a1eb109afaad3a3b1632163c39324b4"
+    "mtime": 1785014835.7026954,
+    "ast_hash": "81fcb3ee6099ef01dcb523b6decfb9ea",
+    "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1780673986.2319386,
-    "ast_hash": "f1dd79e3c0b83455bd5c3081ac8f3484",
-    "semantic_hash": "f1dd79e3c0b83455bd5c3081ac8f3484"
+    "mtime": 1785014443.1384468,
+    "ast_hash": "08bcf2d9d1c90f2bb1f0842e48d928fd",
+    "semantic_hash": ""
   },
   "sections/projects.tsx": {
     "mtime": 1780673986.2320287,
@@ -237,6 +237,16 @@
   "public/wing.webp": {
     "mtime": 1784274684.508262,
     "ast_hash": "e870cc40c94d93ec2a8dcc60c37a7ca9",
+    "semantic_hash": ""
+  },
+  "public/heroshauryaimage.png": {
+    "mtime": 1785010562.118838,
+    "ast_hash": "cd23a740623df7723b6f99b0b5e563dd",
+    "semantic_hash": ""
+  },
+  "public/shauryanamesvg.svg": {
+    "mtime": 1785014110.118849,
+    "ast_hash": "32ccf61602153da34bae4cfc3e9d2a25",
     "semantic_hash": ""
   }
 }
