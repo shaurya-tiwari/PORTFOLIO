@@ -10,7 +10,6 @@ import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
 import { Cursor } from "@/components/shared/cursor"
 import { ScrollProgress } from "@/components/shared/scroll-progress"
-import Wings from "@/sections/wings";
 import { RedBannerHeading } from "@/components/ui/red-banner-heading"
 import { VerticalLabel } from "@/components/shared/vertical-label"
 import Image from 'next/image';
@@ -105,36 +104,8 @@ export default function Portfolio() {
       <ScrollProgress />
       <Navbar />
 
-      <section className="relative min-h-[75vh] flex items-center justify-start w-full px-4 sm:px-6 lg:px-12 pt-20 lg:pt-24 pb-12 overflow-hidden">
-        <VerticalLabel number="01" text="DIGITAL ARCHITECT" delay={1.2} />
-        {/* Background Texture / Hero - Senior UI/UX: Full-width for seamless editorial look */}
-        <Parallax speed={-0.2} className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-          <Hero />
-        </Parallax>
-
-        <div className="relative z-10 w-full max-w-7xl">
-          <div className="space-y-12">
-            <div className="relative inline-block w-full">
-              <h1 className="editorial-heading text-6xl md:text-8xl lg:text-[13rem] leading-[0.8] tracking-tighter relative z-10">
-                SHAURYA<br />
-                TIWARI
-              </h1>
-              {/* The Wings - Re-aligned to new lowered content position */}
-              <div className="absolute bottom-[-110%] md:bottom-[-20%] lg:bottom-[0%] -right-[5%] md:right-[10%] lg:-right-[-7%] w-[65%] md:w-[45%] lg:w-[40%] h-auto z-20 opacity-70 pointer-events-none contrast-125 scale-100 overflow-visible rotate-0">
-                <Wings />
-              </div>
-            </div>
-
-            <div className="designer-grid">
-              <div className="col-span-12 lg:col-span-12 space-y-6">
-                <p className="text-base sm:text-lg md:text-lg lg:text-xl text-muted-foreground leading-snug max-w-xl lg:max-w-none italic">
-                  <span className="font-pastamore text-3xl md:text-5xl lg:text-7xl not-italic">Think like an artist, Code like an engineer</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero Section — full viewport */}
+      <Hero />
 
       {/* Section 02: Biography (Normal Scroll, Z-index 20) */}
       <section id="about" className="relative pt-16 lg:pt-24 pb-12 w-full px-4 lg:px-12 bg-background z-20">

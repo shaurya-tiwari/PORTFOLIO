@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { motion } from "framer-motion"
+import Image from "next/image"
 
-// ✅ Quadtree implementation
+// ✅ Quadtree implementation (unchanged)
 class Quadtree {
   boundary: { x: number; y: number; w: number; h: number }
   capacity: number
@@ -110,7 +110,7 @@ export function Hero() {
     const container = containerRef.current
     if (!canvas || !container) return
 
-    const ctx = canvas.getContext("2d", { alpha: true }) // Optimize for alpha
+    const ctx = canvas.getContext("2d", { alpha: true })
     if (!ctx) return
 
     let devicePixelRatio: number
@@ -131,7 +131,6 @@ export function Hero() {
     setCanvasDimensions()
     window.addEventListener("resize", setCanvasDimensions)
 
-    // Mouse tracking
     let mouseX = -1000
     let mouseY = -1000
     let targetX = -1000
@@ -145,7 +144,6 @@ export function Hero() {
 
     window.addEventListener("mousemove", mouseMoveHandler)
 
-    // Particle class (Moved inside to access ctx and avoid object creation)
     class Particle {
       x: number
       y: number
@@ -161,15 +159,15 @@ export function Hero() {
         this.y = y
         this.baseX = x
         this.baseY = y
-        this.size = Math.random() * 3 + 2
+        this.size = Math.random() * 2.5 + 1.5
         this.density = Math.random() * 30 + 1
         this.isMoving = false
-        this.color = "#2c2c2cff"
+        this.color = "#555555"
       }
 
       update(repellers: { x: number; y: number }[]) {
         let closestPt: { x: number; y: number } | null = null
-        let minDist = 100 // interactionRadius
+        let minDist = 100
 
         for (let i = 0; i < repellers.length; i++) {
           const pt = repellers[i]
@@ -177,7 +175,7 @@ export function Hero() {
           const dy = pt.y - this.y
           const distSq = dx * dx + dy * dy
 
-          if (distSq < 10000) { // 100 * 100
+          if (distSq < 10000) {
             const dist = Math.sqrt(distSq)
             if (dist < minDist) {
               minDist = dist
@@ -221,7 +219,7 @@ export function Hero() {
 
       draw() {
         ctx.strokeStyle = this.color
-        ctx.lineWidth = 0.6
+        ctx.lineWidth = 0.5
         ctx.beginPath()
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
         ctx.stroke()
@@ -235,7 +233,7 @@ export function Hero() {
       const canvasWidth = canvas.width / devicePixelRatio
       const canvasHeight = canvas.height / devicePixelRatio
       const isSmall = window.innerWidth < 768
-      const currentGridSize = isSmall ? 25 : 35 // Slightly larger grid for less particles
+      const currentGridSize = isSmall ? 28 : 38
 
       const numX = Math.floor(canvasWidth / currentGridSize)
       const numY = Math.floor(canvasHeight / currentGridSize)
@@ -310,12 +308,12 @@ export function Hero() {
           const dy = p.y - n.y
           const distSq = dx * dx + dy * dy
 
-          if (distSq < 1225) { // 35 * 35
+          if (distSq < 1225) {
             const distance = Math.sqrt(distSq)
             ctx.beginPath()
             ctx.strokeStyle = p.isMoving || n.isMoving
-              ? "rgba(0, 0, 0, 0.6)"
-              : `rgba(0, 0, 0, ${0.35 - distance / 100})`
+              ? "rgba(0, 0, 0, 0.35)"
+              : `rgba(0, 0, 0, ${0.2 - distance / 120})`
             ctx.lineWidth = 0.3
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(n.x, n.y)
@@ -327,7 +325,6 @@ export function Hero() {
       animationFrameId.current = requestAnimationFrame(animate)
     }
 
-    // Intersection Observer to stop animation when off-screen
     const observer = new IntersectionObserver((entries) => {
       isVisible.current = entries[0].isIntersecting
     }, { threshold: 0.1 })
@@ -345,9 +342,76 @@ export function Hero() {
   }, [])
 
   return (
-    <div ref={containerRef} className="w-full h-[250px] md:h-[350px] lg:h-[400px] relative">
-      <canvas ref={canvasRef} className="w-full h-full" style={{ display: "block" }} />
+    <div
+      ref={containerRef}
+      className="relative w-full bg-white"
+      style={{ minHeight: "100vh" }}
+    >
+      {/* ── Particle canvas — centered strap behind SVG name ── */}
+      <div
+        ref={containerRef}
+        className="absolute w-full pointer-events-none"
+        style={{
+          top: "65%",
+          left: 0,
+          right: 0,
+          height: "180px",
+          transform: "translateY(-50%)",
+          zIndex: 0,
+        }}
+      >
+        <canvas
+          ref={canvasRef}
+          className="w-full h-full"
+          style={{ display: "block" }}
+        />
+      </div>
+
+
+      {/* ── SVG name — behind person ── */}
+      <div
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+        style={{ zIndex: 1 }}
+      >
+        <Image
+          src="/shauryanameSVG.svg"
+          alt="Shaurya"
+          width={1100}
+          height={350}
+          className="w-[95vw] max-w-[1100px] object-contain"
+          priority
+        />
+      </div>
+
+      {/* ── Person photo — front ── */}
+      <div
+        className="relative flex flex-col items-center justify-center"
+        style={{ zIndex: 2, minHeight: "100vh", width: "100%" }}
+      >
+        <div className="relative flex justify-center" style={{ width: "75vw", maxWidth: "1100px" }}>
+          {/* Real Ground Shadow */}
+          <div
+            className="absolute"
+            style={{
+              bottom: "2%",
+              width: "90%",
+              height: "50px",
+              background: "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%)",
+              filter: "blur(12px)",
+              zIndex: 0,
+            }}
+          />
+          <Image
+            src="/heroshauryaimage.png"
+            alt="Shaurya Tiwari"
+            width={1536}
+            height={1024}
+            className="object-contain relative z-10 w-full h-auto"
+            priority
+          />
+        </div>
+      </div>
+
     </div>
   )
 }
-

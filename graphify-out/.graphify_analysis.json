@@ -1,38 +1,6 @@
 {
   "communities": {
     "0": [
-      "app_page",
-      "app_page_contactform",
-      "app_page_experience",
-      "app_page_pagesection",
-      "app_page_portfolio",
-      "app_page_projects",
-      "components_shared_cursor",
-      "components_shared_cursor_cursor",
-      "components_shared_parallax",
-      "components_shared_parallax_parallax",
-      "components_shared_parallax_parallaxprops",
-      "components_shared_scroll_progress",
-      "components_shared_scroll_progress_scrollprogress",
-      "components_shared_smoothscroll",
-      "components_shared_smoothscroll_smoothscroll",
-      "components_shared_smoothscroll_window",
-      "components_shared_vertical_label",
-      "components_shared_vertical_label_verticallabel",
-      "components_shared_vertical_label_verticallabelprops",
-      "components_ui_skill_badge",
-      "components_ui_skill_badge_skillbadge",
-      "components_ui_skill_badge_skillbadgeprops",
-      "scripts_hooks_use_mobile",
-      "scripts_hooks_use_mobile_usemobile",
-      "sections_navbar",
-      "sections_navbar_navbar",
-      "sections_projects",
-      "sections_projects_project",
-      "sections_projects_projects",
-      "sections_projects_projectsprops"
-    ],
-    "1": [
       "class_variance_authority",
       "clsx",
       "framer_motion",
@@ -57,7 +25,7 @@
       "swiper",
       "tailwind_merge"
     ],
-    "2": [
+    "1": [
       "autoprefixer",
       "eslint",
       "eslint_config_next",
@@ -78,7 +46,7 @@
       "types_react_dom",
       "typescript"
     ],
-    "3": [
+    "2": [
       "ref_dom",
       "ref_dom_iterable",
       "ref_esnext",
@@ -99,7 +67,7 @@
       "tsconfig_compileroptions_strict",
       "tsconfig_compileroptions_target"
     ],
-    "4": [
+    "3": [
       "components",
       "components_aliases",
       "components_aliases_components",
@@ -119,24 +87,7 @@
       "components_tailwind_prefix",
       "components_tsx"
     ],
-    "5": [
-      "app_layout",
-      "app_layout_metadata",
-      "app_layout_personschema",
-      "app_layout_plusjakarta",
-      "app_layout_rootlayout",
-      "app_layout_websiteschema",
-      "components_shared_preloader",
-      "components_shared_preloader_preloader",
-      "scripts_hooks_loading_context",
-      "scripts_hooks_loading_context_loadingcontext",
-      "scripts_hooks_loading_context_loadingcontexttype",
-      "scripts_hooks_loading_context_loadingprovider",
-      "scripts_hooks_loading_context_useloading",
-      "sections_wings",
-      "sections_wings_wings"
-    ],
-    "6": [
+    "4": [
       "components_ui_button",
       "components_ui_button_button",
       "components_ui_button_buttonprops",
@@ -152,6 +103,28 @@
       "scripts_lib_utils_cn",
       "sections_contact_form",
       "sections_contact_form_contactform"
+    ],
+    "5": [
+      "app_layout",
+      "app_layout_metadata",
+      "app_layout_personschema",
+      "app_layout_plusjakarta",
+      "app_layout_rootlayout",
+      "app_layout_websiteschema",
+      "components_shared_preloader_wrapper",
+      "components_shared_preloader_wrapper_preloader",
+      "components_shared_preloader_wrapper_preloaderwrapper"
+    ],
+    "6": [
+      "components_shared_preloader",
+      "components_shared_preloader_preloader",
+      "scripts_hooks_loading_context",
+      "scripts_hooks_loading_context_loadingcontext",
+      "scripts_hooks_loading_context_loadingcontexttype",
+      "scripts_hooks_loading_context_loadingprovider",
+      "scripts_hooks_loading_context_useloading",
+      "sections_wings",
+      "sections_wings_wings"
     ],
     "7": [
       "package",
@@ -186,51 +159,111 @@
       "sections_hero_quadtree_subdivide"
     ],
     "10": [
-      "components_ui_highlighter",
-      "components_ui_highlighter_highlighter",
-      "components_ui_highlighter_highlighterprops",
+      "app_page",
+      "app_page_contactform",
+      "app_page_experience",
+      "app_page_pagesection",
+      "app_page_portfolio",
+      "app_page_projects"
+    ],
+    "11": [
+      "scripts_hooks_use_mobile",
+      "scripts_hooks_use_mobile_usemobile",
+      "sections_navbar",
+      "sections_navbar_navbar"
+    ],
+    "12": [
       "sections_experience",
       "sections_experience_experience",
       "sections_experience_experienceitem",
       "sections_experience_experiences"
     ],
-    "11": [
+    "13": [
+      "sections_projects",
+      "sections_projects_project",
+      "sections_projects_projects",
+      "sections_projects_projectsprops"
+    ],
+    "14": [
+      "components_shared_parallax",
+      "components_shared_parallax_parallax",
+      "components_shared_parallax_parallaxprops"
+    ],
+    "15": [
+      "components_shared_smoothscroll",
+      "components_shared_smoothscroll_smoothscroll",
+      "components_shared_smoothscroll_window"
+    ],
+    "16": [
+      "components_shared_vertical_label",
+      "components_shared_vertical_label_verticallabel",
+      "components_shared_vertical_label_verticallabelprops"
+    ],
+    "17": [
+      "components_ui_highlighter",
+      "components_ui_highlighter_highlighter",
+      "components_ui_highlighter_highlighterprops"
+    ],
+    "18": [
+      "components_ui_skill_badge",
+      "components_ui_skill_badge_skillbadge",
+      "components_ui_skill_badge_skillbadgeprops"
+    ],
+    "19": [
       "app_robots",
       "app_robots_robots"
     ],
-    "12": [
+    "20": [
       "app_sitemap",
       "app_sitemap_sitemap"
     ],
-    "13": [
+    "21": [
+      "components_shared_cursor",
+      "components_shared_cursor_cursor"
+    ],
+    "22": [
+      "components_shared_scroll_progress",
+      "components_shared_scroll_progress_scrollprogress"
+    ],
+    "23": [
       "next_config",
       "next_config_nextconfig"
     ],
-    "14": [
+    "24": [
       "postcss_config",
       "postcss_config_config"
     ],
-    "15": [
+    "25": [
       "tailwind_config"
     ]
   },
   "cohesion": {
-    "0": 0.0896551724137931,
-    "1": 0.08695652173913043,
+    "0": 0.08695652173913043,
+    "1": 0.10526315789473684,
     "2": 0.10526315789473684,
-    "3": 0.10526315789473684,
-    "4": 0.1111111111111111,
-    "5": 0.2,
-    "6": 0.22857142857142856,
+    "3": 0.1111111111111111,
+    "4": 0.22857142857142856,
+    "5": 0.25,
+    "6": 0.3333333333333333,
     "7": 0.2222222222222222,
     "8": 0.2222222222222222,
     "9": 0.39285714285714285,
     "10": 0.3333333333333333,
-    "11": 1.0,
-    "12": 1.0,
-    "13": 1.0,
-    "14": 1.0,
-    "15": 1.0
+    "11": 0.8333333333333334,
+    "12": 0.5,
+    "13": 0.5,
+    "14": 0.6666666666666666,
+    "15": 0.6666666666666666,
+    "16": 0.6666666666666666,
+    "17": 0.6666666666666666,
+    "18": 0.6666666666666666,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0
   },
   "gods": [
     {
@@ -274,14 +307,14 @@
       "degree": 5
     },
     {
-      "id": "sections_hero_hero",
-      "label": "Hero()",
-      "degree": 4
-    },
-    {
       "id": "tsconfig_compileroptions_lib",
       "label": "lib",
       "degree": 4
+    },
+    {
+      "id": "scripts_hooks_use_mobile_usemobile",
+      "label": "useMobile()",
+      "degree": 3
     }
   ],
   "surprises": [
@@ -294,7 +327,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
-      "why": "connects across different repos/directories"
+      "why": "connects across different repos/directories; peripheral node `Preloader()` unexpectedly reaches hub `useLoading()`"
     },
     {
       "source": "RedBannerHeading()",
@@ -305,7 +338,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
-      "why": "connects across different repos/directories"
+      "why": "connects across different repos/directories; peripheral node `RedBannerHeading()` unexpectedly reaches hub `cn()`"
     },
     {
       "source": "Wings()",
@@ -316,7 +349,7 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "calls",
-      "why": "connects across different repos/directories"
+      "why": "connects across different repos/directories; peripheral node `Wings()` unexpectedly reaches hub `useLoading()`"
     },
     {
       "source": "Navbar()",
@@ -333,37 +366,37 @@
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `dependencies` connect `Community 1` to `Community 7`?",
-      "why": "High betweenness centrality (0.052) - this node is a cross-community bridge."
+      "question": "Why does `dependencies` connect `dependencies` to `Community 7`?",
+      "why": "High betweenness centrality (0.050) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `devDependencies` connect `Community 2` to `Community 7`?",
-      "why": "High betweenness centrality (0.045) - this node is a cross-community bridge."
+      "question": "Why does `devDependencies` connect `devDependencies` to `Community 7`?",
+      "why": "High betweenness centrality (0.043) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `compilerOptions` connect `Community 3` to `Community 8`?",
+      "question": "Why does `compilerOptions` connect `compilerOptions` to `Community 8`?",
       "why": "High betweenness centrality (0.019) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
-      "question": "What connects `plusJakarta`, `metadata`, `personSchema` to the rest of the system?",
-      "why": "89 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "question": "What connects `$schema`, `style`, `rsc` to the rest of the system?",
+      "why": "90 weakly-connected nodes found - possible documentation gaps or missing edges."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Community 0` be split into smaller, more focused modules?",
-      "why": "Cohesion score 0.0896551724137931 - nodes in this community are weakly interconnected."
-    },
-    {
-      "type": "low_cohesion",
-      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "question": "Should `dependencies` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected."
     },
     {
       "type": "low_cohesion",
-      "question": "Should `Community 2` be split into smaller, more focused modules?",
+      "question": "Should `devDependencies` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `compilerOptions` be split into smaller, more focused modules?",
       "why": "Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected."
     }
   ]
