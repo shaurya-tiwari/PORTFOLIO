@@ -3,8 +3,7 @@
 import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import Link from "next/link"
-import SmoothScroll from "@/components/shared/SmoothScroll";
-import { Button } from "@/components/ui/button"
+
 import { SkillBadge } from "@/components/ui/skill-badge"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
@@ -12,7 +11,6 @@ import { Cursor } from "@/components/shared/cursor"
 import { ScrollProgress } from "@/components/shared/scroll-progress"
 import { RedBannerHeading } from "@/components/ui/red-banner-heading"
 import { VerticalLabel } from "@/components/shared/vertical-label"
-import Image from 'next/image';
 import { Projects } from "@/sections/projects"
 import { Parallax } from "@/components/shared/parallax"
 import { Highlighter } from "@/components/ui/highlighter"
@@ -99,7 +97,6 @@ const PROJECTS = [
 export default function Portfolio() {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <SmoothScroll />
       <Cursor />
       <ScrollProgress />
       <Navbar />
@@ -107,48 +104,149 @@ export default function Portfolio() {
       {/* Hero Section — full viewport */}
       <Hero />
 
-      {/* Section 02: Biography (Normal Scroll, Z-index 20) */}
-      <section id="about" className="relative pt-16 lg:pt-24 pb-12 w-full px-4 lg:px-12 bg-background z-20">
-        <VerticalLabel number="02" text="CONTEXT" />
-        <div className="designer-grid relative z-10 items-start">
-          <Parallax speed={0.15} className="col-span-12 lg:col-span-7">
-            <RedBannerHeading title="BIOGRAPHY" subtitle="02 — CONTEXT" />
-            <div className="mt-8 space-y-6 text-lg md:text-xl text-muted-foreground leading-relaxed">
-              <p>
-                <Highlighter color="neon" delay={600}>AI/ML Engineer × Full-Stack Software Engineer</Highlighter>. I operate across the entire technology stack, balancing heavy data computation with pixel-perfect frontend design. I specialize in building complex AI systems—from model training, LLM fine-tuning, and Deep Learning to deploying intelligent RAG architectures using modern MLOps. I pair this AI expertise with robust full-stack engineering, using Next.js, Node.js, and DevOps workflows to build scalable, zero-downtime applications. For me, engineering is as much an art as it is a science. When I'm not writing code or deploying containers, my creativity flows onto the canvas as a <Highlighter color="neon" delay={600}>Greek mythological sketch artist</Highlighter>. I believe that true innovation happens at the intersection of structured logic and unbounded creativity.
+      {/* Section 02: About — Architecture-style editorial layout */}
+      <section
+        id="about"
+        className="relative w-full bg-white overflow-hidden z-20 min-h-screen"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
+      >
+        {/* ── Absolutely positioned ABOUT text — free from any container ── */}
+        <div
+          className="absolute top-0 left-0 bottom-0 pointer-events-none select-none z-0"
+          style={{ transform: "translateX(-25%)" }}
+        >
+          <span
+            className="font-black text-black uppercase block h-full"
+            style={{
+              fontSize: "clamp(7rem,16vw,15rem)",
+              writingMode: "vertical-rl",
+              letterSpacing: "-0.04em",
+              lineHeight: 1,
+              userSelect: "none",
+            }}
+          >
+            About
+          </span>
+        </div>
+
+        {/* ── Content — padded left so it clears the visible part of the text ── */}
+        <div className="relative z-10 py-16 pr-8 lg:pr-16" style={{ paddingLeft: "clamp(80px, 10vw, 160px)" }}>
+          {/* Top meta row */}
+          <div className="flex items-baseline justify-between mb-12 pb-6 border-b border-black/10">
+            <div>
+              <p className="uppercase tracking-[0.18em] leading-tight" style={{ fontWeight: 100 }}>
+                <span className="text-3xl md:text-4xl" style={{ color: "#FB9C28", fontWeight: 100 }}>Hello,</span>
+                <span className="text-3xl md:text-4xl text-black font-black"> This is Shaurya</span>
               </p>
-              <div className="designer-grid mt-12 pt-12 border-t border-black/5">
-                <div className="col-span-12 md:col-span-6 space-y-2">
-                  <div className="mono-label">AVAILABILITY</div>
-                  <div className="text-foreground text-xl">Open to  <Highlighter color="peach" delay={600}>Internship</Highlighter> and <Highlighter color="peach" delay={600}>Part-time</Highlighter> opportunities</div>
-                </div>
-                <div className="col-span-12 md:col-span-6 space-y-2">
-                  <div className="mono-label">LOCATION</div>
-                  <div className="text-foreground text-xl">Noida, India — GMT +5:30</div>
+              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/40 mt-2">
+                AI / ML Engineer × Full-Stack Developer
+              </p>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-black/25 hidden md:block">
+              02 — Context
+            </span>
+          </div>
+
+          {/* Two-column body */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-12">
+
+            {/* Left info column */}
+            <div className="md:col-span-4 space-y-8">
+              <div className="space-y-1">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Location</p>
+                <p className="text-sm text-black/70">Noida, Uttar Pradesh</p>
+                <p className="font-mono text-xs text-black/35">GMT +5:30</p>
+              </div>
+
+              <div className="space-y-1">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Email</p>
+                <a
+                  href="mailto:shauryatiwari120@gmail.com"
+                  className="text-sm text-black/70 hover:text-black transition-colors break-all"
+                >
+                  shauryatiwari120@gmail.com
+                </a>
+              </div>
+
+              <div className="space-y-1">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Availability</p>
+                <p className="text-sm text-black/70">Open to Internship</p>
+                <p className="text-sm text-black/70">&amp; Part-time roles</p>
+              </div>
+
+              <div className="h-px bg-black/8 w-full" />
+
+              {/* Core skills list */}
+              <div className="space-y-2">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30 mb-3">Core Stack</p>
+                {[
+                  "Python / Java",
+                  "React / Next.js / Node.js",
+                  "Machine Learning",
+                  "LLM Fine-Tuning",
+                  "RAG / LangChain",
+                  "Docker / DevOps",
+                ].map((skill) => (
+                  <div key={skill} className="flex items-center gap-2">
+                    <span className="w-1 h-1 rounded-full bg-black/30 flex-shrink-0" />
+                    <span className="text-xs text-black/60">{skill}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right bio column */}
+            <div className="md:col-span-8 space-y-8">
+              {/* Bio */}
+              <div className="space-y-4">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Biography</p>
+                <p className="text-base text-black/65 leading-relaxed">
+                  I operate across the entire technology stack, balancing heavy data computation
+                  with pixel-perfect frontend design. I specialize in building complex AI systems —
+                  from model training, LLM fine-tuning, and Deep Learning to deploying intelligent
+                  RAG architectures using modern MLOps.
+                </p>
+                <p className="text-base text-black/65 leading-relaxed">
+                  I pair this AI expertise with robust full-stack engineering using Next.js, Node.js,
+                  and DevOps workflows to build scalable, zero-downtime applications. Engineering, for
+                  me, is as much an art as a science.
+                </p>
+                <p className="text-base text-black/65 leading-relaxed">
+                  When I&apos;m not writing code or deploying containers, my creativity flows onto the canvas
+                  as a <span className="text-black font-medium">Greek mythological sketch artist</span>.
+                  I believe true innovation lives at the intersection of structured logic and
+                  unbounded creativity.
+                </p>
+              </div>
+
+
+
+              {/* Interests */}
+              <div className="space-y-3">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Interests</p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Generative AI", "MLOps", "System Design", "Open Source",
+                    "Greek Mythology", "Sketch Art", "DSA",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="border border-black/12 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-black/50"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
-          </Parallax>
-
-          <div className="col-span-12 lg:col-span-5 h-full self-stretch mt-16 lg:mt-0">
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true }}
-              className="relative aspect-[3/4] lg:h-full overflow-hidden grayscale transition-all duration-1000"
-            >
-              <Image
-                src="/shauryaphoto.webp"
-                alt="Shaurya Tiwari"
-                fill
-                className="object-cover object-top"
-                priority
-              />
-            </motion.div>
           </div>
         </div>
       </section>
+
 
       {/* Layer Overlay Container - Z-index 30 ensures it's above Bio when it arrives */}
       <div className="relative z-30">
