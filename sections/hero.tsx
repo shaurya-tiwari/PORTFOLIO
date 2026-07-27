@@ -350,7 +350,7 @@ export function Hero() {
     >
       {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
-        className="relative flex flex-col justify-start md:justify-center pt-12 md:pt-0"
+        className="relative flex flex-col justify-start md:justify-center pt-32 md:pt-0"
         style={{ minHeight: "100vh", width: "100%", alignItems: "flex-end" }}
       >
         {/* ── Image box: mobile size increased and shifted right | desktop centered ── */}
@@ -376,7 +376,7 @@ export function Hero() {
           {/* ── SVG name — z:0, behind particles and photo ── */}
           {/* overflow:visible lets it bleed past the image box without clipping */}
           <div
-            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[4%] translate-y-[10%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
+            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[4%] -translate-y-[2%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
             style={{ zIndex: 0, overflow: "visible" }}
           >
             <NameSVG className="w-[80%] md:w-full" />

@@ -75,7 +75,7 @@ export function Navbar() {
                   left: 0,
                   width: "0%",
                   height: "1px",
-                  background: "#1a1a1a",
+                  background: "rgb(251, 153, 34)",
                   transition: "width 0.25s ease",
                 }}
                 className="group-hover:!w-full"
