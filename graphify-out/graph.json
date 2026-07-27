@@ -4,28 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "label": "name-svg.tsx",
-      "file_type": "code",
-      "source_file": "components/ui/name-svg.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "components_ui_name_svg",
-      "community": 9,
-      "community_name": "Community 9",
-      "norm_label": "name-svg.tsx"
-    },
-    {
-      "label": "NameSVG()",
-      "file_type": "code",
-      "source_file": "components/ui/name-svg.tsx",
-      "source_location": "L9",
-      "_origin": "ast",
-      "id": "components_ui_name_svg_namesvg",
-      "community": 9,
-      "community_name": "Community 9",
-      "norm_label": "namesvg()"
-    },
-    {
       "label": "hero.tsx",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
@@ -114,15 +92,37 @@
       "norm_label": "hero()"
     },
     {
+      "label": "name-svg.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/name-svg.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "name-svg.tsx",
+      "norm_label": "name-svg.tsx",
+      "id": "components_ui_name_svg"
+    },
+    {
+      "label": "NameSVG()",
+      "file_type": "code",
+      "source_file": "components/ui/name-svg.tsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "name-svg.tsx",
+      "norm_label": "namesvg()",
+      "id": "components_ui_name_svg_namesvg"
+    },
+    {
       "label": "navbar.tsx",
       "file_type": "code",
       "source_file": "sections/navbar.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_navbar",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navbar.tsx"
+      "norm_label": "navbar.tsx",
+      "id": "sections_navbar"
     },
     {
       "label": "navItems",
@@ -130,10 +130,10 @@
       "source_file": "sections/navbar.tsx",
       "source_location": "L6",
       "_origin": "ast",
-      "id": "sections_navbar_navitems",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navitems"
+      "norm_label": "navitems",
+      "id": "sections_navbar_navitems"
     },
     {
       "label": "Navbar()",
@@ -141,10 +141,10 @@
       "source_file": "sections/navbar.tsx",
       "source_location": "L14",
       "_origin": "ast",
-      "id": "sections_navbar_navbar",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navbar()"
+      "norm_label": "navbar()",
+      "id": "sections_navbar_navbar"
     },
     {
       "label": "page.tsx",
@@ -2043,41 +2043,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components/ui/name-svg.tsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "components_ui_name_svg",
-      "target": "components_ui_name_svg_namesvg",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "sections_hero",
-      "target": "components_ui_name_svg",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "sections_hero",
-      "target": "components_ui_name_svg_namesvg",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "sections/hero.tsx",
       "source_location": "L103",
       "weight": 1.0,
@@ -2203,13 +2168,24 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "components/ui/name-svg.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "confidence_score": 1.0,
+      "source": "components_ui_name_svg",
+      "target": "components_ui_name_svg_namesvg"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "sections/navbar.tsx",
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_navbar",
-      "target": "sections_navbar_navbar",
-      "confidence_score": 1.0
+      "target": "sections_navbar_navbar"
     },
     {
       "relation": "contains",
@@ -2218,9 +2194,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_navbar",
-      "target": "sections_navbar_navitems",
-      "confidence_score": 1.0
+      "target": "sections_navbar_navitems"
     },
     {
       "relation": "contains",
@@ -4114,5 +4090,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ba3c040e5c90b7215ce0296cb7ee21ecdc5f68a2"
+  "built_at_commit": "c923ea2407121604f840b155af6d491eeee4d18e"
 }

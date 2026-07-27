@@ -125,13 +125,13 @@
     "semantic_hash": "c141f33f78736fc14be82751aa1814f3"
   },
   "sections/hero.tsx": {
-    "mtime": 1785015041.0775259,
-    "ast_hash": "12fd0827787bc597bffd84cfae139e4e",
+    "mtime": 1785178404.2855253,
+    "ast_hash": "4623c3a1b2a77bd2cc4b213f2b9dcf6c",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1785014443.1384468,
-    "ast_hash": "08bcf2d9d1c90f2bb1f0842e48d928fd",
+    "mtime": 1785169420.912369,
+    "ast_hash": "1bef93a3554395f07de58ed651afc5a8",
     "semantic_hash": ""
   },
   "sections/projects.tsx": {
@@ -245,8 +245,13 @@
     "semantic_hash": ""
   },
   "public/shauryanamesvg.svg": {
-    "mtime": 1785083877.4915614,
-    "ast_hash": "8b2b23fc9016d245dc08b38ff7ce3327",
+    "mtime": 1785084175.8184757,
+    "ast_hash": "e915cdc66d9b40e92f4ee4517a75cdc8",
+    "semantic_hash": ""
+  },
+  "components/ui/name-svg.tsx": {
+    "mtime": 1785174796.8401105,
+    "ast_hash": "bf98a1931dc3c5a3c88dc47ca5e68786",
     "semantic_hash": ""
   }
 }

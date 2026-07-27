@@ -120,9 +120,8 @@ export function Hero() {
 
     const setCanvasDimensions = () => {
       devicePixelRatio = window.devicePixelRatio || 1
-      const rect = canvas.getBoundingClientRect()
-      width = rect.width
-      height = rect.height
+      width = canvas.clientWidth
+      height = canvas.clientHeight
       canvas.width = width * devicePixelRatio
       canvas.height = height * devicePixelRatio
       ctx.setTransform(1, 0, 0, 1, 0, 0)
@@ -354,22 +353,18 @@ export function Hero() {
         className="relative flex flex-col justify-start md:justify-center pt-12 md:pt-0"
         style={{ minHeight: "100vh", width: "100%", alignItems: "flex-end" }}
       >
-        {/* ── Image box: 155vw shifted-right on mobile | 75vw centered on desktop ── */}
+        {/* ── Image box: mobile size increased and shifted right | desktop centered ── */}
         <div
           className="relative flex justify-center
-            w-[155vw] translate-x-[22%]
+            w-[195vw] translate-x-[30%]
             md:w-[75vw] md:translate-x-0 md:mx-auto
             max-w-[1100px]"
           style={{ overflow: "visible" }}
         >
           {/* ── Particle canvas — z:0 behind everything ── */}
           <div
-            className="absolute pointer-events-none w-[110%] md:w-[160%] h-[120px] md:h-[clamp(120px,15vw,220px)] top-[60%] md:top-[68%]"
-            style={{
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              zIndex: 1,
-            }}
+            className="absolute pointer-events-none w-[120px] md:w-[160%] h-[200vw] md:h-[clamp(120px,15vw,220px)] top-[60%] md:top-[68%] left-[60%] md:left-1/2 -translate-x-1/2 -translate-y-1/2 origin-center"
+            style={{ zIndex: 1 }}
           >
             <canvas
               ref={canvasRef}
@@ -381,10 +376,10 @@ export function Hero() {
           {/* ── SVG name — z:0, behind particles and photo ── */}
           {/* overflow:visible lets it bleed past the image box without clipping */}
           <div
-            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center -translate-x-[5%] -translate-y-[2%] md:translate-x-0 md:translate-y-0"
+            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[4%] translate-y-[10%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
             style={{ zIndex: 0, overflow: "visible" }}
           >
-            <NameSVG className="w-[68%] md:w-full" />
+            <NameSVG className="w-[80%] md:w-full" />
           </div>
 
           {/* Ground shadow — z:2 */}

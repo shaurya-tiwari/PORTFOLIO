@@ -5,12 +5,12 @@
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 185 nodes · 183 edges · 26 communities (18 shown, 8 thin omitted)
+- 185 nodes · 181 edges · 27 communities (18 shown, 9 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ba3c040e`
+- Built from commit: `c923ea24`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,7 +59,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 8 thin omitted)
+## Communities (27 total, 9 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.10
@@ -97,10 +97,6 @@ Nodes (8): name, private, scripts, build, dev, lint, start, version
 Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
-### Community 9 - "Community 9"
-Cohesion: 0.31
-Nodes (3): NameSVG(), Hero(), Quadtree
-
 ### Community 12 - "experience.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
@@ -112,7 +108,7 @@ Nodes (5): ContactForm, Experience, PROJECTS, Parallax(), ParallaxProps
 ## Knowledge Gaps
 - **90 isolated node(s):** `navItems`, `Experience`, `ContactForm`, `PROJECTS`, `ParallaxProps` (+85 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
