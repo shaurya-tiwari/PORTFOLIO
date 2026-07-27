@@ -364,7 +364,7 @@ export function Hero() {
         >
           {/* ── Particle canvas — z:0 behind everything ── */}
           <div
-            className="absolute pointer-events-none w-[110%] md:w-[160%] h-[120px] md:h-[clamp(150px,25vw,340px)] top-[60%] md:top-[75%]"
+            className="absolute pointer-events-none w-[110%] md:w-[160%] h-[120px] md:h-[clamp(120px,15vw,220px)] top-[60%] md:top-[68%]"
             style={{
               left: "50%",
               transform: "translate(-50%, -50%)",

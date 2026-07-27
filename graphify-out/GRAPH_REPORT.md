@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-07-26)
+# Graph Report - PORTFOLIO  (2026-07-28)
 
 ## Corpus Check
-- 33 files · ~66,146 words
+- 34 files · ~67,637 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 183 nodes · 180 edges · 26 communities (17 shown, 9 thin omitted)
+- 185 nodes · 183 edges · 26 communities (18 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `af5f334a`
+- Built from commit: `ba3c040e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,7 +59,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 9 thin omitted)
+## Communities (26 total, 8 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.10
@@ -97,6 +97,10 @@ Nodes (8): name, private, scripts, build, dev, lint, start, version
 Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
+### Community 9 - "Community 9"
+Cohesion: 0.31
+Nodes (3): NameSVG(), Hero(), Quadtree
+
 ### Community 12 - "experience.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
@@ -106,20 +110,20 @@ Cohesion: 0.25
 Nodes (5): ContactForm, Experience, PROJECTS, Parallax(), ParallaxProps
 
 ## Knowledge Gaps
-- **90 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `ParallaxProps`, `name` (+85 more)
+- **90 isolated node(s):** `navItems`, `Experience`, `ContactForm`, `PROJECTS`, `ParallaxProps` (+85 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+- **What connects `navItems`, `Experience`, `ContactForm` to the rest of the system?**
   _90 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._

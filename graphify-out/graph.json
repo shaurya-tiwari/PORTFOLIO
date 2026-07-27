@@ -4,642 +4,26 @@
   "graph": {},
   "nodes": [
     {
-      "label": "page.tsx",
+      "label": "name-svg.tsx",
       "file_type": "code",
-      "source_file": "app/page.tsx",
+      "source_file": "components/ui/name-svg.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_page",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "page.tsx"
+      "id": "components_ui_name_svg",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "name-svg.tsx"
     },
     {
-      "label": "Experience",
+      "label": "NameSVG()",
       "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L18",
-      "_origin": "ast",
-      "id": "app_page_experience",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "experience"
-    },
-    {
-      "label": "ContactForm",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L19",
-      "_origin": "ast",
-      "id": "app_page_contactform",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "contactform"
-    },
-    {
-      "label": "PageSection()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "_origin": "ast",
-      "id": "app_page_pagesection",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "pagesection()"
-    },
-    {
-      "label": "PROJECTS",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L46",
-      "_origin": "ast",
-      "id": "app_page_projects",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projects"
-    },
-    {
-      "label": "Portfolio()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L97",
-      "_origin": "ast",
-      "id": "app_page_portfolio",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "portfolio()"
-    },
-    {
-      "label": "parallax.tsx",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "components_shared_parallax",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallax.tsx"
-    },
-    {
-      "label": "ParallaxProps",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "id": "components_shared_parallax_parallaxprops",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallaxprops"
-    },
-    {
-      "label": "Parallax()",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L13",
-      "_origin": "ast",
-      "id": "components_shared_parallax_parallax",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallax()"
-    },
-    {
-      "label": "package.json",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L1",
-      "_origin": "ast",
-      "id": "package",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "package.json"
-    },
-    {
-      "label": "name",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L2",
-      "_origin": "ast",
-      "id": "package_name",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "name"
-    },
-    {
-      "label": "version",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L3",
-      "_origin": "ast",
-      "id": "package_version",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "version"
-    },
-    {
-      "label": "private",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L4",
-      "_origin": "ast",
-      "id": "package_private",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "private"
-    },
-    {
-      "label": "scripts",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L5",
-      "_origin": "ast",
-      "id": "package_scripts",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "scripts"
-    },
-    {
-      "label": "dev",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L6",
-      "_origin": "ast",
-      "id": "package_scripts_dev",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "dev"
-    },
-    {
-      "label": "build",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L7",
-      "_origin": "ast",
-      "id": "package_scripts_build",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "build"
-    },
-    {
-      "label": "start",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L8",
-      "_origin": "ast",
-      "id": "package_scripts_start",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "start"
-    },
-    {
-      "label": "lint",
-      "file_type": "code",
-      "source_file": "package.json",
+      "source_file": "components/ui/name-svg.tsx",
       "source_location": "L9",
       "_origin": "ast",
-      "id": "package_scripts_lint",
-      "community": 7,
-      "community_name": "Community 7",
-      "norm_label": "lint"
-    },
-    {
-      "label": "dependencies",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L11",
-      "_origin": "ast",
-      "id": "package_dependencies",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "dependencies"
-    },
-    {
-      "label": "@radix-ui/react-slot",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L12",
-      "_origin": "ast",
-      "id": "package_dependencies_radix_ui_react_slot",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "@radix-ui/react-slot"
-    },
-    {
-      "label": "@radix-ui/react-slot",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L12",
-      "_origin": "ast",
-      "id": "radix_ui_react_slot",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "@radix-ui/react-slot"
-    },
-    {
-      "label": "class-variance-authority",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L13",
-      "_origin": "ast",
-      "id": "package_dependencies_class_variance_authority",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "class-variance-authority"
-    },
-    {
-      "label": "class-variance-authority",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L13",
-      "_origin": "ast",
-      "id": "class_variance_authority",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "class-variance-authority"
-    },
-    {
-      "label": "clsx",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L14",
-      "_origin": "ast",
-      "id": "package_dependencies_clsx",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "clsx"
-    },
-    {
-      "label": "clsx",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L14",
-      "_origin": "ast",
-      "id": "clsx",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "clsx"
-    },
-    {
-      "label": "framer-motion",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L15",
-      "_origin": "ast",
-      "id": "package_dependencies_framer_motion",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "framer-motion"
-    },
-    {
-      "label": "framer-motion",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L15",
-      "_origin": "ast",
-      "id": "framer_motion",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "framer-motion"
-    },
-    {
-      "label": "lucide-react",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L16",
-      "_origin": "ast",
-      "id": "package_dependencies_lucide_react",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "lucide-react"
-    },
-    {
-      "label": "lucide-react",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L16",
-      "_origin": "ast",
-      "id": "lucide_react",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "lucide-react"
-    },
-    {
-      "label": "next",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L17",
-      "_origin": "ast",
-      "id": "package_dependencies_next",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "next"
-    },
-    {
-      "label": "next",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L17",
-      "_origin": "ast",
-      "id": "next",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "next"
-    },
-    {
-      "label": "react",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L18",
-      "_origin": "ast",
-      "id": "package_dependencies_react",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "react"
-    },
-    {
-      "label": "react",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L18",
-      "_origin": "ast",
-      "id": "react",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "react"
-    },
-    {
-      "label": "react-dom",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L19",
-      "_origin": "ast",
-      "id": "package_dependencies_react_dom",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "react-dom"
-    },
-    {
-      "label": "react-dom",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L19",
-      "_origin": "ast",
-      "id": "react_dom",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "react-dom"
-    },
-    {
-      "label": "swiper",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L20",
-      "_origin": "ast",
-      "id": "package_dependencies_swiper",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "swiper"
-    },
-    {
-      "label": "swiper",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L20",
-      "_origin": "ast",
-      "id": "swiper",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "swiper"
-    },
-    {
-      "label": "tailwind-merge",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L21",
-      "_origin": "ast",
-      "id": "package_dependencies_tailwind_merge",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "tailwind-merge"
-    },
-    {
-      "label": "tailwind-merge",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L21",
-      "_origin": "ast",
-      "id": "tailwind_merge",
-      "community": 0,
-      "community_name": "dependencies",
-      "norm_label": "tailwind-merge"
-    },
-    {
-      "label": "devDependencies",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L23",
-      "_origin": "ast",
-      "id": "package_devdependencies",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "devdependencies"
-    },
-    {
-      "label": "@types/node",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L24",
-      "_origin": "ast",
-      "id": "package_devdependencies_types_node",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/node"
-    },
-    {
-      "label": "@types/node",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L24",
-      "_origin": "ast",
-      "id": "types_node",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/node"
-    },
-    {
-      "label": "@types/react",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L25",
-      "_origin": "ast",
-      "id": "package_devdependencies_types_react",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/react"
-    },
-    {
-      "label": "@types/react",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L25",
-      "_origin": "ast",
-      "id": "types_react",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/react"
-    },
-    {
-      "label": "@types/react-dom",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L26",
-      "_origin": "ast",
-      "id": "package_devdependencies_types_react_dom",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/react-dom"
-    },
-    {
-      "label": "@types/react-dom",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L26",
-      "_origin": "ast",
-      "id": "types_react_dom",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "@types/react-dom"
-    },
-    {
-      "label": "autoprefixer",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L27",
-      "_origin": "ast",
-      "id": "package_devdependencies_autoprefixer",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "autoprefixer"
-    },
-    {
-      "label": "autoprefixer",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L27",
-      "_origin": "ast",
-      "id": "autoprefixer",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "autoprefixer"
-    },
-    {
-      "label": "eslint",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L28",
-      "_origin": "ast",
-      "id": "package_devdependencies_eslint",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "eslint"
-    },
-    {
-      "label": "eslint",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L28",
-      "_origin": "ast",
-      "id": "eslint",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "eslint"
-    },
-    {
-      "label": "eslint-config-next",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L29",
-      "_origin": "ast",
-      "id": "package_devdependencies_eslint_config_next",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "eslint-config-next"
-    },
-    {
-      "label": "eslint-config-next",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L29",
-      "_origin": "ast",
-      "id": "eslint_config_next",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "eslint-config-next"
-    },
-    {
-      "label": "postcss",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L30",
-      "_origin": "ast",
-      "id": "package_devdependencies_postcss",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "postcss"
-    },
-    {
-      "label": "postcss",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L30",
-      "_origin": "ast",
-      "id": "postcss",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "postcss"
-    },
-    {
-      "label": "tailwindcss",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L31",
-      "_origin": "ast",
-      "id": "package_devdependencies_tailwindcss",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "tailwindcss"
-    },
-    {
-      "label": "tailwindcss",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L31",
-      "_origin": "ast",
-      "id": "tailwindcss",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "tailwindcss"
-    },
-    {
-      "label": "typescript",
-      "file_type": "code",
-      "source_file": "package.json",
-      "source_location": "L32",
-      "_origin": "ast",
-      "id": "package_devdependencies_typescript",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "typescript"
-    },
-    {
-      "label": "typescript",
-      "file_type": "concept",
-      "source_file": "package.json",
-      "source_location": "L32",
-      "_origin": "ast",
-      "id": "typescript",
-      "community": 1,
-      "community_name": "devDependencies",
-      "norm_label": "typescript"
+      "id": "components_ui_name_svg_namesvg",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "namesvg()"
     },
     {
       "label": "hero.tsx",
@@ -647,87 +31,87 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "sections_hero",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "hero.tsx",
-      "id": "sections_hero"
+      "norm_label": "hero.tsx"
     },
     {
       "label": "Quadtree",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
+      "id": "sections_hero_quadtree",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "quadtree",
-      "id": "sections_hero_quadtree"
+      "norm_label": "quadtree"
     },
     {
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
+      "id": "sections_hero_quadtree_constructor",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".constructor()",
-      "id": "sections_hero_quadtree_constructor"
+      "norm_label": ".constructor()"
     },
     {
       "label": ".subdivide()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "_origin": "ast",
+      "id": "sections_hero_quadtree_subdivide",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".subdivide()",
-      "id": "sections_hero_quadtree_subdivide"
+      "norm_label": ".subdivide()"
     },
     {
       "label": ".insert()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L42",
+      "source_location": "L43",
       "_origin": "ast",
+      "id": "sections_hero_quadtree_insert",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".insert()",
-      "id": "sections_hero_quadtree_insert"
+      "norm_label": ".insert()"
     },
     {
       "label": ".queryRange()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L68",
+      "source_location": "L69",
       "_origin": "ast",
+      "id": "sections_hero_quadtree_queryrange",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".queryrange()",
-      "id": "sections_hero_quadtree_queryrange"
+      "norm_label": ".queryrange()"
     },
     {
       "label": ".intersects()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L92",
+      "source_location": "L93",
       "_origin": "ast",
+      "id": "sections_hero_quadtree_intersects",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".intersects()",
-      "id": "sections_hero_quadtree_intersects"
+      "norm_label": ".intersects()"
     },
     {
       "label": "Hero()",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
-      "source_location": "L102",
+      "source_location": "L103",
       "_origin": "ast",
+      "id": "sections_hero_hero",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "hero()",
-      "id": "sections_hero_hero"
+      "norm_label": "hero()"
     },
     {
       "label": "navbar.tsx",
@@ -735,10 +119,10 @@
       "source_file": "sections/navbar.tsx",
       "source_location": "L1",
       "_origin": "ast",
+      "id": "sections_navbar",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navbar.tsx",
-      "id": "sections_navbar"
+      "norm_label": "navbar.tsx"
     },
     {
       "label": "navItems",
@@ -746,10 +130,10 @@
       "source_file": "sections/navbar.tsx",
       "source_location": "L6",
       "_origin": "ast",
+      "id": "sections_navbar_navitems",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navitems",
-      "id": "sections_navbar_navitems"
+      "norm_label": "navitems"
     },
     {
       "label": "Navbar()",
@@ -757,10 +141,648 @@
       "source_file": "sections/navbar.tsx",
       "source_location": "L14",
       "_origin": "ast",
+      "id": "sections_navbar_navbar",
       "community": 10,
       "community_name": "navbar.tsx",
-      "norm_label": "navbar()",
-      "id": "sections_navbar_navbar"
+      "norm_label": "navbar()"
+    },
+    {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "page.tsx",
+      "id": "app_page"
+    },
+    {
+      "label": "Experience",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L18",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "experience",
+      "id": "app_page_experience"
+    },
+    {
+      "label": "ContactForm",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L19",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "contactform",
+      "id": "app_page_contactform"
+    },
+    {
+      "label": "PageSection()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "pagesection()",
+      "id": "app_page_pagesection"
+    },
+    {
+      "label": "PROJECTS",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L46",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projects",
+      "id": "app_page_projects"
+    },
+    {
+      "label": "Portfolio()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L97",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "portfolio()",
+      "id": "app_page_portfolio"
+    },
+    {
+      "label": "parallax.tsx",
+      "file_type": "code",
+      "source_file": "components/shared/parallax.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "parallax.tsx",
+      "id": "components_shared_parallax"
+    },
+    {
+      "label": "ParallaxProps",
+      "file_type": "code",
+      "source_file": "components/shared/parallax.tsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "parallaxprops",
+      "id": "components_shared_parallax_parallaxprops"
+    },
+    {
+      "label": "Parallax()",
+      "file_type": "code",
+      "source_file": "components/shared/parallax.tsx",
+      "source_location": "L13",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "parallax()",
+      "id": "components_shared_parallax_parallax"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "package.json",
+      "id": "package"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "name",
+      "id": "package_name"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "version",
+      "id": "package_version"
+    },
+    {
+      "label": "private",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "private",
+      "id": "package_private"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "scripts",
+      "id": "package_scripts"
+    },
+    {
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "dev",
+      "id": "package_scripts_dev"
+    },
+    {
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L7",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "build",
+      "id": "package_scripts_build"
+    },
+    {
+      "label": "start",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "start",
+      "id": "package_scripts_start"
+    },
+    {
+      "label": "lint",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "Community 7",
+      "norm_label": "lint",
+      "id": "package_scripts_lint"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "dependencies",
+      "id": "package_dependencies"
+    },
+    {
+      "label": "@radix-ui/react-slot",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "@radix-ui/react-slot",
+      "id": "package_dependencies_radix_ui_react_slot"
+    },
+    {
+      "label": "@radix-ui/react-slot",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "@radix-ui/react-slot",
+      "id": "radix_ui_react_slot"
+    },
+    {
+      "label": "class-variance-authority",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "class-variance-authority",
+      "id": "package_dependencies_class_variance_authority"
+    },
+    {
+      "label": "class-variance-authority",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "class-variance-authority",
+      "id": "class_variance_authority"
+    },
+    {
+      "label": "clsx",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "clsx",
+      "id": "package_dependencies_clsx"
+    },
+    {
+      "label": "clsx",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "clsx",
+      "id": "clsx"
+    },
+    {
+      "label": "framer-motion",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "framer-motion",
+      "id": "package_dependencies_framer_motion"
+    },
+    {
+      "label": "framer-motion",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "framer-motion",
+      "id": "framer_motion"
+    },
+    {
+      "label": "lucide-react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "lucide-react",
+      "id": "package_dependencies_lucide_react"
+    },
+    {
+      "label": "lucide-react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "lucide-react",
+      "id": "lucide_react"
+    },
+    {
+      "label": "next",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "next",
+      "id": "package_dependencies_next"
+    },
+    {
+      "label": "next",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "next",
+      "id": "next"
+    },
+    {
+      "label": "react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "react",
+      "id": "package_dependencies_react"
+    },
+    {
+      "label": "react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "react",
+      "id": "react"
+    },
+    {
+      "label": "react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "react-dom",
+      "id": "package_dependencies_react_dom"
+    },
+    {
+      "label": "react-dom",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "react-dom",
+      "id": "react_dom"
+    },
+    {
+      "label": "swiper",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "swiper",
+      "id": "package_dependencies_swiper"
+    },
+    {
+      "label": "swiper",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "swiper",
+      "id": "swiper"
+    },
+    {
+      "label": "tailwind-merge",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "tailwind-merge",
+      "id": "package_dependencies_tailwind_merge"
+    },
+    {
+      "label": "tailwind-merge",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast",
+      "community": 0,
+      "community_name": "dependencies",
+      "norm_label": "tailwind-merge",
+      "id": "tailwind_merge"
+    },
+    {
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "devdependencies",
+      "id": "package_devdependencies"
+    },
+    {
+      "label": "@types/node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/node",
+      "id": "package_devdependencies_types_node"
+    },
+    {
+      "label": "@types/node",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/node",
+      "id": "types_node"
+    },
+    {
+      "label": "@types/react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/react",
+      "id": "package_devdependencies_types_react"
+    },
+    {
+      "label": "@types/react",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/react",
+      "id": "types_react"
+    },
+    {
+      "label": "@types/react-dom",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/react-dom",
+      "id": "package_devdependencies_types_react_dom"
+    },
+    {
+      "label": "@types/react-dom",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L26",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "@types/react-dom",
+      "id": "types_react_dom"
+    },
+    {
+      "label": "autoprefixer",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "autoprefixer",
+      "id": "package_devdependencies_autoprefixer"
+    },
+    {
+      "label": "autoprefixer",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "autoprefixer",
+      "id": "autoprefixer"
+    },
+    {
+      "label": "eslint",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "eslint",
+      "id": "package_devdependencies_eslint"
+    },
+    {
+      "label": "eslint",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "eslint",
+      "id": "eslint"
+    },
+    {
+      "label": "eslint-config-next",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L29",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "eslint-config-next",
+      "id": "package_devdependencies_eslint_config_next"
+    },
+    {
+      "label": "eslint-config-next",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L29",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "eslint-config-next",
+      "id": "eslint_config_next"
+    },
+    {
+      "label": "postcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "postcss",
+      "id": "package_devdependencies_postcss"
+    },
+    {
+      "label": "postcss",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L30",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "postcss",
+      "id": "postcss"
+    },
+    {
+      "label": "tailwindcss",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "tailwindcss",
+      "id": "package_devdependencies_tailwindcss"
+    },
+    {
+      "label": "tailwindcss",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L31",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "tailwindcss",
+      "id": "tailwindcss"
+    },
+    {
+      "label": "typescript",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L32",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "typescript",
+      "id": "package_devdependencies_typescript"
+    },
+    {
+      "label": "typescript",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L32",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "devDependencies",
+      "norm_label": "typescript",
+      "id": "typescript"
     },
     {
       "label": "robots.ts",
@@ -2021,13 +2043,195 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "components/ui/name-svg.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_ui_name_svg",
+      "target": "components_ui_name_svg_namesvg",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "components_ui_name_svg",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "components_ui_name_svg_namesvg",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "sections_hero_hero",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "sections_hero_quadtree",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_insert",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_intersects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_queryrange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_subdivide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree_insert",
+      "target": "sections_hero_quadtree_subdivide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L295",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_hero",
+      "target": "sections_hero_quadtree_insert",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L304",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_hero",
+      "target": "sections_hero_quadtree_queryrange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree_queryrange",
+      "target": "sections_hero_quadtree_intersects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
       "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_contactform",
-      "confidence_score": 1.0
+      "target": "app_page_contactform"
     },
     {
       "relation": "contains",
@@ -2036,9 +2240,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_experience",
-      "confidence_score": 1.0
+      "target": "app_page_experience"
     },
     {
       "relation": "contains",
@@ -2047,9 +2251,9 @@
       "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_pagesection",
-      "confidence_score": 1.0
+      "target": "app_page_pagesection"
     },
     {
       "relation": "contains",
@@ -2058,9 +2262,9 @@
       "source_location": "L97",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_portfolio",
-      "confidence_score": 1.0
+      "target": "app_page_portfolio"
     },
     {
       "relation": "contains",
@@ -2069,9 +2273,9 @@
       "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "app_page_projects",
-      "confidence_score": 1.0
+      "target": "app_page_projects"
     },
     {
       "relation": "imports_from",
@@ -2081,9 +2285,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "components_shared_parallax",
-      "confidence_score": 1.0
+      "target": "components_shared_parallax"
     },
     {
       "relation": "imports",
@@ -2093,9 +2297,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "components_shared_parallax_parallax",
-      "confidence_score": 1.0
+      "target": "components_shared_parallax_parallax"
     },
     {
       "relation": "contains",
@@ -2104,9 +2308,9 @@
       "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_shared_parallax",
-      "target": "components_shared_parallax_parallax",
-      "confidence_score": 1.0
+      "target": "components_shared_parallax_parallax"
     },
     {
       "relation": "contains",
@@ -2115,9 +2319,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_shared_parallax",
-      "target": "components_shared_parallax_parallaxprops",
-      "confidence_score": 1.0
+      "target": "components_shared_parallax_parallaxprops"
     },
     {
       "relation": "contains",
@@ -2126,9 +2330,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_dependencies",
-      "confidence_score": 1.0
+      "target": "package_dependencies"
     },
     {
       "relation": "contains",
@@ -2137,9 +2341,9 @@
       "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_devdependencies",
-      "confidence_score": 1.0
+      "target": "package_devdependencies"
     },
     {
       "relation": "contains",
@@ -2148,9 +2352,9 @@
       "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_name",
-      "confidence_score": 1.0
+      "target": "package_name"
     },
     {
       "relation": "contains",
@@ -2159,9 +2363,9 @@
       "source_location": "L4",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_private",
-      "confidence_score": 1.0
+      "target": "package_private"
     },
     {
       "relation": "contains",
@@ -2170,9 +2374,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_scripts",
-      "confidence_score": 1.0
+      "target": "package_scripts"
     },
     {
       "relation": "contains",
@@ -2181,9 +2385,9 @@
       "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package",
-      "target": "package_version",
-      "confidence_score": 1.0
+      "target": "package_version"
     },
     {
       "relation": "contains",
@@ -2192,9 +2396,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_build",
-      "confidence_score": 1.0
+      "target": "package_scripts_build"
     },
     {
       "relation": "contains",
@@ -2203,9 +2407,9 @@
       "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_dev",
-      "confidence_score": 1.0
+      "target": "package_scripts_dev"
     },
     {
       "relation": "contains",
@@ -2214,9 +2418,9 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_lint",
-      "confidence_score": 1.0
+      "target": "package_scripts_lint"
     },
     {
       "relation": "contains",
@@ -2225,9 +2429,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_scripts",
-      "target": "package_scripts_start",
-      "confidence_score": 1.0
+      "target": "package_scripts_start"
     },
     {
       "relation": "contains",
@@ -2236,9 +2440,9 @@
       "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_class_variance_authority",
-      "confidence_score": 1.0
+      "target": "package_dependencies_class_variance_authority"
     },
     {
       "relation": "contains",
@@ -2247,9 +2451,9 @@
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_clsx",
-      "confidence_score": 1.0
+      "target": "package_dependencies_clsx"
     },
     {
       "relation": "contains",
@@ -2258,9 +2462,9 @@
       "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_framer_motion",
-      "confidence_score": 1.0
+      "target": "package_dependencies_framer_motion"
     },
     {
       "relation": "contains",
@@ -2269,9 +2473,9 @@
       "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_lucide_react",
-      "confidence_score": 1.0
+      "target": "package_dependencies_lucide_react"
     },
     {
       "relation": "contains",
@@ -2280,9 +2484,9 @@
       "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_next",
-      "confidence_score": 1.0
+      "target": "package_dependencies_next"
     },
     {
       "relation": "contains",
@@ -2291,9 +2495,9 @@
       "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_radix_ui_react_slot",
-      "confidence_score": 1.0
+      "target": "package_dependencies_radix_ui_react_slot"
     },
     {
       "relation": "contains",
@@ -2302,9 +2506,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_react",
-      "confidence_score": 1.0
+      "target": "package_dependencies_react"
     },
     {
       "relation": "contains",
@@ -2313,9 +2517,9 @@
       "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_react_dom",
-      "confidence_score": 1.0
+      "target": "package_dependencies_react_dom"
     },
     {
       "relation": "contains",
@@ -2324,9 +2528,9 @@
       "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_swiper",
-      "confidence_score": 1.0
+      "target": "package_dependencies_swiper"
     },
     {
       "relation": "contains",
@@ -2335,9 +2539,9 @@
       "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies",
-      "target": "package_dependencies_tailwind_merge",
-      "confidence_score": 1.0
+      "target": "package_dependencies_tailwind_merge"
     },
     {
       "relation": "imports",
@@ -2347,9 +2551,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_radix_ui_react_slot",
-      "target": "radix_ui_react_slot",
-      "confidence_score": 1.0
+      "target": "radix_ui_react_slot"
     },
     {
       "relation": "imports",
@@ -2359,9 +2563,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_class_variance_authority",
-      "target": "class_variance_authority",
-      "confidence_score": 1.0
+      "target": "class_variance_authority"
     },
     {
       "relation": "imports",
@@ -2371,9 +2575,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_clsx",
-      "target": "clsx",
-      "confidence_score": 1.0
+      "target": "clsx"
     },
     {
       "relation": "imports",
@@ -2383,9 +2587,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_framer_motion",
-      "target": "framer_motion",
-      "confidence_score": 1.0
+      "target": "framer_motion"
     },
     {
       "relation": "imports",
@@ -2395,9 +2599,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_lucide_react",
-      "target": "lucide_react",
-      "confidence_score": 1.0
+      "target": "lucide_react"
     },
     {
       "relation": "imports",
@@ -2407,9 +2611,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_next",
-      "target": "next",
-      "confidence_score": 1.0
+      "target": "next"
     },
     {
       "relation": "imports",
@@ -2419,9 +2623,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_react",
-      "target": "react",
-      "confidence_score": 1.0
+      "target": "react"
     },
     {
       "relation": "imports",
@@ -2431,9 +2635,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_react_dom",
-      "target": "react_dom",
-      "confidence_score": 1.0
+      "target": "react_dom"
     },
     {
       "relation": "imports",
@@ -2443,9 +2647,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_swiper",
-      "target": "swiper",
-      "confidence_score": 1.0
+      "target": "swiper"
     },
     {
       "relation": "imports",
@@ -2455,9 +2659,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_dependencies_tailwind_merge",
-      "target": "tailwind_merge",
-      "confidence_score": 1.0
+      "target": "tailwind_merge"
     },
     {
       "relation": "contains",
@@ -2466,9 +2670,9 @@
       "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_autoprefixer",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_autoprefixer"
     },
     {
       "relation": "contains",
@@ -2477,9 +2681,9 @@
       "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_eslint",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_eslint"
     },
     {
       "relation": "contains",
@@ -2488,9 +2692,9 @@
       "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_eslint_config_next",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_eslint_config_next"
     },
     {
       "relation": "contains",
@@ -2499,9 +2703,9 @@
       "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_postcss",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_postcss"
     },
     {
       "relation": "contains",
@@ -2510,9 +2714,9 @@
       "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_tailwindcss",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_tailwindcss"
     },
     {
       "relation": "contains",
@@ -2521,9 +2725,9 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_node",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_node"
     },
     {
       "relation": "contains",
@@ -2532,9 +2736,9 @@
       "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_react",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_react"
     },
     {
       "relation": "contains",
@@ -2543,9 +2747,9 @@
       "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_types_react_dom",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_types_react_dom"
     },
     {
       "relation": "contains",
@@ -2554,9 +2758,9 @@
       "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies",
-      "target": "package_devdependencies_typescript",
-      "confidence_score": 1.0
+      "target": "package_devdependencies_typescript"
     },
     {
       "relation": "imports",
@@ -2566,9 +2770,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_types_node",
-      "target": "types_node",
-      "confidence_score": 1.0
+      "target": "types_node"
     },
     {
       "relation": "imports",
@@ -2578,9 +2782,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_types_react",
-      "target": "types_react",
-      "confidence_score": 1.0
+      "target": "types_react"
     },
     {
       "relation": "imports",
@@ -2590,9 +2794,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_types_react_dom",
-      "target": "types_react_dom",
-      "confidence_score": 1.0
+      "target": "types_react_dom"
     },
     {
       "relation": "imports",
@@ -2602,9 +2806,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_autoprefixer",
-      "target": "autoprefixer",
-      "confidence_score": 1.0
+      "target": "autoprefixer"
     },
     {
       "relation": "imports",
@@ -2614,9 +2818,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_eslint",
-      "target": "eslint",
-      "confidence_score": 1.0
+      "target": "eslint"
     },
     {
       "relation": "imports",
@@ -2626,9 +2830,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_eslint_config_next",
-      "target": "eslint_config_next",
-      "confidence_score": 1.0
+      "target": "eslint_config_next"
     },
     {
       "relation": "imports",
@@ -2638,9 +2842,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_postcss",
-      "target": "postcss",
-      "confidence_score": 1.0
+      "target": "postcss"
     },
     {
       "relation": "imports",
@@ -2650,9 +2854,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_tailwindcss",
-      "target": "tailwindcss",
-      "confidence_score": 1.0
+      "target": "tailwindcss"
     },
     {
       "relation": "imports",
@@ -2662,156 +2866,9 @@
       "weight": 1.0,
       "context": "import",
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "package_devdependencies_typescript",
-      "target": "typescript",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L102",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero",
-      "target": "sections_hero_hero"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero",
-      "target": "sections_hero_quadtree"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_constructor"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L42",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_insert"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L92",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_intersects"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_queryrange"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L28",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_subdivide"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L57",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree_insert",
-      "target": "sections_hero_quadtree_subdivide"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L293",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_insert"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L302",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_queryrange"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree_queryrange",
-      "target": "sections_hero_quadtree_intersects"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "sections_navbar_navbar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "sections_navbar_navitems"
+      "target": "typescript"
     },
     {
       "relation": "contains",
@@ -4057,5 +4114,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "af5f334a361865646aab10c6ea8079eb8463b9e4"
+  "built_at_commit": "ba3c040e5c90b7215ce0296cb7ee21ecdc5f68a2"
 }
