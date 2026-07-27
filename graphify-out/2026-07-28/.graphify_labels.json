@@ -24,5 +24,6 @@
   "22": "scroll-progress.tsx",
   "23": "next.config.mjs",
   "24": "postcss.config.mjs",
-  "25": "tailwind.config.ts"
+  "25": "tailwind.config.ts",
+  "26": "name-svg.tsx"
 }

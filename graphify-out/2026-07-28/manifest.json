@@ -125,8 +125,8 @@
     "semantic_hash": "c141f33f78736fc14be82751aa1814f3"
   },
   "sections/hero.tsx": {
-    "mtime": 1785178404.2855253,
-    "ast_hash": "4623c3a1b2a77bd2cc4b213f2b9dcf6c",
+    "mtime": 1785178601.5327199,
+    "ast_hash": "f64dc85cd2c67f53d65efdcd5854d9ad",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {

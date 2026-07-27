@@ -2134,7 +2134,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "sections/hero.tsx",
-      "source_location": "L295",
+      "source_location": "L294",
       "weight": 1.0,
       "_origin": "ast",
       "source": "sections_hero_hero",
@@ -2146,7 +2146,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "sections/hero.tsx",
-      "source_location": "L304",
+      "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast",
       "source": "sections_hero_hero",
@@ -4090,5 +4090,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c923ea2407121604f840b155af6d491eeee4d18e"
+  "built_at_commit": "ce584e8f3be401e8a33170a2f9e4b4f426ce6db8"
 }
