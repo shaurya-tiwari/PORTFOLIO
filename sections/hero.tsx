@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
+import { NameSVG } from "@/components/ui/name-svg"
 
 // ✅ Quadtree implementation (unchanged)
 class Quadtree {
@@ -233,7 +234,8 @@ export function Hero() {
       const canvasWidth = canvas.width / devicePixelRatio
       const canvasHeight = canvas.height / devicePixelRatio
       const isSmall = window.innerWidth < 768
-      const currentGridSize = isSmall ? 28 : 38
+      // Tighter grid on mobile = more visible particles on narrow screen
+      const currentGridSize = isSmall ? 20 : 38
 
       const numX = Math.floor(canvasWidth / currentGridSize)
       const numY = Math.floor(canvasHeight / currentGridSize)
@@ -347,71 +349,70 @@ export function Hero() {
       className="relative w-full bg-white"
       style={{ minHeight: "100vh" }}
     >
-      {/* ── Particle canvas — centered strap behind SVG name ── */}
+      {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
-        ref={containerRef}
-        className="absolute w-full pointer-events-none"
-        style={{
-          top: "65%",
-          left: 0,
-          right: 0,
-          height: "180px",
-          transform: "translateY(-50%)",
-          zIndex: 0,
-        }}
+        className="relative flex flex-col justify-start md:justify-center pt-12 md:pt-0"
+        style={{ minHeight: "100vh", width: "100%", alignItems: "flex-end" }}
       >
-        <canvas
-          ref={canvasRef}
-          className="w-full h-full"
-          style={{ display: "block" }}
-        />
-      </div>
+        {/* ── Image box: 155vw shifted-right on mobile | 75vw centered on desktop ── */}
+        <div
+          className="relative flex justify-center
+            w-[155vw] translate-x-[22%]
+            md:w-[75vw] md:translate-x-0 md:mx-auto
+            max-w-[1100px]"
+          style={{ overflow: "visible" }}
+        >
+          {/* ── Particle canvas — z:0 behind everything ── */}
+          <div
+            className="absolute pointer-events-none w-[110%] md:w-[160%] h-[120px] md:h-[clamp(150px,25vw,340px)] top-[60%] md:top-[75%]"
+            style={{
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              zIndex: 1,
+            }}
+          >
+            <canvas
+              ref={canvasRef}
+              className="w-full h-full"
+              style={{ display: "block" }}
+            />
+          </div>
 
+          {/* ── SVG name — z:0, behind particles and photo ── */}
+          {/* overflow:visible lets it bleed past the image box without clipping */}
+          <div
+            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center -translate-x-[5%] -translate-y-[2%] md:translate-x-0 md:translate-y-0"
+            style={{ zIndex: 0, overflow: "visible" }}
+          >
+            <NameSVG className="w-[68%] md:w-full" />
+          </div>
 
-      {/* ── SVG name — behind person ── */}
-      <div
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
-        style={{ zIndex: 1 }}
-      >
-        <Image
-          src="/shauryanameSVG.svg"
-          alt="Shaurya"
-          width={1100}
-          height={350}
-          className="w-[95vw] max-w-[1100px] object-contain"
-          priority
-        />
-      </div>
-
-      {/* ── Person photo — front ── */}
-      <div
-        className="relative flex flex-col items-center justify-center"
-        style={{ zIndex: 2, minHeight: "100vh", width: "100%" }}
-      >
-        <div className="relative flex justify-center" style={{ width: "75vw", maxWidth: "1100px" }}>
-          {/* Real Ground Shadow */}
+          {/* Ground shadow — z:2 */}
           <div
             className="absolute"
             style={{
               bottom: "2%",
+              left: "5%",
               width: "90%",
               height: "50px",
               background: "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%)",
               filter: "blur(12px)",
-              zIndex: 0,
+              zIndex: 2,
             }}
           />
+
+          {/* ── Person photo — z:3, always in front ── */}
           <Image
             src="/heroshauryaimage.png"
             alt="Shaurya Tiwari"
             width={1536}
             height={1024}
-            className="object-contain relative z-10 w-full h-auto"
+            className="object-contain relative w-full h-auto"
+            style={{ zIndex: 3 }}
             priority
           />
         </div>
       </div>
-
     </div>
   )
 }

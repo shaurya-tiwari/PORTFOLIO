@@ -5,8 +5,8 @@
     "semantic_hash": "bdbf3d9ee916965ab92b5548d4a3a833"
   },
   "app/page.tsx": {
-    "mtime": 1785011201.8246925,
-    "ast_hash": "a59e6dc66e9c7f6fc10c398bb9f44738",
+    "mtime": 1785083458.289088,
+    "ast_hash": "67593661726dc84130947e65fb5a2d46",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -35,9 +35,9 @@
     "semantic_hash": "779d4a7d56f420115d6a31e706825a2e"
   },
   "components/shared/parallax.tsx": {
-    "mtime": 1780673986.212272,
-    "ast_hash": "f3e186dad23f9220b76f0cc9f49076c6",
-    "semantic_hash": "f3e186dad23f9220b76f0cc9f49076c6"
+    "mtime": 1785044102.7322474,
+    "ast_hash": "038fa2f3bbe9acad1e3265ec124afb56",
+    "semantic_hash": ""
   },
   "components/shared/preloader.tsx": {
     "mtime": 1780673986.212388,
@@ -90,9 +90,9 @@
     "semantic_hash": "93b457f5cd34ea9ae491a901cea95c7d"
   },
   "package.json": {
-    "mtime": 1784275128.4400897,
-    "ast_hash": "b981161f49486fc57a7eeef28b486b7c",
-    "semantic_hash": "b981161f49486fc57a7eeef28b486b7c"
+    "mtime": 1785044140.7777367,
+    "ast_hash": "33e786f1d59d7e83167f99139c4f0ef1",
+    "semantic_hash": ""
   },
   "postcss.config.mjs": {
     "mtime": 1780673986.2144203,
@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "public/shauryanamesvg.svg": {
-    "mtime": 1785014110.118849,
-    "ast_hash": "32ccf61602153da34bae4cfc3e9d2a25",
+    "mtime": 1785083877.4915614,
+    "ast_hash": "8b2b23fc9016d245dc08b38ff7ce3327",
     "semantic_hash": ""
   }
 }

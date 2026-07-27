@@ -4,6 +4,193 @@
   "graph": {},
   "nodes": [
     {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_page",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "Experience",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "app_page_experience",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "experience"
+    },
+    {
+      "label": "ContactForm",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_page_contactform",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "contactform"
+    },
+    {
+      "label": "PageSection()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "app_page_pagesection",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "pagesection()"
+    },
+    {
+      "label": "PROJECTS",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L48",
+      "_origin": "ast",
+      "id": "app_page_projects",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "projects"
+    },
+    {
+      "label": "Portfolio()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L99",
+      "_origin": "ast",
+      "id": "app_page_portfolio",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "portfolio()"
+    },
+    {
+      "label": "hero.tsx",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "sections_hero",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "hero.tsx"
+    },
+    {
+      "label": "Quadtree",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "quadtree"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L17",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree_constructor",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".subdivide()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree_subdivide",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": ".subdivide()"
+    },
+    {
+      "label": ".insert()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L42",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree_insert",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": ".insert()"
+    },
+    {
+      "label": ".queryRange()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L68",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree_queryrange",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": ".queryrange()"
+    },
+    {
+      "label": ".intersects()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L92",
+      "_origin": "ast",
+      "id": "sections_hero_quadtree_intersects",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": ".intersects()"
+    },
+    {
+      "label": "Hero()",
+      "file_type": "code",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L102",
+      "_origin": "ast",
+      "id": "sections_hero_hero",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "hero()"
+    },
+    {
+      "label": "navbar.tsx",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "sections_navbar",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "navbar.tsx"
+    },
+    {
+      "label": "navItems",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "sections_navbar_navitems",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "navitems"
+    },
+    {
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L14",
+      "_origin": "ast",
+      "id": "sections_navbar_navbar",
+      "community": 9,
+      "community_name": "Community 9",
+      "norm_label": "navbar()"
+    },
+    {
       "label": "robots.ts",
       "file_type": "code",
       "source_file": "app/robots.ts",
@@ -1302,116 +1489,6 @@
       "id": "sections_contact_form_contactform"
     },
     {
-      "label": "hero.tsx",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": "hero.tsx",
-      "community_name": "Community 9",
-      "id": "sections_hero"
-    },
-    {
-      "label": "Quadtree",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L7",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": "quadtree",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree"
-    },
-    {
-      "label": ".constructor()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L17",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": ".constructor()",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree_constructor"
-    },
-    {
-      "label": ".subdivide()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L28",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": ".subdivide()",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree_subdivide"
-    },
-    {
-      "label": ".insert()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L42",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": ".insert()",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree_insert"
-    },
-    {
-      "label": ".queryRange()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L68",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": ".queryrange()",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree_queryrange"
-    },
-    {
-      "label": ".intersects()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L92",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": ".intersects()",
-      "community_name": "Community 9",
-      "id": "sections_hero_quadtree_intersects"
-    },
-    {
-      "label": "Hero()",
-      "file_type": "code",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L102",
-      "_origin": "ast",
-      "community": 9,
-      "norm_label": "hero()",
-      "community_name": "Community 9",
-      "id": "sections_hero_hero"
-    },
-    {
-      "label": "navbar.tsx",
-      "file_type": "code",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 11,
-      "norm_label": "navbar.tsx",
-      "community_name": "useMobile",
-      "id": "sections_navbar"
-    },
-    {
-      "label": "Navbar()",
-      "file_type": "code",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L7",
-      "_origin": "ast",
-      "community": 11,
-      "norm_label": "navbar()",
-      "community_name": "useMobile",
-      "id": "sections_navbar_navbar"
-    },
-    {
       "label": "projects.tsx",
       "file_type": "code",
       "source_file": "sections/projects.tsx",
@@ -1804,8 +1881,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "layout.tsx",
-      "id": "app_layout",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout"
     },
     {
       "label": "plusJakarta",
@@ -1815,8 +1892,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "plusjakarta",
-      "id": "app_layout_plusjakarta",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout_plusjakarta"
     },
     {
       "label": "metadata",
@@ -1826,8 +1903,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "metadata",
-      "id": "app_layout_metadata",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout_metadata"
     },
     {
       "label": "personSchema",
@@ -1837,8 +1914,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "personschema",
-      "id": "app_layout_personschema",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout_personschema"
     },
     {
       "label": "websiteSchema",
@@ -1848,8 +1925,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "websiteschema",
-      "id": "app_layout_websiteschema",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout_websiteschema"
     },
     {
       "label": "RootLayout()",
@@ -1859,74 +1936,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "rootlayout()",
-      "id": "app_layout_rootlayout",
-      "community_name": "layout.tsx"
-    },
-    {
-      "label": "page.tsx",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "page.tsx",
-      "id": "app_page",
-      "community_name": "page.tsx"
-    },
-    {
-      "label": "Experience",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "experience",
-      "id": "app_page_experience",
-      "community_name": "page.tsx"
-    },
-    {
-      "label": "ContactForm",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L22",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "contactform",
-      "id": "app_page_contactform",
-      "community_name": "page.tsx"
-    },
-    {
-      "label": "PageSection()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L24",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "pagesection()",
-      "id": "app_page_pagesection",
-      "community_name": "page.tsx"
-    },
-    {
-      "label": "PROJECTS",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L49",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "projects",
-      "id": "app_page_projects",
-      "community_name": "page.tsx"
-    },
-    {
-      "label": "Portfolio()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L100",
-      "_origin": "ast",
-      "community": 10,
-      "norm_label": "portfolio()",
-      "id": "app_page_portfolio",
-      "community_name": "page.tsx"
+      "community_name": "layout.tsx",
+      "id": "app_layout_rootlayout"
     },
     {
       "label": "preloader-wrapper.tsx",
@@ -1936,8 +1947,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "preloader-wrapper.tsx",
-      "id": "components_shared_preloader_wrapper",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "components_shared_preloader_wrapper"
     },
     {
       "label": "Preloader",
@@ -1947,8 +1958,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "preloader",
-      "id": "components_shared_preloader_wrapper_preloader",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "components_shared_preloader_wrapper_preloader"
     },
     {
       "label": "PreloaderWrapper()",
@@ -1958,8 +1969,8 @@
       "_origin": "ast",
       "community": 5,
       "norm_label": "preloaderwrapper()",
-      "id": "components_shared_preloader_wrapper_preloaderwrapper",
-      "community_name": "layout.tsx"
+      "community_name": "layout.tsx",
+      "id": "components_shared_preloader_wrapper_preloaderwrapper"
     },
     {
       "label": "next.config.mjs",
@@ -1969,8 +1980,8 @@
       "_origin": "ast",
       "community": 23,
       "norm_label": "next.config.mjs",
-      "id": "next_config",
-      "community_name": "next.config.mjs"
+      "community_name": "next.config.mjs",
+      "id": "next_config"
     },
     {
       "label": "nextConfig",
@@ -1980,8 +1991,8 @@
       "_origin": "ast",
       "community": 23,
       "norm_label": "nextconfig",
-      "id": "next_config_nextconfig",
-      "community_name": "next.config.mjs"
+      "community_name": "next.config.mjs",
+      "id": "next_config_nextconfig"
     },
     {
       "label": "experience.tsx",
@@ -1991,8 +2002,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "experience.tsx",
-      "id": "sections_experience",
-      "community_name": "experience.tsx"
+      "community_name": "experience.tsx",
+      "id": "sections_experience"
     },
     {
       "label": "experiences",
@@ -2002,8 +2013,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "experiences",
-      "id": "sections_experience_experiences",
-      "community_name": "experience.tsx"
+      "community_name": "experience.tsx",
+      "id": "sections_experience_experiences"
     },
     {
       "label": "ExperienceItem",
@@ -2013,8 +2024,8 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "experienceitem",
-      "id": "sections_experience_experienceitem",
-      "community_name": "experience.tsx"
+      "community_name": "experience.tsx",
+      "id": "sections_experience_experienceitem"
     },
     {
       "label": "Experience",
@@ -2024,11 +2035,261 @@
       "_origin": "ast",
       "community": 12,
       "norm_label": "experience",
-      "id": "sections_experience_experience",
-      "community_name": "experience.tsx"
+      "community_name": "experience.tsx",
+      "id": "sections_experience_experience"
     }
   ],
   "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_contactform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_experience",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_pagesection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_portfolio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_projects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_hero",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_hero_hero",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "sections_hero_hero",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero",
+      "target": "sections_hero_quadtree",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_constructor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_insert",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_intersects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_queryrange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree",
+      "target": "sections_hero_quadtree_subdivide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree_insert",
+      "target": "sections_hero_quadtree_subdivide",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L293",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_hero",
+      "target": "sections_hero_quadtree_insert",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L302",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_hero",
+      "target": "sections_hero_quadtree_queryrange",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/hero.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_hero_quadtree_queryrange",
+      "target": "sections_hero_quadtree_intersects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navitems",
+      "confidence_score": 1.0
+    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -3347,42 +3608,6 @@
       "target": "scripts_hooks_use_mobile_usemobile"
     },
     {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "scripts_hooks_use_mobile"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "scripts_hooks_use_mobile_usemobile"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "sections_navbar_navbar",
-      "target": "scripts_hooks_use_mobile_usemobile"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/lib/utils.ts",
@@ -3403,142 +3628,6 @@
       "confidence_score": 1.0,
       "source": "sections_contact_form",
       "target": "sections_contact_form_contactform"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L102",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero",
-      "target": "sections_hero_hero"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero",
-      "target": "sections_hero_quadtree"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_constructor"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L42",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_insert"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L92",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_intersects"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_queryrange"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L28",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_subdivide"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L57",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree_insert",
-      "target": "sections_hero_quadtree_subdivide"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L295",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_insert"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L304",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_queryrange"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/hero.tsx",
-      "source_location": "L69",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_hero_quadtree_queryrange",
-      "target": "sections_hero_quadtree_intersects"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "sections_navbar_navbar"
     },
     {
       "relation": "contains",
@@ -3972,61 +4061,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_contactform"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_experience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L24",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_pagesection"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L100",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_portfolio"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L49",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_projects"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/shared/preloader-wrapper.tsx",
       "source_location": "L7",
       "weight": 1.0,
@@ -4092,5 +4126,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "b2d715a874d27ddfb04689614a82d93d4e630a17"
+  "built_at_commit": "dcc4e96cba8770c5b68855260a370fbf3dc12980"
 }

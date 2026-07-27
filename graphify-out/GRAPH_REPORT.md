@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-07-26)
 
 ## Corpus Check
-- 33 files · ~70,338 words
+- 33 files · ~66,146 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 185 nodes · 184 edges · 25 communities (17 shown, 8 thin omitted)
+- 183 nodes · 180 edges · 26 communities (17 shown, 9 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dcc4e96c`
+- Built from commit: `af5f334a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,6 +25,7 @@
 - Community 7
 - Community 8
 - Community 9
+- navbar.tsx
 - experience.tsx
 - projects.tsx
 - parallax.tsx
@@ -44,8 +45,8 @@
 6. `include` - 6 edges
 7. `scripts` - 5 edges
 8. `useLoading()` - 5 edges
-9. `Hero()` - 4 edges
-10. `lib` - 4 edges
+9. `lib` - 4 edges
+10. `Hero()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
@@ -58,11 +59,11 @@
 ## Import Cycles
 - None detected.
 
-## Communities (25 total, 8 thin omitted)
+## Communities (26 total, 9 thin omitted)
 
 ### Community 0 - "dependencies"
-Cohesion: 0.09
-Nodes (23): class-variance-authority, clsx, framer-motion, lucide-react, next, dependencies, class-variance-authority, clsx (+15 more)
+Cohesion: 0.10
+Nodes (21): class-variance-authority, clsx, framer-motion, lucide-react, next, dependencies, class-variance-authority, clsx (+13 more)
 
 ### Community 1 - "devDependencies"
 Cohesion: 0.11
@@ -96,32 +97,32 @@ Nodes (8): name, private, scripts, build, dev, lint, start, version
 Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
-### Community 9 - "Community 9"
-Cohesion: 0.16
-Nodes (7): ContactForm, Experience, PROJECTS, Hero(), Quadtree, Navbar(), navItems
-
 ### Community 12 - "experience.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
+### Community 14 - "parallax.tsx"
+Cohesion: 0.25
+Nodes (5): ContactForm, Experience, PROJECTS, Parallax(), ParallaxProps
+
 ## Knowledge Gaps
-- **91 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `navItems`, `$schema` (+86 more)
+- **90 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `ParallaxProps`, `name` (+85 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.045) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
-  _91 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _90 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
