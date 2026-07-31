@@ -5,12 +5,12 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 
 import { SkillBadge } from "@/components/ui/skill-badge"
+import { SkillsSection } from "@/sections/skills"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
 import { Cursor } from "@/components/shared/cursor"
 import { ScrollProgress } from "@/components/shared/scroll-progress"
 import { RedBannerHeading } from "@/components/ui/red-banner-heading"
-import { VerticalLabel } from "@/components/shared/vertical-label"
 import { Projects } from "@/sections/projects"
 import { Parallax } from "@/components/shared/parallax"
 import { Highlighter } from "@/components/ui/highlighter"
@@ -108,13 +108,16 @@ export default function Portfolio() {
       <section
         id="about"
         className="relative w-full bg-white overflow-hidden z-20 min-h-screen"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
       >
-        {/* ── Absolutely positioned ABOUT text — free from any container ── */}
+        {/* Dot grid — desktop only */}
+        <div
+          className="absolute inset-0 pointer-events-none hidden md:block"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        {/* ── Vertical ABOUT label ── */}
         <div
           className="absolute top-0 left-0 bottom-0 pointer-events-none select-none z-0"
           style={{ transform: "translateX(-25%)" }}
@@ -122,7 +125,7 @@ export default function Portfolio() {
           <span
             className="font-black text-black uppercase block h-full"
             style={{
-              fontSize: "clamp(7rem,16vw,15rem)",
+              fontSize: "clamp(7rem, 16vw, 15rem)",
               writingMode: "vertical-rl",
               letterSpacing: "-0.04em",
               lineHeight: 1,
@@ -133,8 +136,12 @@ export default function Portfolio() {
           </span>
         </div>
 
-        {/* ── Content — padded left so it clears the visible part of the text ── */}
-        <div className="relative z-10 py-16 pr-8 lg:pr-16" style={{ paddingLeft: "clamp(80px, 10vw, 160px)" }}>
+        {/* ── Content — px-5 on mobile, wider left on desktop to clear ABOUT label ── */}
+        {/* padding = heading_font × 0.75 (visible portion) + 16px gap — always in sync */}
+        <div
+          className="relative z-10 py-10 md:py-16 pr-6 md:pr-12 lg:pr-16"
+          style={{ paddingLeft: "calc(clamp(7rem, 16vw, 15rem) * 0.75 + 4px)" }}
+        >
           {/* Top meta row */}
           <div className="flex items-baseline justify-between mb-12 pb-6 border-b border-black/10">
             <div>
@@ -146,9 +153,6 @@ export default function Portfolio() {
                 AI / ML Engineer × Full-Stack Developer
               </p>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-black/25 hidden md:block">
-              02 — Context
-            </span>
           </div>
 
           {/* Two-column body */}
@@ -252,26 +256,13 @@ export default function Portfolio() {
       <div className="relative z-30">
         {/* Layer 01 - Stack Skills: Pinned Base Layer */}
         <PageSection index={1} bgColor="bg-background" isSticky={true} align="start">
-          <div id="skills" className="px-4 lg:px-12 w-full relative">
-            <VerticalLabel number="03" text="EXPERTISE" />
-            <RedBannerHeading title="STACK" subtitle="03 — EXPERTISE" />
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 border-t border-black/10 mt-8">
-              <SkillBadge name="Java / Python" level={90} />
-              <SkillBadge name="Backend" level={90} />
-              <SkillBadge name="Frontend" level={80} />
-              <SkillBadge name="Problem Solving / DSA" level={75} />
-              <SkillBadge name="Generative AI" level={70} />
-              <SkillBadge name="Machine Learning" level={70} />
-              <SkillBadge name="RAG / MCP / LangChain / LangGraph" level={55} />
-            </div>
-          </div>
+          <SkillsSection />
         </PageSection>
 
         {/* Layer 02 - Projects: Covers the Stack Layer */}
         <PageSection index={2} bgColor="bg-[#2C2C2C]" showShadow={true} isSticky={false}>
           <div id="projects" className="px-4 lg:px-12 w-full text-[#F5F5DC] relative">
-            <VerticalLabel number="04" text="WORK" />
-            <RedBannerHeading title="PROJECTS" subtitle="04 — WORK" />
+            <RedBannerHeading title="PROJECTS" />
             <div className="mt-8">
               <Projects projects={PROJECTS} />
             </div>
@@ -281,9 +272,8 @@ export default function Portfolio() {
         {/* Layer 03 - Experience: Covers the Projects Layer */}
         <PageSection index={3} bgColor="bg-background" showShadow={true} isSticky={false}>
           <div id="experience" className="px-4 lg:px-12 w-full relative pt-24 lg:pt-48">
-            <VerticalLabel number="05" text="JOURNEY" />
             <Parallax speed={-0.05}>
-              <RedBannerHeading title="EXPERIENCE" subtitle="05 — JOURNEY" />
+              <RedBannerHeading title="EXPERIENCE" />
               <div className="mt-12 w-full max-w-4xl">
                 <Experience />
               </div>
@@ -294,11 +284,10 @@ export default function Portfolio() {
 
       {/* Contact Section */}
       <section id="contact" className="py-16 lg:py-24 relative w-full px-4 lg:px-12">
-        <VerticalLabel number="06" text="CONTACT" />
         <Parallax speed={0.05}>
           <div className="designer-grid items-center">
             <div className="col-span-12 lg:col-span-6">
-              <RedBannerHeading title="CONTACT" subtitle="06 — CONTACT" />
+              <RedBannerHeading title="CONTACT" />
               <div className="mt-8 space-y-12">
                 <p className="text-2xl text-muted-foreground italic max-w-md">
                   Looking for a Software Engineer × AI/ML Engineer for internships or technical collaboration?  <Highlighter color="sky" delay={600}>Let's connect</Highlighter>.

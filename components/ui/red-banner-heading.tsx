@@ -5,11 +5,11 @@ import { cn } from "@/scripts/lib/utils"
 
 interface RedBannerHeadingProps {
     title: string
-    subtitle: string
+    subtitle?: string
     className?: string
 }
 
-export function RedBannerHeading({ title, subtitle, className }: RedBannerHeadingProps) {
+export function RedBannerHeading({ title, className }: RedBannerHeadingProps) {
     return (
         <div className={cn("relative mb-10", className)}>
             <div className="relative inline-block group">
