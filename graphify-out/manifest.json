@@ -5,8 +5,8 @@
     "semantic_hash": "bdbf3d9ee916965ab92b5548d4a3a833"
   },
   "app/page.tsx": {
-    "mtime": 1785083458.289088,
-    "ast_hash": "67593661726dc84130947e65fb5a2d46",
+    "mtime": 1785530654.9632375,
+    "ast_hash": "13b9d2ee99806a831e6ed022e9a9343d",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -50,9 +50,9 @@
     "semantic_hash": "618850d686705a5e43d6e299c42d98d4"
   },
   "components/shared/vertical-label.tsx": {
-    "mtime": 1780673986.2126777,
-    "ast_hash": "9f9423a48fa66d32074ba49c7de9566f",
-    "semantic_hash": "9f9423a48fa66d32074ba49c7de9566f"
+    "mtime": 1785528240.9331684,
+    "ast_hash": "9d22e900444fdbafff1829ee02e5fe5f",
+    "semantic_hash": ""
   },
   "components/ui/button.tsx": {
     "mtime": 1780673986.2128015,
@@ -70,9 +70,9 @@
     "semantic_hash": "3b6527a5431221878f188e3eeca0e5be"
   },
   "components/ui/red-banner-heading.tsx": {
-    "mtime": 1780673986.213033,
-    "ast_hash": "1d5ac2e74bfa7afb6a46d54805a1bf38",
-    "semantic_hash": "1d5ac2e74bfa7afb6a46d54805a1bf38"
+    "mtime": 1785528121.0990787,
+    "ast_hash": "474366d10fb423926c10a2099df74c3d",
+    "semantic_hash": ""
   },
   "components/ui/skill-badge.tsx": {
     "mtime": 1780673986.2131977,
@@ -125,13 +125,13 @@
     "semantic_hash": "c141f33f78736fc14be82751aa1814f3"
   },
   "sections/hero.tsx": {
-    "mtime": 1785180266.2482479,
-    "ast_hash": "a6a979a3033c4600001ae7af9e99e366",
+    "mtime": 1785531809.847133,
+    "ast_hash": "3cebd66a23cb866404c32c01361c6889",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1785169420.912369,
-    "ast_hash": "1bef93a3554395f07de58ed651afc5a8",
+    "mtime": 1785181127.7081602,
+    "ast_hash": "81ac4a2de46067575be5e232496b0789",
     "semantic_hash": ""
   },
   "sections/projects.tsx": {
@@ -252,6 +252,16 @@
   "components/ui/name-svg.tsx": {
     "mtime": 1785174796.8401105,
     "ast_hash": "bf98a1931dc3c5a3c88dc47ca5e68786",
+    "semantic_hash": ""
+  },
+  "components/ui/animated-stack.tsx": {
+    "mtime": 1785441484.7137413,
+    "ast_hash": "93c22e1d3efd9407866b0385d901c537",
+    "semantic_hash": ""
+  },
+  "sections/skills.tsx": {
+    "mtime": 1785530849.6874082,
+    "ast_hash": "34899f21cc3d5206c8675b7221309bdc",
     "semantic_hash": ""
   }
 }

@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-07-28)
+# Graph Report - PORTFOLIO  (2026-08-01)
 
 ## Corpus Check
-- 34 files · ~67,636 words
+- 36 files · ~68,649 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 185 nodes · 181 edges · 27 communities (18 shown, 9 thin omitted)
+- 191 nodes · 184 edges · 29 communities (19 shown, 10 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ce584e8f`
+- Built from commit: `8a38340f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -30,36 +30,35 @@
 - projects.tsx
 - parallax.tsx
 - SmoothScroll.tsx
-- vertical-label.tsx
 - highlighter.tsx
 - skill-badge.tsx
 - next.config.mjs
 - postcss.config.mjs
+- parallax.tsx
+- animated-stack.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
 2. `Quadtree` - 6 edges
 3. `tailwind` - 6 edges
 4. `aliases` - 6 edges
-5. `cn()` - 6 edges
-6. `include` - 6 edges
-7. `scripts` - 5 edges
-8. `useLoading()` - 5 edges
+5. `include` - 6 edges
+6. `scripts` - 5 edges
+7. `useLoading()` - 5 edges
+8. `cn()` - 4 edges
 9. `lib` - 4 edges
 10. `Hero()` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
   components/shared/preloader.tsx → scripts/hooks/loading-context.tsx
-- `RedBannerHeading()` --calls--> `cn()`  [EXTRACTED]
-  components/ui/red-banner-heading.tsx → scripts/lib/utils.ts
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (27 total, 9 thin omitted)
+## Communities (29 total, 10 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.10
@@ -78,8 +77,8 @@ Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
 ### Community 4 - "contact-form.tsx"
-Cohesion: 0.23
-Nodes (8): Button, ButtonProps, buttonVariants, Input, RedBannerHeading(), RedBannerHeadingProps, Textarea, cn()
+Cohesion: 0.29
+Nodes (6): Button, ButtonProps, buttonVariants, Input, Textarea, cn()
 
 ### Community 5 - "layout.tsx"
 Cohesion: 0.25
@@ -102,25 +101,25 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 14 - "parallax.tsx"
-Cohesion: 0.25
-Nodes (5): ContactForm, Experience, PROJECTS, Parallax(), ParallaxProps
+Cohesion: 0.18
+Nodes (8): ContactForm, Experience, PROJECTS, RedBannerHeading(), RedBannerHeadingProps, PILLARS_DATA, SkillPillar, SkillsSection()
 
 ## Knowledge Gaps
-- **90 isolated node(s):** `navItems`, `Experience`, `ContactForm`, `PROJECTS`, `ParallaxProps` (+85 more)
+- **92 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `STACK_DATA`, `RedBannerHeadingProps` (+87 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
   _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
-  _High betweenness centrality (0.018) - this node is a cross-community bridge._
-- **What connects `navItems`, `Experience`, `ContactForm` to the rest of the system?**
-  _90 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
+  _92 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

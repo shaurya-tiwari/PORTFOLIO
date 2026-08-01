@@ -25,5 +25,7 @@
   "23": "next.config.mjs",
   "24": "postcss.config.mjs",
   "25": "tailwind.config.ts",
-  "26": "name-svg.tsx"
+  "26": "name-svg.tsx",
+  "27": "parallax.tsx",
+  "28": "animated-stack.tsx"
 }

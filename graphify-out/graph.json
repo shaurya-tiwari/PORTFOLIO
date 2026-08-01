@@ -4,15 +4,213 @@
   "graph": {},
   "nodes": [
     {
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_page",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "page.tsx"
+    },
+    {
+      "label": "Experience",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "app_page_experience",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "experience"
+    },
+    {
+      "label": "ContactForm",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "app_page_contactform",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "contactform"
+    },
+    {
+      "label": "PageSection()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_page_pagesection",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "pagesection()"
+    },
+    {
+      "label": "PROJECTS",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L46",
+      "_origin": "ast",
+      "id": "app_page_projects",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projects"
+    },
+    {
+      "label": "Portfolio()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L97",
+      "_origin": "ast",
+      "id": "app_page_portfolio",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "portfolio()"
+    },
+    {
+      "label": "vertical-label.tsx",
+      "file_type": "code",
+      "source_file": "components/shared/vertical-label.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_shared_vertical_label",
+      "community": 16,
+      "community_name": "vertical-label.tsx",
+      "norm_label": "vertical-label.tsx"
+    },
+    {
+      "label": "VerticalLabel()",
+      "file_type": "code",
+      "source_file": "components/shared/vertical-label.tsx",
+      "source_location": "L3",
+      "_origin": "ast",
+      "id": "components_shared_vertical_label_verticallabel",
+      "community": 16,
+      "community_name": "vertical-label.tsx",
+      "norm_label": "verticallabel()"
+    },
+    {
+      "label": "animated-stack.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/animated-stack.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_ui_animated_stack",
+      "community": 28,
+      "community_name": "animated-stack.tsx",
+      "norm_label": "animated-stack.tsx"
+    },
+    {
+      "label": "STACK_DATA",
+      "file_type": "code",
+      "source_file": "components/ui/animated-stack.tsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "components_ui_animated_stack_stack_data",
+      "community": 28,
+      "community_name": "animated-stack.tsx",
+      "norm_label": "stack_data"
+    },
+    {
+      "label": "AnimatedStack()",
+      "file_type": "code",
+      "source_file": "components/ui/animated-stack.tsx",
+      "source_location": "L51",
+      "_origin": "ast",
+      "id": "components_ui_animated_stack_animatedstack",
+      "community": 28,
+      "community_name": "animated-stack.tsx",
+      "norm_label": "animatedstack()"
+    },
+    {
+      "label": "red-banner-heading.tsx",
+      "file_type": "code",
+      "source_file": "components/ui/red-banner-heading.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_ui_red_banner_heading",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "red-banner-heading.tsx"
+    },
+    {
+      "label": "RedBannerHeadingProps",
+      "file_type": "code",
+      "source_file": "components/ui/red-banner-heading.tsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "components_ui_red_banner_heading_redbannerheadingprops",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "redbannerheadingprops"
+    },
+    {
+      "label": "RedBannerHeading()",
+      "file_type": "code",
+      "source_file": "components/ui/red-banner-heading.tsx",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "components_ui_red_banner_heading_redbannerheading",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "redbannerheading()"
+    },
+    {
+      "label": "skills.tsx",
+      "file_type": "code",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "sections_skills",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "skills.tsx"
+    },
+    {
+      "label": "SkillPillar",
+      "file_type": "code",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "sections_skills_skillpillar",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "skillpillar"
+    },
+    {
+      "label": "PILLARS_DATA",
+      "file_type": "code",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L18",
+      "_origin": "ast",
+      "id": "sections_skills_pillars_data",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "pillars_data"
+    },
+    {
+      "label": "SkillsSection()",
+      "file_type": "code",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "sections_skills_skillssection",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "skillssection()"
+    },
+    {
       "label": "hero.tsx",
       "file_type": "code",
       "source_file": "sections/hero.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_hero",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "hero.tsx"
+      "norm_label": "hero.tsx",
+      "id": "sections_hero"
     },
     {
       "label": "Quadtree",
@@ -20,10 +218,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L8",
       "_origin": "ast",
-      "id": "sections_hero_quadtree",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "quadtree"
+      "norm_label": "quadtree",
+      "id": "sections_hero_quadtree"
     },
     {
       "label": ".constructor()",
@@ -31,10 +229,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L18",
       "_origin": "ast",
-      "id": "sections_hero_quadtree_constructor",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".constructor()"
+      "norm_label": ".constructor()",
+      "id": "sections_hero_quadtree_constructor"
     },
     {
       "label": ".subdivide()",
@@ -42,10 +240,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L29",
       "_origin": "ast",
-      "id": "sections_hero_quadtree_subdivide",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".subdivide()"
+      "norm_label": ".subdivide()",
+      "id": "sections_hero_quadtree_subdivide"
     },
     {
       "label": ".insert()",
@@ -53,10 +251,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L43",
       "_origin": "ast",
-      "id": "sections_hero_quadtree_insert",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".insert()"
+      "norm_label": ".insert()",
+      "id": "sections_hero_quadtree_insert"
     },
     {
       "label": ".queryRange()",
@@ -64,10 +262,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L69",
       "_origin": "ast",
-      "id": "sections_hero_quadtree_queryrange",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".queryrange()"
+      "norm_label": ".queryrange()",
+      "id": "sections_hero_quadtree_queryrange"
     },
     {
       "label": ".intersects()",
@@ -75,10 +273,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L93",
       "_origin": "ast",
-      "id": "sections_hero_quadtree_intersects",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": ".intersects()"
+      "norm_label": ".intersects()",
+      "id": "sections_hero_quadtree_intersects"
     },
     {
       "label": "Hero()",
@@ -86,10 +284,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L103",
       "_origin": "ast",
-      "id": "sections_hero_hero",
       "community": 9,
       "community_name": "Community 9",
-      "norm_label": "hero()"
+      "norm_label": "hero()",
+      "id": "sections_hero_hero"
     },
     {
       "label": "name-svg.tsx",
@@ -147,78 +345,12 @@
       "id": "sections_navbar_navbar"
     },
     {
-      "label": "page.tsx",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "page.tsx",
-      "id": "app_page"
-    },
-    {
-      "label": "Experience",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L18",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "experience",
-      "id": "app_page_experience"
-    },
-    {
-      "label": "ContactForm",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L19",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "contactform",
-      "id": "app_page_contactform"
-    },
-    {
-      "label": "PageSection()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "pagesection()",
-      "id": "app_page_pagesection"
-    },
-    {
-      "label": "PROJECTS",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L46",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projects",
-      "id": "app_page_projects"
-    },
-    {
-      "label": "Portfolio()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L97",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "portfolio()",
-      "id": "app_page_portfolio"
-    },
-    {
       "label": "parallax.tsx",
       "file_type": "code",
       "source_file": "components/shared/parallax.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 14,
+      "community": 27,
       "community_name": "parallax.tsx",
       "norm_label": "parallax.tsx",
       "id": "components_shared_parallax"
@@ -229,7 +361,7 @@
       "source_file": "components/shared/parallax.tsx",
       "source_location": "L6",
       "_origin": "ast",
-      "community": 14,
+      "community": 27,
       "community_name": "parallax.tsx",
       "norm_label": "parallaxprops",
       "id": "components_shared_parallax_parallaxprops"
@@ -240,7 +372,7 @@
       "source_file": "components/shared/parallax.tsx",
       "source_location": "L13",
       "_origin": "ast",
-      "community": 14,
+      "community": 27,
       "community_name": "parallax.tsx",
       "norm_label": "parallax()",
       "id": "components_shared_parallax_parallax"
@@ -1126,39 +1258,6 @@
       "id": "components_shared_scroll_progress_scrollprogress"
     },
     {
-      "label": "vertical-label.tsx",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 16,
-      "norm_label": "vertical-label.tsx",
-      "community_name": "vertical-label.tsx",
-      "id": "components_shared_vertical_label"
-    },
-    {
-      "label": "VerticalLabelProps",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 16,
-      "norm_label": "verticallabelprops",
-      "community_name": "vertical-label.tsx",
-      "id": "components_shared_vertical_label_verticallabelprops"
-    },
-    {
-      "label": "VerticalLabel()",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L11",
-      "_origin": "ast",
-      "community": 16,
-      "norm_label": "verticallabel()",
-      "community_name": "vertical-label.tsx",
-      "id": "components_shared_vertical_label_verticallabel"
-    },
-    {
       "label": "button.tsx",
       "file_type": "code",
       "source_file": "components/ui/button.tsx",
@@ -1256,39 +1355,6 @@
       "norm_label": "input",
       "community_name": "contact-form.tsx",
       "id": "components_ui_input_input"
-    },
-    {
-      "label": "red-banner-heading.tsx",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 4,
-      "norm_label": "red-banner-heading.tsx",
-      "community_name": "contact-form.tsx",
-      "id": "components_ui_red_banner_heading"
-    },
-    {
-      "label": "RedBannerHeadingProps",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "community": 4,
-      "norm_label": "redbannerheadingprops",
-      "community_name": "contact-form.tsx",
-      "id": "components_ui_red_banner_heading_redbannerheadingprops"
-    },
-    {
-      "label": "RedBannerHeading()",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 4,
-      "norm_label": "redbannerheading()",
-      "community_name": "contact-form.tsx",
-      "id": "components_ui_red_banner_heading_redbannerheading"
     },
     {
       "label": "skill-badge.tsx",
@@ -2043,13 +2109,204 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_contactform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_experience",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_pagesection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_portfolio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_projects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_ui_red_banner_heading",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_ui_red_banner_heading_redbannerheading",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_skills",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_skills_skillssection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/shared/vertical-label.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_shared_vertical_label",
+      "target": "components_shared_vertical_label_verticallabel",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/animated-stack.tsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_ui_animated_stack",
+      "target": "components_ui_animated_stack_animatedstack",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/animated-stack.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_ui_animated_stack",
+      "target": "components_ui_animated_stack_stack_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/red-banner-heading.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_ui_red_banner_heading",
+      "target": "components_ui_red_banner_heading_redbannerheading",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/red-banner-heading.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_ui_red_banner_heading",
+      "target": "components_ui_red_banner_heading_redbannerheadingprops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_skills",
+      "target": "sections_skills_pillars_data",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_skills",
+      "target": "sections_skills_skillpillar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/skills.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_skills",
+      "target": "sections_skills_skillssection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "sections/hero.tsx",
       "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero",
-      "target": "sections_hero_hero",
-      "confidence_score": 1.0
+      "target": "sections_hero_hero"
     },
     {
       "relation": "contains",
@@ -2058,9 +2315,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero",
-      "target": "sections_hero_quadtree",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree"
     },
     {
       "relation": "method",
@@ -2069,9 +2326,9 @@
       "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_constructor",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_constructor"
     },
     {
       "relation": "method",
@@ -2080,9 +2337,9 @@
       "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_insert",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_insert"
     },
     {
       "relation": "method",
@@ -2091,9 +2348,9 @@
       "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_intersects",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_intersects"
     },
     {
       "relation": "method",
@@ -2102,9 +2359,9 @@
       "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_queryrange",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_queryrange"
     },
     {
       "relation": "method",
@@ -2113,9 +2370,9 @@
       "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree",
-      "target": "sections_hero_quadtree_subdivide",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_subdivide"
     },
     {
       "relation": "calls",
@@ -2125,9 +2382,9 @@
       "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree_insert",
-      "target": "sections_hero_quadtree_subdivide",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_subdivide"
     },
     {
       "relation": "calls",
@@ -2137,9 +2394,9 @@
       "source_location": "L294",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_insert",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_insert"
     },
     {
       "relation": "calls",
@@ -2149,9 +2406,9 @@
       "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_hero",
-      "target": "sections_hero_quadtree_queryrange",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_queryrange"
     },
     {
       "relation": "calls",
@@ -2161,9 +2418,9 @@
       "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_hero_quadtree_queryrange",
-      "target": "sections_hero_quadtree_intersects",
-      "confidence_score": 1.0
+      "target": "sections_hero_quadtree_intersects"
     },
     {
       "relation": "contains",
@@ -2197,85 +2454,6 @@
       "confidence_score": 1.0,
       "source": "sections_navbar",
       "target": "sections_navbar_navitems"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L19",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_contactform"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L18",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_experience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_pagesection"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L97",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_portfolio"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L46",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_projects"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "components_shared_parallax"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "components_shared_parallax_parallax"
     },
     {
       "relation": "contains",
@@ -3149,28 +3327,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_vertical_label",
-      "target": "components_shared_vertical_label_verticallabel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_vertical_label",
-      "target": "components_shared_vertical_label_verticallabelprops"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/ui/button.tsx",
       "source_location": "L40",
       "weight": 1.0,
@@ -3329,64 +3485,6 @@
       "confidence_score": 1.0,
       "source": "sections_contact_form",
       "target": "components_ui_input_input"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "components_ui_red_banner_heading_redbannerheading"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "components_ui_red_banner_heading_redbannerheadingprops"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "scripts_lib_utils"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "scripts_lib_utils_cn"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "components_ui_red_banner_heading_redbannerheading",
-      "target": "scripts_lib_utils_cn"
     },
     {
       "relation": "contains",
@@ -4090,5 +4188,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ce584e8f3be401e8a33170a2f9e4b4f426ce6db8"
+  "built_at_commit": "8a38340f975f6bbbdc846be7765b176c60b4c1e3"
 }

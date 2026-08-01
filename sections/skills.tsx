@@ -62,7 +62,7 @@ export function SkillsSection() {
   const [activePillarId, setActivePillarId] = useState<string>("gen-ai");
 
   return (
-    <div id="skills" className="w-full bg-white relative overflow-hidden py-12 md:py-20">
+    <div id="skills" className="w-full bg-white relative overflow-x-hidden py-12 md:py-20">
 
       {/* ── Vertical SKILLS label ── */}
       <div
@@ -83,7 +83,7 @@ export function SkillsSection() {
         </span>
       </div>
 
-      {/* padding = heading_font × 0.75 (visible portion) + 16px gap — always in sync */}
+      {/* padding = heading_font × 0.70 (visible portion) + 4px gap — always in sync */}
       <div
         className="relative z-10 px-0 pr-6 md:pr-10 lg:pr-16"
         style={{ paddingLeft: "calc(clamp(7rem, 16vw, 15rem) * 0.75 + 4px)" }}

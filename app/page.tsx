@@ -107,7 +107,7 @@ export default function Portfolio() {
       {/* Section 02: About — Architecture-style editorial layout */}
       <section
         id="about"
-        className="relative w-full bg-white overflow-hidden z-20 min-h-screen"
+        className="relative w-full bg-white overflow-x-hidden z-20 min-h-screen"
       >
         {/* Dot grid — desktop only */}
         <div
@@ -117,7 +117,7 @@ export default function Portfolio() {
             backgroundSize: "28px 28px",
           }}
         />
-        {/* ── Vertical ABOUT label ── */}
+        {/* ── Vertical ABOUT label — float-left, anchored to left wall ── */}
         <div
           className="absolute top-0 left-0 bottom-0 pointer-events-none select-none z-0"
           style={{ transform: "translateX(-25%)" }}
@@ -137,7 +137,7 @@ export default function Portfolio() {
         </div>
 
         {/* ── Content — px-5 on mobile, wider left on desktop to clear ABOUT label ── */}
-        {/* padding = heading_font × 0.75 (visible portion) + 16px gap — always in sync */}
+        {/* padding = heading_font × 0.70 (visible portion) + 16px gap — always in sync */}
         <div
           className="relative z-10 py-10 md:py-16 pr-6 md:pr-12 lg:pr-16"
           style={{ paddingLeft: "calc(clamp(7rem, 16vw, 15rem) * 0.75 + 4px)" }}
