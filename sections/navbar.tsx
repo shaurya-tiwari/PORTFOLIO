@@ -36,9 +36,11 @@ export function Navbar() {
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-center px-4 py-2 md:px-12 md:py-[22px]"
+      className="absolute top-0 left-0 right-0 z-50 flex items-center justify-center px-4 py-2 md:px-12 md:py-[22px]"
       style={{
-        background: "transparent",
+        background: "linear-gradient(to bottom, rgba(255,255,255,0.88) 0%, transparent 100%)",
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)",
       }}
     >
       {/* Centered nav items — tighter on mobile */}

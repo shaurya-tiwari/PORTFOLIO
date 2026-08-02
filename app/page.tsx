@@ -4,7 +4,7 @@ import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import Link from "next/link"
 
-import { SkillBadge } from "@/components/ui/skill-badge"
+
 import { SkillsSection } from "@/sections/skills"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
@@ -14,6 +14,7 @@ import { RedBannerHeading } from "@/components/ui/red-banner-heading"
 import { Projects } from "@/sections/projects"
 import { Parallax } from "@/components/shared/parallax"
 import { Highlighter } from "@/components/ui/highlighter"
+import { VerticalLabel, DotGrid } from "@/components/shared/vertical-label"
 
 const Experience = dynamic(() => import("@/sections/experience").then(mod => mod.Experience), { ssr: true })
 const ContactForm = dynamic(() => import("@/sections/contact-form").then(mod => mod.ContactForm), { ssr: true })
@@ -65,16 +66,16 @@ const PROJECTS = [
     description: "Job Description Based Resume Evaluation. Analyzes resumes against job descriptions to evaluate skill match and technical relevance.",
     tags: ["Python", "Spacy", "perplexity API", "streamlit", "PDFplumber"],
     image: "/pr1.webp",
-    demoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
-    repoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
+    demoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
+    repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
   },
   {
     title: "Gen AI Image App",
     description: "Offline Image Captioning lightweight app that generates AI descriptions.",
     tags: ["FastAPI", "Hugging Face", "Python"],
     image: "/img1.webp",
-    demoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
-    repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
+    demoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
+    repoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
   },
   {
     title: "Stickman Race",
@@ -109,32 +110,8 @@ export default function Portfolio() {
         id="about"
         className="relative w-full bg-white overflow-x-hidden z-20 min-h-screen"
       >
-        {/* Dot grid — desktop only */}
-        <div
-          className="absolute inset-0 pointer-events-none hidden md:block"
-          style={{
-            backgroundImage: "radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-        {/* ── Vertical ABOUT label — float-left, anchored to left wall ── */}
-        <div
-          className="absolute top-0 left-0 bottom-0 pointer-events-none select-none z-0"
-          style={{ transform: "translateX(-25%)" }}
-        >
-          <span
-            className="font-black text-black uppercase block h-full"
-            style={{
-              fontSize: "clamp(7rem, 16vw, 15rem)",
-              writingMode: "vertical-rl",
-              letterSpacing: "-0.04em",
-              lineHeight: 1,
-              userSelect: "none",
-            }}
-          >
-            About
-          </span>
-        </div>
+        <DotGrid />
+        <VerticalLabel text="About" />
 
         {/* ── Content — px-5 on mobile, wider left on desktop to clear ABOUT label ── */}
         {/* padding = heading_font × 0.70 (visible portion) + 16px gap — always in sync */}
@@ -184,22 +161,10 @@ export default function Portfolio() {
 
               <div className="h-px bg-black/8 w-full" />
 
-              {/* Core skills list */}
-              <div className="space-y-2">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30 mb-3">Core Stack</p>
-                {[
-                  "Python / Java",
-                  "React / Next.js / Node.js",
-                  "Machine Learning",
-                  "LLM Fine-Tuning",
-                  "RAG / LangChain",
-                  "Docker / DevOps",
-                ].map((skill) => (
-                  <div key={skill} className="flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-black/30 flex-shrink-0" />
-                    <span className="text-xs text-black/60">{skill}</span>
-                  </div>
-                ))}
+              <div className="space-y-1">
+                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Status</p>
+                <p className="text-sm text-black/70">Open to Internship</p>
+                <p className="text-sm text-[#FB9C28] font-medium">&amp; Part-time roles</p>
               </div>
             </div>
 
@@ -254,10 +219,10 @@ export default function Portfolio() {
 
       {/* Layer Overlay Container - Z-index 30 ensures it's above Bio when it arrives */}
       <div className="relative z-30">
-        {/* Layer 01 - Stack Skills: Pinned Base Layer */}
-        <PageSection index={1} bgColor="bg-background" isSticky={true} align="start">
+        {/* Skills — self-managed sticky scroll (500vh container, 4 cards reveal on scroll) */}
+        <div className="relative" style={{ zIndex: 10 }}>
           <SkillsSection />
-        </PageSection>
+        </div>
 
         {/* Layer 02 - Projects: Covers the Stack Layer */}
         <PageSection index={2} bgColor="bg-[#2C2C2C]" showShadow={true} isSticky={false}>
@@ -271,7 +236,7 @@ export default function Portfolio() {
 
         {/* Layer 03 - Experience: Covers the Projects Layer */}
         <PageSection index={3} bgColor="bg-background" showShadow={true} isSticky={false}>
-          <div id="experience" className="px-4 lg:px-12 w-full relative pt-24 lg:pt-48">
+          <div id="experience" className="px-4 lg:px-12 w-full relative pt-12 lg:pt-20">
             <Parallax speed={-0.05}>
               <RedBannerHeading title="EXPERIENCE" />
               <div className="mt-12 w-full max-w-4xl">
@@ -283,7 +248,7 @@ export default function Portfolio() {
       </div>
 
       {/* Contact Section */}
-      <section id="contact" className="py-16 lg:py-24 relative w-full px-4 lg:px-12">
+      <section id="contact" className="py-16 lg:py-24 relative w-full px-4 lg:px-12 bg-white">
         <Parallax speed={0.05}>
           <div className="designer-grid items-center">
             <div className="col-span-12 lg:col-span-6">
@@ -314,7 +279,7 @@ export default function Portfolio() {
 
       {/* Footer */}
       <Parallax speed={-0.1}>
-        <footer className="bg-black text-white py-12 px-4 lg:px-12 border-t border-white/10 rounded-l">
+        <footer className="bg-black text-white py-12 px-4 lg:px-12 border-t border-white/10 rounded-tl-2xl rounded-tr-2xl">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
             <div className="mono-label text-white text-2xl tracking-tighter">SHAURYA TIWARI</div>
             <div className="flex gap-8 flex-wrap">
