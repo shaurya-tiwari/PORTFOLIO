@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-08-01)
+# Graph Report - PORTFOLIO  (2026-08-03)
 
 ## Corpus Check
-- 36 files · ~68,649 words
+- 36 files · ~69,776 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 191 nodes · 184 edges · 29 communities (19 shown, 10 thin omitted)
+- 195 nodes · 196 edges · 28 communities (18 shown, 10 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a38340f`
+- Built from commit: `f1821cde`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,9 +45,9 @@
 5. `include` - 6 edges
 6. `scripts` - 5 edges
 7. `useLoading()` - 5 edges
-8. `cn()` - 4 edges
-9. `lib` - 4 edges
-10. `Hero()` - 3 edges
+8. `Hero()` - 4 edges
+9. `cn()` - 4 edges
+10. `lib` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
@@ -58,7 +58,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (29 total, 10 thin omitted)
+## Communities (28 total, 10 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.10
@@ -101,11 +101,11 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 14 - "parallax.tsx"
-Cohesion: 0.18
-Nodes (8): ContactForm, Experience, PROJECTS, RedBannerHeading(), RedBannerHeadingProps, PILLARS_DATA, SkillPillar, SkillsSection()
+Cohesion: 0.15
+Nodes (13): ContactForm, Experience, PROJECTS, DotGrid(), VerticalLabel(), VerticalLabelProps, Navbar(), navItems (+5 more)
 
 ## Knowledge Gaps
-- **92 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `STACK_DATA`, `RedBannerHeadingProps` (+87 more)
+- **95 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `VerticalLabelProps`, `navItems` (+90 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -113,13 +113,13 @@ Nodes (8): ContactForm, Experience, PROJECTS, RedBannerHeading(), RedBannerHeadi
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
-  _92 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _95 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
