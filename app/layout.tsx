@@ -2,13 +2,20 @@ import type { Metadata } from 'next';
 import "@/styles/globals.css";
 import { PreloaderWrapper } from '@/components/shared/preloader-wrapper';
 import { LoadingProvider } from '@/scripts/hooks/loading-context';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
   display: 'swap',
   variable: '--font-plus-jakarta',
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['700', '900'],
+  display: 'swap',
+  variable: '--font-playfair',
 });
 
 const BASE_URL = 'https://www.shauryatiwari.me';
@@ -163,7 +170,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html lang="en" className={`${plusJakarta.variable} ${playfair.variable}`}>
       <head>
         {/* ✅ Favicons */}
         <link rel="icon" href="/favicon.ico" />

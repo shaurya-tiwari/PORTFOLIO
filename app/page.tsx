@@ -1,77 +1,41 @@
 "use client";
 
 import dynamic from "next/dynamic"
-import { motion } from "framer-motion"
 import Link from "next/link"
-
+import Image from "next/image"
+import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react"
 
 import { SkillsSection } from "@/sections/skills"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
 import { Cursor } from "@/components/shared/cursor"
 import { ScrollProgress } from "@/components/shared/scroll-progress"
-import { RedBannerHeading } from "@/components/ui/red-banner-heading"
-import { Projects } from "@/sections/projects"
-import { Parallax } from "@/components/shared/parallax"
 import { Highlighter } from "@/components/ui/highlighter"
-import { VerticalLabel, DotGrid } from "@/components/shared/vertical-label"
 
 const Experience = dynamic(() => import("@/sections/experience").then(mod => mod.Experience), { ssr: true })
 const ContactForm = dynamic(() => import("@/sections/contact-form").then(mod => mod.ContactForm), { ssr: true })
 
-const PageSection = ({
-  children,
-  index,
-  bgColor = "bg-background",
-  showShadow = false,
-  isSticky = true,
-  align = "center"
-}: {
-  children: React.ReactNode;
-  index: number;
-  bgColor?: string;
-  showShadow?: boolean;
-  isSticky?: boolean;
-  align?: "center" | "start";
-}) => {
-  return (
-    <motion.section
-      style={{ zIndex: index * 10 }}
-      className={`${isSticky ? "sticky top-0" : "relative"} min-h-screen w-full flex flex-col ${align === "center" ? "justify-center" : "justify-start pt-20 lg:pt-32"} overflow-visible border-t border-black/5 ${bgColor} ${showShadow ? "shadow-[0_-150px_200px_rgba(0,0,0,0.1)]" : ""} group`}
-    >
-      {children}
-    </motion.section>
-  );
-};
-
 const PROJECTS = [
   {
-    title: "RideShield — AI-Powered Parametric Income Protection for Gig Delivery Workers",
-    description: "RideShield is an AI-powered parametric insurance platform that protects gig delivery workers’ income in real time. It monitors disruption signals (rain, extreme heat, AQI, traffic, platform outages), validates events via multi-signal confidence checks, runs fraud/anomaly detection (GPS spoofing), and auto-generates zero-touch claims with instant payouts.",
-    tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Machine Learning", "Fraud Detection", "Parametric Insurance", "Docker", "Razorpay", "Leaflet.js"],
+    title: "RideShield — AI-Powered Parametric Income Protection",
+    description: "AI-powered parametric insurance platform protecting gig delivery workers' income in real time. Monitors disruption signals, runs fraud/anomaly detection, and auto-generates zero-touch claims with instant payouts.",
+    tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Machine Learning", "Docker"],
     image: "/ridesheild.webp",
     demoUrl: "https://ride-shield-hazel.vercel.app/",
     repoUrl: "https://github.com/shaurya-tiwari/RideShield-AI-Powered-Parametric-Income-Protection",
   },
   {
-    title: " KORA Apparel E‑commerce Online Clothing Store (Full‑Stack) startup , Not hosted yet ",
-    description: "Kora Apparel is a startup-focused e‑commerce platform built to help an apparel brand launch and validate online sales quickly. It delivers a modern storefront experience where customers can browse collections, view product details, manage a cart, and complete checkout, with a codebase structured for fast iteration and scaling (new categories, inventory updates, promotions, and future add-ons like accounts and order tracking)",
-    tags: ["Next.js", "Tailwind CSS", "REST API", "MongoDB ", "JWT", "ioredis", "docker", "CICD"],
-    image: "/koraimg.webp",
-    demoUrl: "https://kora-apparel-frontend.onrender.com/",
-    repoUrl: "https://github.com/shaurya-tiwari/Kora-Apparel",
-  },
-  {
     title: "AI Resume Analyzer",
     description: "Job Description Based Resume Evaluation. Analyzes resumes against job descriptions to evaluate skill match and technical relevance.",
-    tags: ["Python", "Spacy", "perplexity API", "streamlit", "PDFplumber"],
+    tags: ["Python", "Spacy", "Perplexity API", "Streamlit", "PDFplumber"],
     image: "/pr1.webp",
     demoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
     repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
   },
   {
     title: "Gen AI Image App",
-    description: "Offline Image Captioning lightweight app that generates AI descriptions.",
+    description: "Offline Image Captioning lightweight app that generates AI descriptions of images locally.",
     tags: ["FastAPI", "Hugging Face", "Python"],
     image: "/img1.webp",
     demoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
@@ -79,219 +43,387 @@ const PROJECTS = [
   },
   {
     title: "Stickman Race",
-    description: "A real-time 2D Online multiplayer game.",
-    tags: ["React.js", "socket.io", "node.js"],
+    description: "A real-time 2D online multiplayer game built with Socket.io and React.",
+    tags: ["React.js", "Socket.io", "Node.js"],
     image: "/project1.webp",
     demoUrl: "https://online-multiplayer-game-socket-io.onrender.com/",
     repoUrl: "https://github.com/shaurya-tiwari/ONLINE-MULTIPLAYER-GAME-socket.io-",
   },
   {
     title: "YouTube Analytics",
-    description: "Fetches and displays YouTube videos based on user searches with deep data integration.",
-    tags: ["react.js", "tailwind CSS", "YouTube API"],
+    description: "Fetches and displays YouTube videos based on user searches with deep YouTube API data integration.",
+    tags: ["React.js", "Tailwind CSS", "YouTube API"],
     image: "/tube.webp",
     demoUrl: "https://you-tube-api-rose.vercel.app/",
     repoUrl: "https://github.com/shaurya-tiwari/YouTube-API",
   },
 ]
 
+// ── Project Row — hover reveals project image ────────────────────────────────
+type Project = { title: string; description: string; tags: string[]; image: string; demoUrl: string; repoUrl: string; }
+
+function ProjectRow({ project: p, index: i }: { project: Project; index: number }) {
+  const [hovered, setHovered] = useState(false)
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.45, delay: i * 0.07 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={(e) => {
+        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+        setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
+      }}
+      className="relative cursor-default"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "0.3fr 2.5fr 0.2fr 4fr 1fr",
+        alignItems: "center",
+        gap: "clamp(0.5rem,1.5vw,1.5rem)",
+        paddingTop: "clamp(0.8rem,1.8vw,1.8rem)",
+        paddingBottom: "clamp(0.8rem,1.8vw,1.8rem)",
+        borderBottom: "1px solid rgba(255,255,255,0.06)",
+      }}
+    >
+      {/* Floating hover image */}
+      <AnimatePresence>
+        {hovered && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.88, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.88, y: 8 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="pointer-events-none absolute z-50 rounded-lg overflow-hidden"
+            style={{
+              width: "clamp(140px, 20vw, 240px)",
+              aspectRatio: "16/9",
+              left: mousePos.x + 16,
+              top: mousePos.y - 60,
+              boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
+              border: "1px solid rgba(255,255,255,0.1)",
+            }}
+          >
+            <Image src={p.image} alt={p.title} fill className="object-cover" sizes="240px" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Index */}
+      <span
+        className="font-mono tracking-widest transition-colors duration-200"
+        style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)", color: hovered ? "#FB9C28" : "rgba(255,255,255,0.25)" }}
+      >
+        0{i + 1}
+      </span>
+
+      {/* Title */}
+      <h3
+        className="font-black uppercase tracking-tight leading-tight transition-colors duration-200"
+        style={{ fontSize: "clamp(0.65rem,1.2vw,0.95rem)", color: hovered ? "#ffffff" : "rgba(255,255,255,0.75)" }}
+      >
+        {p.title}
+      </h3>
+
+      {/* Hairline */}
+      <div
+        className="h-px w-full transition-colors duration-300"
+        style={{ background: hovered ? "rgba(251,156,40,0.4)" : "rgba(255,255,255,0.08)" }}
+      />
+
+      {/* Description */}
+      <p
+        className="leading-relaxed line-clamp-2 transition-colors duration-200"
+        style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)", color: hovered ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.35)" }}
+      >
+        {p.description}
+      </p>
+
+      {/* Links */}
+      <div className="flex justify-end" style={{ gap: "0.6rem" }}>
+        <Link
+          href={p.repoUrl}
+          target="_blank"
+          onClick={(e) => e.stopPropagation()}
+          className="font-mono uppercase tracking-widest transition-colors hover:text-white"
+          style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)", color: "rgba(255,255,255,0.35)" }}
+        >
+          GitHub
+        </Link>
+        <Link
+          href={p.demoUrl}
+          target="_blank"
+          onClick={(e) => e.stopPropagation()}
+          className="font-mono uppercase tracking-widest transition-colors hover:text-white"
+          style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)", color: "#FB9C28" }}
+        >
+          Live ↗
+        </Link>
+      </div>
+    </motion.div>
+  )
+}
+
+
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="bg-white text-black" style={{ overflowX: "clip" }}>
       <Cursor />
       <ScrollProgress />
       <Navbar />
 
-      {/* Hero Section — full viewport */}
+      {/* ── Hero — DO NOT MODIFY ───────────────────────────────────────── */}
       <Hero />
 
-      {/* Section 02: About — Architecture-style editorial layout */}
+      {/* ── About ─────────────────────────────────────────────────────── */}
       <section
         id="about"
-        className="relative w-full bg-white overflow-x-hidden z-20 min-h-screen"
+        className="sticky top-0 bg-white z-20 overflow-hidden"
+        style={{ paddingTop: "clamp(2.5rem,5vw,5rem)", paddingBottom: "clamp(2.5rem,5vw,5rem)" }}
       >
-        <DotGrid />
-        <VerticalLabel text="About" />
+        {/* Concentric rings */}
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          {[140, 280, 420, 560, 700, 840].map((r) => (
+            <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="black" strokeWidth="0.5" style={{ opacity: 0.035 }} />
+          ))}
+        </svg>
 
-        {/* ── Content — px-5 on mobile, wider left on desktop to clear ABOUT label ── */}
-        {/* padding = heading_font × 0.70 (visible portion) + 16px gap — always in sync */}
         <div
-          className="relative z-10 py-10 md:py-16 pr-6 md:pr-12 lg:pr-16"
-          style={{ paddingLeft: "calc(clamp(7rem, 16vw, 15rem) * 0.75 + 4px)" }}
+          className="relative z-10 w-full"
+          style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
         >
-          {/* Top meta row */}
-          <div className="flex items-baseline justify-between mb-12 pb-6 border-b border-black/10">
+          {/* Centered display heading */}
+          <motion.div
+            initial={{ opacity: 0, y: -14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="text-center"
+            style={{ marginBottom: "clamp(1.8rem, 4vw, 4rem)" }}
+          >
+            <h2 className="font-pastamore leading-tight flex flex-wrap items-baseline justify-center" style={{ letterSpacing: "-0.01em", columnGap: "clamp(0.6rem, 1.8vw, 1.8rem)" }}>
+              <span
+                className="text-black"
+                style={{ fontSize: "clamp(4.5rem, 12.5vw, 12.5rem)" }}
+              >
+                hello,
+              </span>
+              <span
+                style={{ fontSize: "clamp(3.2rem, 9vw, 9rem)", color: "#FB9C28" }}
+              >
+                this is shaurya.
+              </span>
+            </h2>
+          </motion.div>
+
+          {/* Hairline */}
+          <div className="w-full h-px bg-black/[0.07]" style={{ marginBottom: "clamp(1.2rem,3vw,3rem)" }} />
+
+          {/* 4-column meta bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
+              gap: "clamp(1rem,2.5vw,2.5rem)",
+              marginBottom: "clamp(1.2rem,3vw,3rem)",
+              paddingBottom: "clamp(1rem,2.2vw,2.2rem)",
+              borderBottom: "1px solid rgba(0,0,0,0.06)",
+            }}
+          >
+            {[
+              { label: "Location", value: "Noida, Uttar Pradesh", sub: "GMT +5:30", accent: false },
+              { label: "Email", value: "shauryatiwari120@gmail.com", sub: null, accent: false },
+              { label: "Status", value: "Open to Internship", sub: "& Part-time roles", accent: true },
+              { label: "Role", value: "Software Engineer", sub: "AI / ML · Full-Stack", accent: false },
+            ].map(({ label, value, sub, accent }) => (
+              <div key={label}>
+                <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.25rem" }}>{label}</p>
+                <p style={{ fontSize: "clamp(0.58rem,1vw,0.8rem)", color: accent ? "#FB9C28" : undefined }} className={accent ? "font-medium" : "text-black/70"}>{value}</p>
+                {sub && <p className="text-black/40" style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)" }}>{sub}</p>}
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Bio + Interests */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.18 }}
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+              gap: "clamp(1.5rem,4vw,4rem)",
+              alignItems: "start",
+            }}
+          >
             <div>
-              <p className="uppercase tracking-[0.18em] leading-tight" style={{ fontWeight: 100 }}>
-                <span className="text-3xl md:text-4xl" style={{ color: "#FB9C28", fontWeight: 100 }}>Hello,</span>
-                <span className="text-3xl md:text-4xl text-black font-black"> This is Shaurya</span>
-              </p>
-              <p className="font-mono text-xs uppercase tracking-[0.3em] text-black/40 mt-2">
-                AI / ML Engineer × Full-Stack Developer
-              </p>
+              <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.6rem" }}>Biography</p>
+              {[
+                "I operate across the entire technology stack, balancing heavy data computation with pixel-perfect frontend design. I specialize in building complex AI systems — from model training, LLM fine-tuning, and Deep Learning to deploying intelligent RAG architectures using modern MLOps.",
+                "I pair this AI expertise with robust full-stack engineering using Next.js, Node.js, and DevOps workflows to build scalable, zero-downtime applications. Engineering, for me, is as much an art as a science.",
+                "When I&apos;m not writing code or deploying containers, my creativity flows onto the canvas as a Greek mythological sketch artist. I believe true innovation lives at the intersection of structured logic and unbounded creativity.",
+              ].map((p, i) => (
+                <p key={i} className="text-black/60 leading-relaxed" style={{ fontSize: "clamp(0.6rem,1vw,0.82rem)", marginBottom: i < 2 ? "0.7rem" : 0 }}>{p}</p>
+              ))}
             </div>
-          </div>
-
-          {/* Two-column body */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-12">
-
-            {/* Left info column */}
-            <div className="md:col-span-4 space-y-8">
-              <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Location</p>
-                <p className="text-sm text-black/70">Noida, Uttar Pradesh</p>
-                <p className="font-mono text-xs text-black/35">GMT +5:30</p>
-              </div>
-
-              <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Email</p>
-                <a
-                  href="mailto:shauryatiwari120@gmail.com"
-                  className="text-sm text-black/70 hover:text-black transition-colors break-all"
-                >
-                  shauryatiwari120@gmail.com
-                </a>
-              </div>
-
-              <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Availability</p>
-                <p className="text-sm text-black/70">Open to Internship</p>
-                <p className="text-sm text-black/70">&amp; Part-time roles</p>
-              </div>
-
-              <div className="h-px bg-black/8 w-full" />
-
-              <div className="space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Status</p>
-                <p className="text-sm text-black/70">Open to Internship</p>
-                <p className="text-sm text-[#FB9C28] font-medium">&amp; Part-time roles</p>
+            <div>
+              <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.6rem" }}>Interests</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(0.3rem,0.7vw,0.6rem)" }}>
+                {["Generative AI", "MLOps", "System Design", "Open Source", "Greek Mythology", "Sketch Art", "DSA"].map((t) => (
+                  <span key={t} className="border border-black/10 text-black/50 font-mono uppercase tracking-widest" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", padding: "0.2rem 0.6rem" }}>{t}</span>
+                ))}
               </div>
             </div>
-
-            {/* Right bio column */}
-            <div className="md:col-span-8 space-y-8">
-              {/* Bio */}
-              <div className="space-y-4">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Biography</p>
-                <p className="text-base text-black/65 leading-relaxed">
-                  I operate across the entire technology stack, balancing heavy data computation
-                  with pixel-perfect frontend design. I specialize in building complex AI systems —
-                  from model training, LLM fine-tuning, and Deep Learning to deploying intelligent
-                  RAG architectures using modern MLOps.
-                </p>
-                <p className="text-base text-black/65 leading-relaxed">
-                  I pair this AI expertise with robust full-stack engineering using Next.js, Node.js,
-                  and DevOps workflows to build scalable, zero-downtime applications. Engineering, for
-                  me, is as much an art as a science.
-                </p>
-                <p className="text-base text-black/65 leading-relaxed">
-                  When I&apos;m not writing code or deploying containers, my creativity flows onto the canvas
-                  as a <span className="text-black font-medium">Greek mythological sketch artist</span>.
-                  I believe true innovation lives at the intersection of structured logic and
-                  unbounded creativity.
-                </p>
-              </div>
-
-
-
-              {/* Interests */}
-              <div className="space-y-3">
-                <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-black/30">Interests</p>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    "Generative AI", "MLOps", "System Design", "Open Source",
-                    "Greek Mythology", "Sketch Art", "DSA",
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="border border-black/12 px-3 py-1 text-[11px] font-mono uppercase tracking-widest text-black/50"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
 
-      {/* Layer Overlay Container - Z-index 30 ensures it's above Bio when it arrives */}
+      {/* ── Skills + Projects + Experience stacked over About ─────────── */}
       <div className="relative z-30">
-        {/* Skills — self-managed sticky scroll (500vh container, 4 cards reveal on scroll) */}
-        <div className="relative" style={{ zIndex: 10 }}>
+
+        {/* Skills */}
+        <div>
           <SkillsSection />
         </div>
 
-        {/* Layer 02 - Projects: Covers the Stack Layer */}
-        <PageSection index={2} bgColor="bg-[#2C2C2C]" showShadow={true} isSticky={false}>
-          <div id="projects" className="px-4 lg:px-12 w-full text-[#F5F5DC] relative">
-            <RedBannerHeading title="PROJECTS" />
-            <div className="mt-8">
-              <Projects projects={PROJECTS} />
+        {/* Projects */}
+        <section
+          id="projects"
+          className="relative bg-[#111] overflow-hidden"
+          style={{
+            paddingTop: "clamp(3rem,6vw,6rem)",
+            paddingBottom: "clamp(3rem,6vw,6rem)",
+            boxShadow: "0 -20px 50px rgba(0,0,0,0.22)",
+          }}
+        >
+          {/* Faint concentric on dark */}
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full">
+            {[160, 320, 480, 640, 800].map((r) => (
+              <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="white" strokeWidth="0.6" style={{ opacity: 0.04 }} />
+            ))}
+          </svg>
+
+          <div
+            className="relative z-10 w-full"
+            style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
+          >
+            {/* Centered heading */}
+            <div className="text-center border-b border-white/[0.07]" style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}>
+              <h2 className="font-pastamore leading-none text-white" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
+                Projects<span style={{ color: "#FB9C28" }}>.</span>
+              </h2>
+            </div>
+
+            {/* Project rows — hover reveals image */}
+            <div className="divide-y divide-white/[0.06]">
+              {PROJECTS.map((p, i) => (
+                <ProjectRow key={p.title} project={p} index={i} />
+              ))}
             </div>
           </div>
-        </PageSection>
+        </section>
 
-        {/* Layer 03 - Experience: Covers the Projects Layer */}
-        <PageSection index={3} bgColor="bg-background" showShadow={true} isSticky={false}>
-          <div id="experience" className="px-4 lg:px-12 w-full relative pt-12 lg:pt-20">
-            <Parallax speed={-0.05}>
-              <RedBannerHeading title="EXPERIENCE" />
-              <div className="mt-12 w-full max-w-4xl">
-                <Experience />
-              </div>
-            </Parallax>
-          </div>
-        </PageSection>
+        {/* Experience */}
+        <div style={{ boxShadow: "0 -20px 50px rgba(0,0,0,0.10)" }}>
+          <Experience />
+        </div>
       </div>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-16 lg:py-24 relative w-full px-4 lg:px-12 bg-white">
-        <Parallax speed={0.05}>
-          <div className="designer-grid items-center">
-            <div className="col-span-12 lg:col-span-6">
-              <RedBannerHeading title="CONTACT" />
-              <div className="mt-8 space-y-12">
-                <p className="text-2xl text-muted-foreground italic max-w-md">
-                  Looking for a Software Engineer × AI/ML Engineer for internships or technical collaboration?  <Highlighter color="sky" delay={600}>Let's connect</Highlighter>.
-                </p>
+      {/* ── Contact ──────────────────────────────────────────────────── */}
+      <section
+        id="contact"
+        className="relative bg-white overflow-hidden"
+        style={{ paddingTop: "clamp(3rem,6vw,6rem)", paddingBottom: "clamp(3rem,6vw,6rem)" }}
+      >
+        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full">
+          {[120, 240, 360, 480].map((r) => (
+            <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="black" strokeWidth="0.6" style={{ opacity: 0.035 }} />
+          ))}
+        </svg>
 
-                <div className="space-y-4">
-                  <div className="group flex items-center gap-6">
-                    <div className="mono-label !text-foreground/40">EMAIL</div>
-                    <a href="mailto:shauryatiwari120@gmail.com" className="text-2xl hover:text-primary transition-colors">shauryatiwari120@gmail.com</a>
+        <div
+          className="relative z-10 w-full"
+          style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
+        >
+          {/* Centered heading */}
+          <div className="text-center border-b border-black/[0.07]" style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}>
+            <h2 className="font-pastamore leading-none text-black" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
+              Contact<span style={{ color: "#FB9C28" }}>.</span>
+            </h2>
+          </div>
+
+          {/* Two-column: stacks on mobile */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gap: "clamp(2rem,4vw,4rem)",
+              alignItems: "start",
+            }}
+          >
+            {/* Left — copy + links */}
+            <div>
+              <p className="text-black/55 leading-relaxed" style={{ fontSize: "clamp(0.78rem,1.3vw,1rem)", marginBottom: "clamp(1.2rem,2.5vw,2.5rem)" }}>
+                Looking for a Software Engineer × AI/ML Engineer for internships or technical collaboration?{" "}
+                <Highlighter color="sky" delay={600}>Let&apos;s connect</Highlighter>.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.8rem,1.6vw,1.4rem)" }}>
+                {[
+                  { label: "EMAIL", href: "mailto:shauryatiwari120@gmail.com", text: "shauryatiwari120@gmail.com" },
+                  { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/", text: "shauryatiwari120" },
+                ].map(({ label, href, text }) => (
+                  <div key={label}>
+                    <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.5rem,0.8vw,0.6rem)", marginBottom: "0.15rem" }}>{label}</p>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-black hover:text-[#FB9C28] transition-colors font-medium break-all" style={{ fontSize: "clamp(0.78rem,1.2vw,1rem)" }}>{text}</a>
                   </div>
-                  <div className="group flex items-center gap-6">
-                    <div className="mono-label !text-foreground/40">LINKEDIN</div>
-                    <a href="https://www.linkedin.com/in/shauryatiwari120/" target="_blank" className="text-2xl hover:text-primary transition-colors">shauryatiwari120</a>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
-            <div className="col-span-12 lg:col-span-6 mt-12 lg:mt-0">
-              <ContactForm />
-            </div>
+
+            {/* Right — form */}
+            <ContactForm />
           </div>
-        </Parallax>
+        </div>
       </section>
 
-      {/* Footer */}
-      <Parallax speed={-0.1}>
-        <footer className="bg-black text-white py-12 px-4 lg:px-12 border-t border-white/10 rounded-tl-2xl rounded-tr-2xl">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-            <div className="mono-label text-white text-2xl tracking-tighter">SHAURYA TIWARI</div>
-            <div className="flex gap-8 flex-wrap">
-              <Link href="https://github.com/shaurya-tiwari" target="_blank" className="mono-label text-white hover:text-white/70 transition-colors">GITHUB</Link>
-              <Link href="https://www.linkedin.com/in/shauryatiwari120/" target="_blank" className="mono-label text-white hover:text-white/70 transition-colors">LINKEDIN</Link>
-              <Link href="https://x.com/Shauryatiwari77" target="_blank" className="mono-label text-white hover:text-white/70 transition-colors">TWITTER</Link>
-              <Link href="https://www.instagram.com/thisisshaurya_?igsh=MWxmMXltNDFjMmVp&utm_source=qr" target="_blank" className="mono-label text-white hover:text-white/70 transition-colors">INSTAGRAM</Link>
-            </div>
-            <div className="mono-label text-white/60">© {new Date().getFullYear()} — NOIDA, IN</div>
+      {/* ── Footer ───────────────────────────────────────────────────── */}
+      <footer className="bg-black text-white" style={{ padding: "clamp(1.5rem,3.5vw,3.5rem) clamp(1.5rem,5vw,5rem)" }}>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))",
+            gap: "clamp(1rem,2vw,2rem)",
+            alignItems: "center",
+          }}
+        >
+          <span className="font-black uppercase tracking-tight text-white" style={{ fontSize: "clamp(0.9rem,1.8vw,1.4rem)" }}>SHAURYA TIWARI</span>
+          <div className="flex flex-wrap" style={{ gap: "clamp(0.8rem,1.8vw,1.8rem)" }}>
+            {[
+              { label: "GITHUB", href: "https://github.com/shaurya-tiwari" },
+              { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/" },
+              { label: "TWITTER", href: "https://x.com/Shauryatiwari77" },
+              { label: "INSTAGRAM", href: "https://www.instagram.com/thisisshaurya_" },
+            ].map(({ label, href }) => (
+
+              <Link key={label} href={href} target="_blank" className="font-mono uppercase text-white/40 hover:text-white transition-colors tracking-widest" style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)" }}>{label}</Link>
+            ))}
           </div>
-        </footer>
-      </Parallax >
-    </div >
+          <p className="font-mono text-white/30 tracking-widest text-right" style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)" }}>© {new Date().getFullYear()} — NOIDA, IN</p>
+        </div>
+      </footer>
+    </div>
   )
 }
+
+
+
