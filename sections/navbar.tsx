@@ -17,18 +17,9 @@ export function Navbar() {
     if (!element) return;
 
     const topOffset = 70;
-
-    if ((window as any).lenis) {
-      (window as any).lenis.scrollTo(href, {
-        offset: -topOffset,
-        duration: 1.5,
-        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      });
-    } else {
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-    }
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - topOffset;
+    window.scrollTo({ top: offsetPosition, behavior: "smooth" });
   }, []);
 
   return (

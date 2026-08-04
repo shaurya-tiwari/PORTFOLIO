@@ -49,40 +49,40 @@ export function ContactForm() {
       viewport={{ once: true }}
       className="h-full"
     >
-      <div className="h-full min-h-[600px] rounded-2xl border border-black/10 bg-black/5 p-4 sm:p-6 text-foreground shadow-sm transition-all duration-300 flex flex-col justify-between">
+      <div className="rounded-2xl border border-black/10 bg-black/[0.03] p-5 sm:p-7 text-foreground shadow-sm transition-all duration-300 flex flex-col justify-between">
         <div>
           <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Send Me a Message</h3>
 
-          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               name="name"
               placeholder="Your Name"
               required
-              className="bg-black/5 border border-black/5 text-foreground placeholder-foreground/40"
+              className="bg-black/5 border border-black/10 text-foreground placeholder:text-black/40 focus:border-black/30"
             />
             <Input
               type="email"
               name="email"
               placeholder="Your Email"
               required
-              className="bg-black/5 border border-black/5 text-foreground placeholder-foreground/40"
+              className="bg-black/5 border border-black/10 text-foreground placeholder:text-black/40 focus:border-black/30"
             />
             <Input
               name="subject"
               placeholder="Subject"
               required
-              className="bg-black/5 border border-black/5 text-foreground placeholder-foreground/40"
+              className="bg-black/5 border border-black/10 text-foreground placeholder:text-black/40 focus:border-black/30"
             />
             <Textarea
               name="message"
               placeholder="Your Message"
-              rows={3}
+              rows={4}
               required
-              className="bg-black/5 border border-black/5 text-foreground placeholder-foreground/40"
+              className="bg-black/5 border border-black/10 text-foreground placeholder:text-black/40 focus:border-black/30"
             />
             <Button
               type="submit"
-              className="w-full bg-black hover:bg-black/80 text-white"
+              className="w-full bg-black hover:bg-black/80 text-white font-medium py-2.5 transition-colors"
               disabled={isSubmitting}
             >
               {isSubmitting ? (
@@ -97,7 +97,7 @@ export function ContactForm() {
         </div>
 
         {successMsg && (
-          <p className="mt-4 text-center text-green-400">{successMsg}</p>
+          <p className="mt-4 text-center text-sm text-emerald-600 font-medium">{successMsg}</p>
         )}
       </div>
     </motion.div>

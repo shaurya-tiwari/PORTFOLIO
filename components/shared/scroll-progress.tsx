@@ -23,7 +23,7 @@ export function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-slate-400 origin-left z-50"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#FB9C28] origin-left z-50 pointer-events-none shadow-[0_0_8px_rgba(251,156,40,0.5)]"
       style={{ scaleX, opacity: isVisible ? 1 : 0 }}
       transition={{ opacity: { duration: 0.3 } }}
     />

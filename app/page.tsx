@@ -78,18 +78,23 @@ function ProjectRow({ project: p, index: i }: { project: Project; index: number 
         const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
         setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top })
       }}
-      className="relative cursor-default"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "0.3fr 2.5fr 0.2fr 4fr 1fr",
-        alignItems: "center",
-        gap: "clamp(0.5rem,1.5vw,1.5rem)",
-        paddingTop: "clamp(0.8rem,1.8vw,1.8rem)",
-        paddingBottom: "clamp(0.8rem,1.8vw,1.8rem)",
-        borderBottom: "1px solid rgba(255,255,255,0.06)",
+      onTouchStart={(e) => {
+        const touch = e.touches[0]
+        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+        setMousePos({ x: touch.clientX - rect.left, y: touch.clientY - rect.top })
+        setHovered(true)
       }}
+      onTouchMove={(e) => {
+        const touch = e.touches[0]
+        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect()
+        setMousePos({ x: touch.clientX - rect.left, y: touch.clientY - rect.top })
+      }}
+      onTouchEnd={() => {
+        setTimeout(() => setHovered(false), 1200)
+      }}
+      className="relative cursor-default border-b border-white/[0.06] transition-colors duration-200"
     >
-      {/* Floating hover image */}
+      {/* Floating hover image (works on both PC and mobile touch/hover) */}
       <AnimatePresence>
         {hovered && (
           <motion.div
@@ -99,70 +104,98 @@ function ProjectRow({ project: p, index: i }: { project: Project; index: number 
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="pointer-events-none absolute z-50 rounded-lg overflow-hidden"
             style={{
-              width: "clamp(140px, 20vw, 240px)",
+              width: "clamp(170px, 24vw, 280px)",
               aspectRatio: "16/9",
-              left: mousePos.x + 16,
+              left: Math.max(10, mousePos.x + 16),
               top: mousePos.y - 60,
-              boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.7)",
+              border: "1px solid rgba(255,255,255,0.12)",
             }}
           >
-            <Image src={p.image} alt={p.title} fill className="object-cover" sizes="240px" />
+            <Image src={p.image} alt={p.title} fill className="object-cover" sizes="280px" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Index */}
-      <span
-        className="font-mono tracking-widest transition-colors duration-200"
-        style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)", color: hovered ? "#FB9C28" : "rgba(255,255,255,0.25)" }}
-      >
-        0{i + 1}
-      </span>
-
-      {/* Title */}
-      <h3
-        className="font-black uppercase tracking-tight leading-tight transition-colors duration-200"
-        style={{ fontSize: "clamp(0.65rem,1.2vw,0.95rem)", color: hovered ? "#ffffff" : "rgba(255,255,255,0.75)" }}
-      >
-        {p.title}
-      </h3>
-
-      {/* Hairline */}
+      {/* Single Unified 5-Column Editorial Grid (PC & Mobile) */}
       <div
-        className="h-px w-full transition-colors duration-300"
-        style={{ background: hovered ? "rgba(251,156,40,0.4)" : "rgba(255,255,255,0.08)" }}
-      />
-
-      {/* Description */}
-      <p
-        className="leading-relaxed line-clamp-2 transition-colors duration-200"
-        style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)", color: hovered ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.35)" }}
+        className="grid items-center"
+        style={{
+          gridTemplateColumns: "clamp(1.2rem, 2.2vw, 2.5rem) clamp(5rem, 18vw, 14rem) clamp(0.6rem, 1.8vw, 2rem) 1fr clamp(4.2rem, 9vw, 6.8rem)",
+          gap: "clamp(0.35rem, 1.2vw, 1.5rem)",
+          paddingTop: "clamp(0.65rem, 1.5vw, 1.5rem)",
+          paddingBottom: "clamp(0.65rem, 1.5vw, 1.5rem)",
+        }}
       >
-        {p.description}
-      </p>
+        {/* Index */}
+        <span
+          className="font-mono tracking-widest transition-colors duration-200"
+          style={{
+            fontSize: "clamp(0.48rem, 0.85vw, 0.65rem)",
+            color: hovered ? "#FB9C28" : "rgba(255,255,255,0.3)",
+          }}
+        >
+          0{i + 1}
+        </span>
 
-      {/* Links */}
-      <div className="flex justify-end" style={{ gap: "0.6rem" }}>
-        <Link
-          href={p.repoUrl}
-          target="_blank"
-          onClick={(e) => e.stopPropagation()}
-          className="font-mono uppercase tracking-widest transition-colors hover:text-white"
-          style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)", color: "rgba(255,255,255,0.35)" }}
+        {/* Title */}
+        <h3
+          className="font-black uppercase tracking-tight leading-tight transition-colors duration-200 truncate"
+          style={{
+            fontSize: "clamp(0.58rem, 1.15vw, 0.95rem)",
+            color: hovered ? "#ffffff" : "rgba(255,255,255,0.85)",
+          }}
         >
-          GitHub
-        </Link>
-        <Link
-          href={p.demoUrl}
-          target="_blank"
-          onClick={(e) => e.stopPropagation()}
-          className="font-mono uppercase tracking-widest transition-colors hover:text-white"
-          style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)", color: "#FB9C28" }}
+          {p.title}
+        </h3>
+
+        {/* Hairline */}
+        <div
+          className="h-px w-full transition-colors duration-300"
+          style={{
+            background: hovered ? "rgba(251,156,40,0.4)" : "rgba(255,255,255,0.1)",
+          }}
+        />
+
+        {/* Description */}
+        <p
+          className="leading-relaxed line-clamp-2 transition-colors duration-200"
+          style={{
+            fontSize: "clamp(0.46rem, 0.85vw, 0.68rem)",
+            color: hovered ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.4)",
+          }}
         >
-          Live ↗
-        </Link>
+          {p.description}
+        </p>
+
+        {/* Links */}
+        <div className="flex justify-end items-center" style={{ gap: "clamp(0.35rem, 0.8vw, 0.75rem)" }}>
+          <Link
+            href={p.repoUrl}
+            target="_blank"
+            onClick={(e) => e.stopPropagation()}
+            className="font-mono uppercase tracking-widest transition-colors hover:text-white"
+            style={{
+              fontSize: "clamp(0.42rem, 0.75vw, 0.6rem)",
+              color: "rgba(255,255,255,0.4)",
+            }}
+          >
+            GitHub
+          </Link>
+          <Link
+            href={p.demoUrl}
+            target="_blank"
+            onClick={(e) => e.stopPropagation()}
+            className="font-mono uppercase tracking-widest transition-colors hover:text-white flex-shrink-0"
+            style={{
+              fontSize: "clamp(0.42rem, 0.75vw, 0.6rem)",
+              color: "#FB9C28",
+            }}
+          >
+            Live ↗
+          </Link>
+        </div>
       </div>
     </motion.div>
   )
@@ -182,7 +215,7 @@ export default function Portfolio() {
       {/* ── About ─────────────────────────────────────────────────────── */}
       <section
         id="about"
-        className="sticky top-0 bg-white z-20 overflow-hidden"
+        className="relative bg-white overflow-hidden"
         style={{ paddingTop: "clamp(2.5rem,5vw,5rem)", paddingBottom: "clamp(2.5rem,5vw,5rem)" }}
       >
         {/* Concentric rings */}
@@ -289,7 +322,7 @@ export default function Portfolio() {
 
 
       {/* ── Skills + Projects + Experience stacked over About ─────────── */}
-      <div className="relative z-30">
+      <div className="relative">
 
         {/* Skills */}
         <div>

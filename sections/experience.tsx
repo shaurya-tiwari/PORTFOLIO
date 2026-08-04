@@ -54,40 +54,54 @@ const ExperienceItem = memo(
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: index * 0.07 }}
-      className="relative"
+      className="relative border-b border-black/[0.06]"
       style={{
         display: "grid",
-        gridTemplateColumns: "clamp(5rem,16vw,12rem) 1px 1fr",
+        gridTemplateColumns: "clamp(5.5rem, 20vw, 12rem) 1px 1fr",
         alignItems: "start",
-        gap: "clamp(0.5rem,1.5vw,1.5rem)",
-        paddingTop: "clamp(1rem, 2.2vw, 2.2rem)",
-        paddingBottom: "clamp(1rem, 2.2vw, 2.2rem)",
-        borderBottom: "1px solid rgba(0,0,0,0.06)",
+        gap: "clamp(0.5rem, 1.8vw, 1.5rem)",
+        paddingTop: "clamp(0.85rem, 2vw, 2rem)",
+        paddingBottom: "clamp(0.85rem, 2vw, 2rem)",
       }}
     >
       {/* Period */}
-      <span className="font-mono uppercase text-black/35 tracking-widest" style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)" }}>
+      <span
+        className="font-mono uppercase text-black/40 tracking-widest"
+        style={{ fontSize: "clamp(0.48rem, 0.85vw, 0.65rem)" }}
+      >
         {exp.period}
       </span>
 
-      {/* Divider */}
-      <div className="bg-black/[0.07] self-stretch" />
+      {/* Hairline Divider */}
+      <div className="bg-black/[0.07] self-stretch min-h-[2.5rem]" />
 
       {/* Content */}
       <div>
-        <div className="flex flex-wrap items-baseline" style={{ gap: "clamp(0.4rem,1vw,0.9rem)", marginBottom: "clamp(0.3rem,0.6vw,0.5rem)" }}>
-          <h3 className="font-black uppercase tracking-tight text-black leading-none" style={{ fontSize: "clamp(0.75rem,1.6vw,1.25rem)" }}>
+        <div
+          className="flex flex-wrap items-baseline"
+          style={{ gap: "clamp(0.35rem, 1vw, 0.9rem)", marginBottom: "clamp(0.2rem, 0.5vw, 0.45rem)" }}
+        >
+          <h3
+            className="font-black uppercase tracking-tight text-black leading-none"
+            style={{ fontSize: "clamp(0.7rem, 1.4vw, 1.2rem)" }}
+          >
             {exp.title}
           </h3>
           {exp.company && (
-            <span className="font-mono text-black/40 uppercase tracking-widest" style={{ fontSize: "clamp(0.5rem,0.8vw,0.6rem)" }}>
+            <span
+              className="font-mono text-black/40 uppercase tracking-widest"
+              style={{ fontSize: "clamp(0.48rem, 0.75vw, 0.6rem)" }}
+            >
               {exp.company}
             </span>
           )}
         </div>
-        <p className="text-black/55 leading-relaxed" style={{ fontSize: "clamp(0.58rem,1vw,0.8rem)" }}>
+        <div
+          className="text-black/55 leading-relaxed"
+          style={{ fontSize: "clamp(0.55rem, 0.95vw, 0.8rem)" }}
+        >
           {exp.description}
-        </p>
+        </div>
       </div>
     </motion.div>
   )

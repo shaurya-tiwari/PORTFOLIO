@@ -57,39 +57,39 @@ export function SkillsSection() {
               transition={{ duration: 0.4, delay: i * 0.055 }}
               style={{
                 display: "grid",
-                gridTemplateColumns: "clamp(6rem,18vw,14rem) 1px 1fr",
+                gridTemplateColumns: "clamp(6.2rem, 24vw, 14rem) 1px 1fr",
                 alignItems: "center",
-                gap: "clamp(0.5rem,1.5vw,1.5rem)",
-                paddingTop: "clamp(0.6rem,1.4vw,1.4rem)",
-                paddingBottom: "clamp(0.6rem,1.4vw,1.4rem)",
+                gap: "clamp(0.5rem, 1.8vw, 1.5rem)",
+                paddingTop: "clamp(0.7rem, 1.6vw, 1.4rem)",
+                paddingBottom: "clamp(0.7rem, 1.6vw, 1.4rem)",
               }}
             >
               {/* Index + Title */}
-              <div className="flex items-baseline" style={{ gap: "clamp(0.3rem,0.8vw,0.7rem)" }}>
+              <div className="flex items-baseline" style={{ gap: "clamp(0.3rem, 0.8vw, 0.7rem)" }}>
                 <span
-                  className="font-mono text-black/25 tracking-widest flex-shrink-0"
-                  style={{ fontSize: "clamp(0.5rem,0.9vw,0.65rem)" }}
+                  className="font-mono text-black/30 tracking-widest flex-shrink-0"
+                  style={{ fontSize: "clamp(0.5rem, 0.85vw, 0.65rem)" }}
                 >
                   {d.index}
                 </span>
                 <h3
                   className="font-black uppercase tracking-tight text-black leading-none"
-                  style={{ fontSize: "clamp(0.6rem,1.3vw,1rem)" }}
+                  style={{ fontSize: "clamp(0.62rem, 1.25vw, 1rem)" }}
                 >
                   {d.title}
                 </h3>
               </div>
 
-              {/* Hairline */}
-              <div className="bg-black/8 self-stretch" />
+              {/* Hairline Divider */}
+              <div className="bg-black/[0.08] self-stretch min-h-[1.2rem]" />
 
-              {/* Skills */}
-              <div className="flex flex-wrap" style={{ gap: "clamp(0.2rem,0.6vw,0.5rem) clamp(0.5rem,1.5vw,1.2rem)" }}>
+              {/* Skills (Clean, plain minimalist mono text - identical on PC & Mobile) */}
+              <div className="flex flex-wrap" style={{ gap: "clamp(0.2rem, 0.6vw, 0.5rem) clamp(0.4rem, 1.2vw, 1.2rem)" }}>
                 {d.skills.map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-black/45"
-                    style={{ fontSize: "clamp(0.5rem,0.9vw,0.65rem)" }}
+                    className="font-mono text-black/60 transition-colors hover:text-black"
+                    style={{ fontSize: "clamp(0.5rem, 0.85vw, 0.68rem)" }}
                   >
                     {s}
                   </span>
@@ -97,19 +97,6 @@ export function SkillsSection() {
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* ── Footer strip ── */}
-        <div className="mt-10 pt-5 border-t border-black/[0.06] flex items-center justify-between">
-          <span className="font-mono uppercase text-black/25 tracking-[0.3em]" style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)" }}>
-            Open to Internship &amp; Part-time
-          </span>
-          <div className="flex items-center" style={{ gap: "0.4rem" }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FB9C28] animate-pulse flex-shrink-0" />
-            <span className="font-mono uppercase text-black/25 tracking-[0.25em]" style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)" }}>
-              Available
-            </span>
-          </div>
         </div>
       </div>
     </section>

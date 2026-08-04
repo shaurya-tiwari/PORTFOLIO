@@ -40,7 +40,7 @@ class Quadtree {
     this.divided = true
   }
 
-  insert(point: any) {
+  insert(point: any): boolean {
     const { x, y } = point
     if (
       x < this.boundary.x ||
@@ -57,7 +57,7 @@ class Quadtree {
     } else {
       if (!this.divided) this.subdivide()
 
-      return (
+      return Boolean(
         this.northeast!.insert(point) ||
         this.northwest!.insert(point) ||
         this.southeast!.insert(point) ||
@@ -217,12 +217,12 @@ export function Hero() {
         }
       }
 
-      draw() {
-        ctx.strokeStyle = this.color
-        ctx.lineWidth = 0.5
-        ctx.beginPath()
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
-        ctx.stroke()
+      draw(targetCtx: CanvasRenderingContext2D) {
+        targetCtx.strokeStyle = this.color
+        targetCtx.lineWidth = 0.5
+        targetCtx.beginPath()
+        targetCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
+        targetCtx.stroke()
       }
     }
 
@@ -250,11 +250,10 @@ export function Hero() {
 
     init()
 
-    let wingElement: HTMLElement | null = null
     const interactionPoints: { x: number; y: number }[] = []
 
     const animate = () => {
-      if (!isVisible.current) {
+      if (!isVisible.current || !ctx) {
         animationFrameId.current = requestAnimationFrame(animate)
         return
       }
@@ -264,26 +263,9 @@ export function Hero() {
       mouseX += (targetX - mouseX) * 0.1
       mouseY += (targetY - mouseY) * 0.1
 
-      if (!wingElement) {
-        wingElement = document.getElementById("wing-repeller")
-      }
-
       interactionPoints.length = 0
       if (mouseX > -500) {
         interactionPoints.push({ x: mouseX, y: mouseY })
-      }
-
-      if (wingElement) {
-        const wingRect = wingElement.getBoundingClientRect()
-        const canvasRect = canvas.getBoundingClientRect()
-
-        if (wingRect.bottom > canvasRect.top && wingRect.top < canvasRect.bottom) {
-          const left = wingRect.left - canvasRect.left
-          const top = wingRect.top - canvasRect.top
-          const w = wingRect.width
-          const h = wingRect.height
-          interactionPoints.push({ x: left + w * 0.85, y: top + h * 0.15 })
-        }
       }
 
       const boundary = { x: 0, y: 0, w: width, h: height }
@@ -297,7 +279,7 @@ export function Hero() {
       for (let i = 0; i < particlesArray.length; i++) {
         const p = particlesArray[i]
         p.update(interactionPoints)
-        p.draw()
+        p.draw(ctx)
 
         const neighbours: Particle[] = []
         quadtree.queryRange({ x: p.x - 35, y: p.y - 35, w: 70, h: 70 }, neighbours)

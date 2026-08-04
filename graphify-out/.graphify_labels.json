@@ -15,6 +15,7 @@
   "13": "projects.tsx",
   "14": "parallax.tsx",
   "15": "SmoothScroll.tsx",
+  "16": "preloader-wrapper.tsx",
   "17": "highlighter.tsx",
   "18": "skill-badge.tsx",
   "19": "robots.ts",
@@ -26,5 +27,6 @@
   "25": "tailwind.config.ts",
   "26": "name-svg.tsx",
   "27": "parallax.tsx",
-  "28": "animated-stack.tsx"
+  "28": "animated-stack.tsx",
+  "29": "navbar.tsx"
 }
