@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "sections/hero.tsx": {
-    "mtime": 1786271373.9476213,
-    "ast_hash": "e34de374a9f7784b9d757d85da2d9ae1",
+    "mtime": 1786275415.602273,
+    "ast_hash": "dadc281c1bc97bb41ea98b90205088d0",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   "app/articles/page.tsx": {
-    "mtime": 1786273219.5471842,
-    "ast_hash": "ceaa217197fcef11f0f58bc5cf7fb0d3",
+    "mtime": 1786274041.4145818,
+    "ast_hash": "8bd7149d4143953928738c5149d307e2",
     "semantic_hash": ""
   },
   "app/artworks/page.tsx": {

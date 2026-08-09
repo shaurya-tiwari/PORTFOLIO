@@ -385,7 +385,7 @@ export function Hero() {
             alt="Shaurya Tiwari"
             width={1536}
             height={1024}
-            className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0"
+            className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0 scale-[1.08] md:scale-100 origin-bottom"
             style={{ zIndex: 3 }}
             priority
           />
