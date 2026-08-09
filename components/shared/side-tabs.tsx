@@ -9,7 +9,7 @@ import { useLoading } from "@/scripts/hooks/loading-context";
 
 /* ─── Static data ────────────────────────────────────────────────────────── */
 const TABS = [
-  { label: "Articles", href: "/articles", bg: "#f78a06", color: "#000", height: 140, width: 90, mobileHeight: 20 },
+  { label: "Articles", href: "/articles", bg: "#f78a06", color: "#000", height: 115, width: 90, mobileHeight: 20 },
   { label: "Artworks", href: "/artworks", bg: "#0a0a0a", color: "#fff", height: 90, width: 80, mobileHeight: 26 },
 ] as const;
 
