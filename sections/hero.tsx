@@ -327,13 +327,13 @@ export function Hero() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full bg-white"
-      style={{ minHeight: "100vh" }}
+      className="relative w-full bg-white min-h-[auto] md:min-h-screen"
+      style={{}}
     >
       {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
-        className="relative flex flex-col justify-start md:justify-center pt-32 md:pt-0"
-        style={{ minHeight: "100vh", width: "100%", alignItems: "flex-end" }}
+        className="relative flex flex-col justify-start md:justify-center pt-20 md:pt-0"
+        style={{ minHeight: "auto", width: "100%", alignItems: "flex-end" }}
       >
         {/* ── Image box: mobile size increased and shifted right | desktop centered ── */}
         <div

@@ -12,6 +12,7 @@ import { Navbar } from "@/sections/navbar"
 import { Cursor } from "@/components/shared/cursor"
 import { ScrollProgress } from "@/components/shared/scroll-progress"
 import { Highlighter } from "@/components/ui/highlighter"
+import { SideTabs } from "@/components/shared/side-tabs"
 
 const Experience = dynamic(() => import("@/sections/experience").then(mod => mod.Experience), { ssr: true })
 const ContactForm = dynamic(() => import("@/sections/contact-form").then(mod => mod.ContactForm), { ssr: true })
@@ -204,9 +205,10 @@ function ProjectRow({ project: p, index: i }: { project: Project; index: number 
 
 export default function Portfolio() {
   return (
-    <div className="bg-white text-black" style={{ overflowX: "clip" }}>
+    <div className="bg-white text-black" style={{ overflowX: "clip", position: "relative" }}>
       <Cursor />
       <ScrollProgress />
+      <SideTabs />
       <Navbar />
 
       {/* ── Hero — DO NOT MODIFY ───────────────────────────────────────── */}
@@ -241,12 +243,12 @@ export default function Portfolio() {
             <h2 className="font-pastamore leading-tight flex flex-wrap items-baseline justify-center" style={{ letterSpacing: "-0.01em", columnGap: "clamp(0.6rem, 1.8vw, 1.8rem)" }}>
               <span
                 className="text-black"
-                style={{ fontSize: "clamp(4.5rem, 12.5vw, 12.5rem)" }}
+                style={{ fontSize: "clamp(6.5rem, 12.5vw, 12.5rem)" }}
               >
                 hello,
               </span>
               <span
-                style={{ fontSize: "clamp(3.2rem, 9vw, 9rem)", color: "#FB9C28" }}
+                style={{ fontSize: "clamp(4.5rem, 9vw, 9rem)", color: "#FB9C28" }}
               >
                 this is shaurya.
               </span>

@@ -186,7 +186,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-
         <LoadingProvider>
           <PreloaderWrapper>
             {children}

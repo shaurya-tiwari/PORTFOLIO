@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-08-04)
+# Graph Report - PORTFOLIO  (2026-08-05)
 
 ## Corpus Check
-- 37 files · ~69,025 words
+- 37 files · ~68,868 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 198 nodes · 190 edges · 30 communities (17 shown, 13 thin omitted)
+- 196 nodes · 186 edges · 30 communities (19 shown, 11 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a3d9983c`
+- Built from commit: `2b893e66`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,15 +29,14 @@
 - experience.tsx
 - projects.tsx
 - parallax.tsx
-- SmoothScroll.tsx
 - preloader-wrapper.tsx
 - highlighter.tsx
 - skill-badge.tsx
+- scroll-progress.tsx
 - next.config.mjs
 - postcss.config.mjs
 - parallax.tsx
 - animated-stack.tsx
-- navbar.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
@@ -47,9 +46,9 @@
 5. `include` - 6 edges
 6. `scripts` - 5 edges
 7. `useLoading()` - 5 edges
-8. `cn()` - 4 edges
-9. `lib` - 4 edges
-10. `ConcentricRings()` - 3 edges
+8. `Hero()` - 4 edges
+9. `cn()` - 4 edges
+10. `lib` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
@@ -60,7 +59,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (30 total, 13 thin omitted)
+## Communities (30 total, 11 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.10
@@ -79,12 +78,12 @@ Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
 ### Community 4 - "contact-form.tsx"
-Cohesion: 0.29
+Cohesion: 0.27
 Nodes (6): Button, ButtonProps, buttonVariants, Input, Textarea, cn()
 
 ### Community 5 - "layout.tsx"
-Cohesion: 0.29
-Nodes (5): metadata, personSchema, playfair, plusJakarta, websiteSchema
+Cohesion: 0.33
+Nodes (4): metadata, personSchema, plusJakarta, websiteSchema
 
 ### Community 6 - "loading-context.tsx"
 Cohesion: 0.33
@@ -99,25 +98,29 @@ Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
 ### Community 14 - "parallax.tsx"
-Cohesion: 0.13
-Nodes (10): ContactForm, Experience, Project, PROJECTS, ConcentricRings(), Experience, ExperienceItem, experiences (+2 more)
+Cohesion: 0.15
+Nodes (10): ContactForm, Experience, Project, PROJECTS, Cursor(), ScrollProgress(), Navbar(), navItems (+2 more)
+
+### Community 22 - "scroll-progress.tsx"
+Cohesion: 0.50
+Nodes (3): Experience, ExperienceItem, experiences
 
 ## Knowledge Gaps
-- **94 isolated node(s):** `plusJakarta`, `playfair`, `metadata`, `personSchema`, `websiteSchema` (+89 more)
+- **95 isolated node(s):** `plusJakarta`, `metadata`, `personSchema`, `websiteSchema`, `Experience` (+90 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **11 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **What connects `plusJakarta`, `playfair`, `metadata` to the rest of the system?**
-  _94 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `plusJakarta`, `metadata`, `personSchema` to the rest of the system?**
+  _95 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
