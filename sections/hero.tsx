@@ -333,8 +333,8 @@ export function Hero() {
     >
       {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
-        className="relative flex flex-col justify-start md:justify-center pt-20 md:pt-0"
-        style={{ minHeight: "100svh", width: "100%", alignItems: "flex-end", overflow: "hidden" }}
+        className="relative flex flex-col items-end md:items-center justify-start md:justify-center pt-20 md:pt-0"
+        style={{ minHeight: "100svh", width: "100%", overflow: "hidden" }}
       >
         {/* ── Image box: mobile size increased and shifted right | desktop centered ── */}
         <div
@@ -346,7 +346,7 @@ export function Hero() {
         >
           {/* ── Particle canvas — z:0 behind everything ── */}
           <div
-            className="absolute pointer-events-none w-[120px] md:w-[160%] h-[200vw] md:h-[clamp(120px,15vw,220px)] top-[60%] md:top-[68%] left-[60%] md:left-1/2 -translate-x-1/2 -translate-y-1/2 origin-center"
+            className="absolute pointer-events-none w-[120px] md:w-[160%] h-[200vw] md:h-[clamp(120px,15vw,220px)] top-[70%] md:top-[68%] left-[60%] md:left-1/2 -translate-x-1/2 -translate-y-1/2 origin-center"
             style={{ zIndex: 1 }}
           >
             <canvas
@@ -367,7 +367,7 @@ export function Hero() {
 
           {/* Ground shadow — z:2 */}
           <div
-            className="absolute"
+            className="absolute translate-y-[80px] md:translate-y-0"
             style={{
               bottom: "2%",
               left: "5%",
@@ -385,7 +385,7 @@ export function Hero() {
             alt="Shaurya Tiwari"
             width={1536}
             height={1024}
-            className="object-contain relative w-full h-auto"
+            className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0"
             style={{ zIndex: 3 }}
             priority
           />

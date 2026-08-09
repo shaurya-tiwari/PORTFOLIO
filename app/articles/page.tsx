@@ -28,8 +28,8 @@ export default function ArticlesPage() {
 
       {/* ── Navbar Area (Simplified Back Button) ── */}
       <nav className="fixed top-0 left-0 w-full p-6 md:p-10 z-50 pointer-events-none">
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           className="inline-flex items-center gap-2 text-black hover:text-[#f78a06] transition-colors pointer-events-auto font-medium"
         >
           <ArrowLeft size={20} />
@@ -39,9 +39,9 @@ export default function ArticlesPage() {
 
       {/* ── Main Content ── */}
       <main className="max-w-6xl mx-auto px-6 md:px-12 pt-32 pb-24">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -65,7 +65,7 @@ export default function ArticlesPage() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Link 
+              <Link
                 href={article.link}
                 target={article.link.startsWith("http") ? "_blank" : "_self"}
                 rel={article.link.startsWith("http") ? "noopener noreferrer" : ""}
