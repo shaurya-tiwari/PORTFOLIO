@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786268941.3153899,
-    "ast_hash": "dcd0467e13a8f16481786b0a0c97c968",
+    "mtime": 1786271086.5026999,
+    "ast_hash": "32d67f5cbc3ac1adda498dd58120f268",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "sections/hero.tsx": {
-    "mtime": 1786268928.2845073,
-    "ast_hash": "82197d48256c27d3e1e0c710f8f118da",
+    "mtime": 1786270802.9939606,
+    "ast_hash": "910b14ca939cb05a76c9f35c9c32ef09",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
@@ -280,8 +280,8 @@
     "semantic_hash": ""
   },
   "components/shared/side-tabs.tsx": {
-    "mtime": 1786270488.7113612,
-    "ast_hash": "9efb0083af9666b445702757f4632d00",
+    "mtime": 1786270679.0513816,
+    "ast_hash": "053b08f8dd24653afb9e0cdda96c3e77",
     "semantic_hash": ""
   }
 }

@@ -51,7 +51,7 @@ export default function ArticlesPage() {
             Articles <span className="text-[#f78a06]">.</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed">
-            Thoughts, technical deep dives, and explorations in software engineering, artificial intelligence, and design.
+            Just my articles and observations from reading psychology research—exploring how AI, human physiology, and art actually connect.
           </p>
         </motion.div>
 

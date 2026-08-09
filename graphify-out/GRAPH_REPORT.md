@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-08-09)
 
 ## Corpus Check
-- 40 files · ~69,786 words
+- 40 files · ~70,089 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 205 nodes · 186 edges · 35 communities (21 shown, 14 thin omitted)
+- 206 nodes · 187 edges · 35 communities (21 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e9390de7`
+- Built from commit: `c53db6d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -109,7 +109,7 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ## Knowledge Gaps
-- **98 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `Project`, `TABS` (+93 more)
+- **99 isolated node(s):** `Article`, `ARTICLES`, `TABS`, `Experience`, `ContactForm` (+94 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -117,13 +117,13 @@ Nodes (3): Experience, ExperienceItem, experiences
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
-  _98 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Article`, `ARTICLES`, `TABS` to the rest of the system?**
+  _99 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
