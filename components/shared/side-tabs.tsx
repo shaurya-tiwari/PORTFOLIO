@@ -123,7 +123,6 @@ export function SideTabs() {
                           textTransform: "uppercase",
                           userSelect: "none",
                           whiteSpace: "nowrap",
-                          pointerEvents: "none",
                         }}
                       >
                         {tab.label}
@@ -195,7 +194,6 @@ export function SideTabs() {
                           writingMode: "vertical-lr",
                           transform: "rotate(180deg)",
                           whiteSpace: "nowrap",
-                          pointerEvents: "none",
                         }}
                       >
                         {tab.label}

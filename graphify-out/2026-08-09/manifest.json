@@ -1,12 +1,12 @@
 {
   "app/layout.tsx": {
-    "mtime": 1785870952.7458003,
-    "ast_hash": "bdbf3d9ee916965ab92b5548d4a3a833",
+    "mtime": 1786266016.7278934,
+    "ast_hash": "7134e79874b2c24f05a42cb9b9557835",
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1785871275.6492705,
-    "ast_hash": "fe6eed3f146d6b057c422913a68aecad",
+    "mtime": 1786268941.3153899,
+    "ast_hash": "dcd0467e13a8f16481786b0a0c97c968",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -125,13 +125,13 @@
     "semantic_hash": ""
   },
   "sections/hero.tsx": {
-    "mtime": 1785870806.7615073,
-    "ast_hash": "5c76e556e789c5e2354dc52d4e4e4b88",
+    "mtime": 1786268928.2845073,
+    "ast_hash": "82197d48256c27d3e1e0c710f8f118da",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1785870824.4913023,
-    "ast_hash": "c75fe8d09c51e34d559cc715f7854304",
+    "mtime": 1786268169.3908103,
+    "ast_hash": "32e9b48369152ad6b96ac94a2422eba4",
     "semantic_hash": ""
   },
   "sections/projects.tsx": {
@@ -267,6 +267,21 @@
   "components/shared/section-primitives.tsx": {
     "mtime": 1785864955.8723755,
     "ast_hash": "dd1a4ee20e82ffac9204ea2c2274acd2",
+    "semantic_hash": ""
+  },
+  "app/articles/page.tsx": {
+    "mtime": 1786266240.7784555,
+    "ast_hash": "13717da7991dbc092d787973eefa9173",
+    "semantic_hash": ""
+  },
+  "app/artworks/page.tsx": {
+    "mtime": 1786266242.828162,
+    "ast_hash": "6cac9d7311871ada51a8836fc38ec017",
+    "semantic_hash": ""
+  },
+  "components/shared/side-tabs.tsx": {
+    "mtime": 1786270488.7113612,
+    "ast_hash": "9efb0083af9666b445702757f4632d00",
     "semantic_hash": ""
   }
 }

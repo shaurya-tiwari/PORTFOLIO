@@ -32,5 +32,6 @@
   "30": "artworks/page.tsx",
   "31": "skills.tsx",
   "32": "cursor.tsx",
-  "33": "scroll-progress.tsx"
+  "33": "scroll-progress.tsx",
+  "34": "navbar.tsx"
 }
