@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import { NameSVG } from "@/components/ui/name-svg"
 
 // ✅ Quadtree implementation (unchanged)

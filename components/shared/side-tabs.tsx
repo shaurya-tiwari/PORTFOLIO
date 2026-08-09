@@ -102,7 +102,7 @@ export function SideTabs() {
                       transition={hoverTransition}
                       style={{
                         width: tab.width,
-                        height: MOBILE_HEIGHT,
+                        height: tab.mobileHeight,
                         background: tab.bg,
                         borderRadius: "0 3px 3px 0",
                         display: "flex",

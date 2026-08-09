@@ -4,6 +4,7 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
+import { Github, Linkedin } from "lucide-react"
 import { useState } from "react"
 
 import { SkillsSection } from "@/sections/skills"
@@ -226,6 +227,28 @@ export default function Portfolio() {
             <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="black" strokeWidth="0.5" style={{ opacity: 0.035 }} />
           ))}
         </svg>
+
+        {/* ── Social Links — Top Right ── */}
+        <div className="absolute top-4 md:top-8 right-4 md:right-8 z-50 flex flex-row gap-3 md:gap-4">
+          <Link 
+            href="https://www.linkedin.com/in/shauryatiwari120/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
+            aria-label="LinkedIn Profile"
+          >
+            <Linkedin className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+          </Link>
+          <Link 
+            href="https://github.com/shaurya-tiwari" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
+            aria-label="GitHub Profile"
+          >
+            <Github className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
+          </Link>
+        </div>
 
         <div
           className="relative z-10 w-full"
