@@ -29,11 +29,11 @@ export function Navbar() {
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="absolute top-0 left-0 right-0 z-50 flex items-center justify-center px-4 py-0 h-10 md:h-auto md:px-12 md:py-[22px]"
+      className="absolute top-0 left-0 right-0 z-50 flex items-center justify-center px-4 py-0 h-10 md:h-auto md:px-12 md:py-[22px] pointer-events-none"
       style={{}}
     >
       {/* Centered nav items — tighter on mobile */}
-      <ul className="flex items-center gap-4 md:gap-14 list-none m-0 p-0">
+      <ul className="flex items-center gap-4 md:gap-14 list-none m-0 p-0 pointer-events-auto">
         {navItems.map((item, i) => (
           <motion.li
             key={item.name}
