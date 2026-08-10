@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-08-09)
+# Graph Report - PORTFOLIO  (2026-08-10)
 
 ## Corpus Check
-- 40 files · ~70,089 words
+- 44 files · ~73,328 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 206 nodes · 187 edges · 35 communities (21 shown, 14 thin omitted)
+- 234 nodes · 233 edges · 36 communities (22 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c53db6d6`
+- Built from commit: `8ae7941e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,6 +40,7 @@
 - artworks/page.tsx
 - skills.tsx
 - navbar.tsx
+- webhook/route.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
@@ -49,24 +50,28 @@
 5. `include` - 6 edges
 6. `scripts` - 5 edges
 7. `useLoading()` - 5 edges
-8. `Hero()` - 4 edges
-9. `cn()` - 4 edges
-10. `lib` - 4 edges
+8. `CloudinaryImage` - 4 edges
+9. `FolderGroup` - 4 edges
+10. `getFolderGroups()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
   components/shared/preloader.tsx → scripts/hooks/loading-context.tsx
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
+- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
+  components/BentoGallery.tsx → app/api/cloudinary/images/route.ts
+- `ArtworksClientProps` --references--> `FolderGroup`  [EXTRACTED]
+  app/artworks/ArtworksClient.tsx → app/api/cloudinary/images/route.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (35 total, 14 thin omitted)
+## Communities (36 total, 14 thin omitted)
 
 ### Community 0 - "dependencies"
-Cohesion: 0.10
-Nodes (21): class-variance-authority, clsx, framer-motion, lucide-react, next, dependencies, class-variance-authority, clsx (+13 more)
+Cohesion: 0.09
+Nodes (23): class-variance-authority, cloudinary, clsx, framer-motion, lucide-react, next, dependencies, class-variance-authority (+15 more)
 
 ### Community 1 - "devDependencies"
 Cohesion: 0.11
@@ -108,8 +113,12 @@ Nodes (8): ContactForm, Experience, Project, PROJECTS, SideTabs(), TABS, Hero(),
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
+### Community 30 - "artworks/page.tsx"
+Cohesion: 0.13
+Nodes (19): ARTWORK_FOLDERS, CloudinaryImage, FolderGroup, GET(), mapResource(), toDisplayName(), ArtworksClientProps, ArtworksPage() (+11 more)
+
 ## Knowledge Gaps
-- **99 isolated node(s):** `Article`, `ARTICLES`, `TABS`, `Experience`, `ContactForm` (+94 more)
+- **101 isolated node(s):** `metadata`, `BENTO_PATTERNS`, `nextConfig`, `name`, `version` (+96 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -117,15 +126,15 @@ Nodes (3): Experience, ExperienceItem, experiences
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
-  _High betweenness centrality (0.015) - this node is a cross-community bridge._
-- **What connects `Article`, `ARTICLES`, `TABS` to the rest of the system?**
-  _99 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **What connects `metadata`, `BENTO_PATTERNS`, `nextConfig` to the rest of the system?**
+  _101 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
 - **Should `compilerOptions` be split into smaller, more focused modules?**

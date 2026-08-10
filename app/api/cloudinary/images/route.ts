@@ -1,5 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import { NextResponse } from "next/server";
+import type { CloudinaryImage, FolderGroup } from "@/lib/cloudinary-types";
+import { ARTWORK_FOLDERS, toDisplayName } from "@/lib/cloudinary-types";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Cloudinary is configured entirely from server-side environment variables.
@@ -16,52 +18,12 @@ export const runtime = "nodejs";
 // Cache for 1 hour — webhook will bust this instantly on new uploads
 export const revalidate = 3600;
 
-export interface CloudinaryImage {
-  public_id: string;
-  secure_url: string;
-  display_name: string;
-  folder: string;
-  width: number;
-  height: number;
-  format: string;
-  bytes: number;
-  created_at: string;
-}
-
-export interface FolderGroup {
-  folder: string;       // raw folder name, e.g. "greeks drawings"
-  displayName: string;  // pretty label for heading, e.g. "Greeks Drawings"
-  images: CloudinaryImage[];
-}
-
-// The exact 5 folder names as they appear in Cloudinary DAM
-// Order controls display sequence on the page
-export const ARTWORK_FOLDERS = [
-  "highly detailed",
-  "greeks drawings",
-  "medium detailed",
-  "freestyles",
-  "paintings",
-] as const;
-
-function toDisplayName(folder: string): string {
-  return folder
-    .split(" ")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
 function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImage {
   const publicId = r.public_id as string;
   const rawUrl = r.secure_url as string;
-  
-  // Next.js Image component downloads the image on the server before serving it.
-  // The server doesn't send browser-like 'Accept' headers, so f_auto sometimes fails to convert HEIC.
-  // Next.js itself also cannot parse HEIC.
-  // FIX: Force Cloudinary to convert it by changing the extension to .webp explicitly.
   const optimizedUrl = rawUrl
-    .replace("/upload/", "/upload/f_webp,q_auto/") // Force WebP format
-    .replace(/\.[^/.]+$/, ".webp"); // Replace original extension (like .heic) with .webp
+    .replace("/upload/", "/upload/f_webp,q_auto,c_limit,w_1600/")
+    .replace(/\.[^/.]+$/, ".webp");
 
   return {
     public_id: publicId,
@@ -81,8 +43,6 @@ function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImag
 
 export async function GET() {
   try {
-    // Use resources_by_asset_folder — the correct API for DAM folder-based
-    // organisation. Works regardless of public_id prefix.
     const folderResults = await Promise.all(
       ARTWORK_FOLDERS.map(async (folder) => {
         try {

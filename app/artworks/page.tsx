@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { v2 as cloudinary } from "cloudinary";
-import ArtworksClient from "./ArtworksClient";
-import type { CloudinaryImage, FolderGroup } from "@/app/api/cloudinary/images/route";
-import { ARTWORK_FOLDERS } from "@/app/api/cloudinary/images/route";
+import ArtworksLayout from "./ArtworksLayout";
+import FolderGallery from "./FolderGallery";
+import FolderSkeleton from "./FolderSkeleton";
+import type { CloudinaryImage } from "@/lib/cloudinary-types";
+import { ARTWORK_FOLDERS, toDisplayName } from "@/lib/cloudinary-types";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // SEO
@@ -19,13 +22,12 @@ export const metadata: Metadata = {
 };
 
 // ──────────────────────────────────────────────────────────────────────────────
-// ISR: Revalidate every hour as a baseline.
-// Webhook at /api/cloudinary/webhook busts this instantly on new uploads.
+// ISR: Revalidate every hour. Webhook busts this instantly on new uploads.
 // ──────────────────────────────────────────────────────────────────────────────
 export const revalidate = 3600;
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Server-side helpers
+// Server-side Cloudinary setup
 // ──────────────────────────────────────────────────────────────────────────────
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -34,18 +36,12 @@ cloudinary.config({
   secure: true,
 });
 
-function toDisplayName(folder: string): string {
-  return folder
-    .split(" ")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
 function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImage {
   const rawUrl = r.secure_url as string;
-  // Force WebP so Next.js Image can handle HEIC originals
+  // Force WebP + cap at 1600px — prevents Next.js from downloading 4032px originals
+  // and ensures HEIC images are converted to a web-safe format.
   const optimizedUrl = rawUrl
-    .replace("/upload/", "/upload/f_webp,q_auto/")
+    .replace("/upload/", "/upload/f_webp,q_auto,c_limit,w_1600/")
     .replace(/\.[^/.]+$/, ".webp");
 
   return {
@@ -65,43 +61,59 @@ function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImag
   };
 }
 
-async function getFolderGroups(): Promise<FolderGroup[]> {
-  // Fetch all 5 folders in parallel — root is never touched
-  const results = await Promise.all(
-    ARTWORK_FOLDERS.map(async (folder) => {
-      try {
-        // resources_by_asset_folder is the correct API for Cloudinary DAM folders.
-        // Unlike prefix-based queries, it works even when public_ids don't
-        // include the folder name in their path.
-        const result = await cloudinary.api.resources_by_asset_folder(folder, {
-          max_results: 100,
-          resource_type: "image",
-          secure: true,
-        });
-        return {
-          folder,
-          displayName: toDisplayName(folder),
-          images: (result.resources as Record<string, unknown>[]).map((r) =>
-            mapResource(r, folder)
-          ),
-        } satisfies FolderGroup;
-      } catch (err) {
-        console.error(`[Artworks] Failed to fetch folder "${folder}":`, err);
-        return { folder, displayName: toDisplayName(folder), images: [] } satisfies FolderGroup;
-      }
-    })
-  );
-
-  // Drop empty folders so we don't render heading-only sections
-  return results.filter((g) => g.images.length > 0);
+async function fetchFolder(folder: string): Promise<CloudinaryImage[]> {
+  try {
+    const result = await cloudinary.api.resources_by_asset_folder(folder, {
+      max_results: 100,
+      resource_type: "image",
+      secure: true,
+    });
+    return (result.resources as Record<string, unknown>[]).map((r) =>
+      mapResource(r, folder)
+    );
+  } catch (err) {
+    console.error(`[Artworks] Failed to fetch folder "${folder}":`, err);
+    return [];
+  }
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Page (Server Component)
+// Async server component — each one triggers independent Suspense streaming.
+// Whichever folder loads first from Cloudinary, appears first on screen.
 // ──────────────────────────────────────────────────────────────────────────────
-export default async function ArtworksPage() {
-  const groups = await getFolderGroups();
-  const totalImages = groups.reduce((sum, g) => sum + g.images.length, 0);
+async function FolderData({ folder, index }: { folder: string; index: number }) {
+  const images = await fetchFolder(folder);
+  if (images.length === 0) return null;
+  return (
+    <FolderGallery
+      folder={folder}
+      displayName={toDisplayName(folder)}
+      images={images}
+      index={index}
+    />
+  );
+}
 
-  return <ArtworksClient groups={groups} totalImages={totalImages} />;
+// ──────────────────────────────────────────────────────────────────────────────
+// Page — renders shell INSTANTLY, then streams folder sections progressively.
+//
+// What the user sees:
+//   0ms   → Header, title "Artworks.", collection pills, skeleton placeholders
+//   ~1-2s → First folder's images appear (skeleton fades out)
+//   ~2-3s → Remaining folders stream in as Cloudinary responds
+//
+// No more blank white screen!
+// ──────────────────────────────────────────────────────────────────────────────
+export default function ArtworksPage() {
+  return (
+    <ArtworksLayout>
+      {ARTWORK_FOLDERS.map((folder, i) => (
+        <div key={folder} id={`section-${folder.replace(/\s+/g, "-")}`}>
+          <Suspense fallback={<FolderSkeleton name={toDisplayName(folder)} />}>
+            <FolderData folder={folder} index={i} />
+          </Suspense>
+        </div>
+      ))}
+    </ArtworksLayout>
+  );
 }

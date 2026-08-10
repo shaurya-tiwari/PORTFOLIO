@@ -33,5 +33,6 @@
   "31": "skills.tsx",
   "32": "cursor.tsx",
   "33": "scroll-progress.tsx",
-  "34": "navbar.tsx"
+  "34": "navbar.tsx",
+  "35": "webhook/route.ts"
 }

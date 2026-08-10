@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
-import type { CloudinaryImage } from "@/app/api/cloudinary/images/route";
+import type { CloudinaryImage } from "@/lib/cloudinary-types";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Types
@@ -139,7 +139,7 @@ function Lightbox({
         <div className="bento-lb-meta">
           <span className="bento-lb-name">{capitalize(img.display_name)}</span>
           <span className="bento-lb-details">
-            {img.width} × {img.height} &nbsp;·&nbsp; {img.format.toUpperCase()} &nbsp;·&nbsp; {formatBytes(img.bytes)}
+            {img.width} × {img.height} &nbsp;·&nbsp; {formatBytes(img.bytes)}
           </span>
         </div>
       </div>
@@ -204,7 +204,6 @@ function BentoCard({
         <div className="bento-card-overlay-inner">
           <span className="bento-card-title">{capitalize(image.display_name)}</span>
           <div className="bento-card-badges">
-            <span className="bento-badge bento-badge--format">{image.format.toUpperCase()}</span>
             <span className="bento-badge bento-badge--dim">
               {image.width} × {image.height}
             </span>
@@ -342,7 +341,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
             rgba(0,0,0,0.2) 50%,
             transparent 100%
           );
-          opacity: 0;
+          opacity: 1;
           transition: opacity 0.3s ease;
           display: flex;
           flex-direction: column;
@@ -350,17 +349,17 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           padding: 16px;
         }
         .bento-card:hover .bento-card-overlay {
-          opacity: 1;
+          opacity: 0;
         }
         .bento-card-overlay-inner {
           display: flex;
           flex-direction: column;
           gap: 6px;
-          transform: translateY(6px);
+          transform: translateY(0);
           transition: transform 0.3s ease;
         }
         .bento-card:hover .bento-card-overlay-inner {
-          transform: translateY(0);
+          transform: translateY(6px);
         }
         .bento-card-title {
           font-family: var(--font-plus-jakarta, system-ui, sans-serif);
