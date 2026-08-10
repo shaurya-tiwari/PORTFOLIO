@@ -34,5 +34,6 @@
   "32": "cursor.tsx",
   "33": "scroll-progress.tsx",
   "34": "navbar.tsx",
-  "35": "webhook/route.ts"
+  "35": "webhook/route.ts",
+  "36": "artworks/page.tsx"
 }
