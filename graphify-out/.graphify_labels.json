@@ -33,6 +33,7 @@
   "31": "skills.tsx",
   "32": "cursor.tsx",
   "33": "scroll-progress.tsx",
+  "34": "BentoGallery.tsx",
   "35": "webhook/route.ts",
   "37": "images/route.ts",
   "39": "side-tabs.tsx"

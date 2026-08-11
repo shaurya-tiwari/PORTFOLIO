@@ -40,7 +40,7 @@
     "semantic_hash": ""
   },
   "components/shared/preloader.tsx": {
-    "mtime": 1780673986.212388,
+    "mtime": 1786474255.856965,
     "ast_hash": "998c32dfb2964caece407d7afa53387c",
     "semantic_hash": "998c32dfb2964caece407d7afa53387c"
   },
@@ -199,11 +199,6 @@
     "ast_hash": "cb990a921a57f47b3ae03e7b392687e6",
     "semantic_hash": ""
   },
-  "public/koraimg.webp": {
-    "mtime": 1784274684.135821,
-    "ast_hash": "8c14732407c022d35931a2dcd413484a",
-    "semantic_hash": ""
-  },
   "public/pr1.webp": {
     "mtime": 1784274744.5142996,
     "ast_hash": "bfec8f735510a26a8f821e0a8d06cc03",
@@ -275,8 +270,8 @@
     "semantic_hash": ""
   },
   "app/artworks/page.tsx": {
-    "mtime": 1786463577.803481,
-    "ast_hash": "6f4b1ef61b732793971fd151841a923d",
+    "mtime": 1786476566.9551623,
+    "ast_hash": "46ad40161f4266398bd2e2f5c1967e95",
     "semantic_hash": ""
   },
   "components/shared/side-tabs.tsx": {
@@ -290,13 +285,13 @@
     "semantic_hash": ""
   },
   "components/BentoGallery.tsx": {
-    "mtime": 1786466552.348891,
-    "ast_hash": "918c034ff95bc5aa7a6b9429e0ec4126",
+    "mtime": 1786475461.6391468,
+    "ast_hash": "2bee71976f084c1b8383eeb875243cf9",
     "semantic_hash": ""
   },
   "app/artworks/ArtworksLayout.tsx": {
-    "mtime": 1786389223.4875498,
-    "ast_hash": "0c7b908e9a7ce4ab1bc9b635c38f0fd1",
+    "mtime": 1786476617.6256247,
+    "ast_hash": "5322a92222a35d17cec5192011c31eeb",
     "semantic_hash": ""
   },
   "app/artworks/FolderGallery.tsx": {
@@ -305,13 +300,13 @@
     "semantic_hash": ""
   },
   "app/artworks/FolderSkeleton.tsx": {
-    "mtime": 1786387363.656814,
-    "ast_hash": "1cc1f3f76b4460758d5d816f2a506eda",
+    "mtime": 1786475490.8766134,
+    "ast_hash": "b65d578cb306879e5df6ba49b667fe9b",
     "semantic_hash": ""
   },
   "lib/cloudinary-types.ts": {
-    "mtime": 1786388791.792519,
-    "ast_hash": "42bdfec9de36502a4be256a78b6259ef",
+    "mtime": 1786476496.3404584,
+    "ast_hash": "67e9088b00ab138282036dc53b897292",
     "semantic_hash": ""
   },
   "app/api/contact/route.ts": {
@@ -320,8 +315,8 @@
     "semantic_hash": ""
   },
   "app/artworks/loading.tsx": {
-    "mtime": 1786464919.866135,
-    "ast_hash": "e69f63059fca638f8266161f1e4849cd",
+    "mtime": 1786476742.4079356,
+    "ast_hash": "d3f75c2f510801b4a38c6c5319d9a5a8",
     "semantic_hash": ""
   },
   "components/ProjectRow.tsx": {

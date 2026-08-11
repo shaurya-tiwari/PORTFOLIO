@@ -1,15 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import type { CloudinaryImage } from "@/lib/cloudinary-types";
-
-// ──────────────────────────────────────────────────────────────────────────────
-// Types
-// ──────────────────────────────────────────────────────────────────────────────
-interface BentoGalleryProps {
-  images: CloudinaryImage[];
-}
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Helpers
@@ -24,34 +18,8 @@ function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-// ── Smart bento class based on actual image aspect ratio ──────────────────
-// Portrait (tall drawings) → bento-tall (col-span-1 row-span-2)
-// Landscape → bento-wide (col-span-2 row-span-1)
-// Square-ish → bento-sm (col-span-1 row-span-1)
-// We also throw in some bento-lg (2x2) cards periodically for visual variety.
-function getBentoClass(image: { width: number; height: number }, index: number): string {
-  const ratio = image.width / image.height;
-
-  // Portrait images (like 3:4 phone photos or 9:16)
-  if (ratio <= 0.85) {
-    return "bento-tall";
-  }
-
-  // Landscape images
-  if (ratio >= 1.2) {
-    // Periodically make a landscape image huge for variety
-    if (index % 4 === 0) return "bento-lg";
-    return "bento-wide";
-  }
-
-  // Square-ish images
-  // Periodically make a square image huge for variety
-  if (index % 5 === 0) return "bento-lg";
-  return "bento-sm";
-}
-
 // ──────────────────────────────────────────────────────────────────────────────
-// Lightbox Component
+// Lightbox Component (unchanged logic, updated CSS class names)
 // ──────────────────────────────────────────────────────────────────────────────
 function Lightbox({
   images,
@@ -75,9 +43,7 @@ function Lightbox({
     setCurrent((c) => (c + 1) % images.length);
   }, [images.length]);
 
-  useEffect(() => {
-    setLoaded(false);
-  }, [current]);
+  useEffect(() => { setLoaded(false); }, [current]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -93,76 +59,22 @@ function Lightbox({
     };
   }, [onClose, prev, next]);
 
-  // ── History API: push a fake entry so mobile "back" closes the lightbox
-  // instead of navigating away from the artworks page.
-  // Same pattern used by Instagram, Pinterest, Google Photos.
-  useEffect(() => {
-    // // Track whether this lightbox was closed by the back button.
-    // // If true, history is already popped — don't call history.back() in cleanup.
-    // let closedByBack = false;
-
-    // history.pushState({ lightbox: true }, "");
-
-    // const handlePopState = () => {
-    //   closedByBack = true;
-    //   onClose();
-    // };
-
-    // window.addEventListener("popstate", handlePopState);
-    // return () => {
-    //   window.removeEventListener("popstate", handlePopState);
-    //   // Only pop the fake entry if the user didn't already hit back.
-    //   // (If they hit back, the entry is already gone — calling history.back()
-    //   // again would navigate away from the artworks page.)
-    //   if (!closedByBack && history.state?.lightbox) {
-    //     history.back();
-    //   }
-    // };
-  }, [onClose]);
-
-
   const img = images[current];
 
   return (
     <div
-      className="bento-lightbox-overlay"
+      className="lb-overlay"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Image viewer: ${img.display_name}`}
     >
-      {/* Close */}
-      <button
-        className="bento-lb-close"
-        onClick={onClose}
-        aria-label="Close lightbox"
-      >
-        ✕
-      </button>
-
-      {/* Counter */}
-      <div className="bento-lb-counter">
-        {current + 1} / {images.length}
-      </div>
-
-      {/* Prev */}
-      <button
-        className="bento-lb-nav bento-lb-prev"
-        onClick={(e) => { e.stopPropagation(); prev(); }}
-        aria-label="Previous image"
-      >
-        ‹
-      </button>
-
-      {/* Image */}
-      <div
-        className="bento-lb-img-wrap"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <button className="lb-close" onClick={onClose}>✕</button>
+      <div className="lb-counter">{current + 1} / {images.length}</div>
+      <button className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); prev(); }}>‹</button>
+      
+      <div className="lb-img-wrap" onClick={(e) => e.stopPropagation()}>
         {!loaded && (
-          <div className="bento-lb-spinner" aria-hidden="true">
-            <div className="bento-lb-spinner-ring" />
-          </div>
+          <div className="lb-spinner"><div className="lb-spinner-ring" /></div>
         )}
         <Image
           key={img.public_id}
@@ -170,36 +82,29 @@ function Lightbox({
           alt={img.display_name}
           width={img.width}
           height={img.height}
-          className={`bento-lb-img ${loaded ? "bento-lb-img--loaded" : ""}`}
+          className={`lb-img ${loaded ? "lb-img--loaded" : ""}`}
           onLoad={() => setLoaded(true)}
           priority
           quality={90}
           sizes="(max-width: 768px) 100vw, 90vw"
         />
-        <div className="bento-lb-meta">
-          <span className="bento-lb-name">{capitalize(img.display_name)}</span>
-          <span className="bento-lb-details">
+        <div className="lb-meta">
+          <span className="lb-name">{capitalize(img.display_name)}</span>
+          <span className="lb-details">
             {img.width} × {img.height} &nbsp;·&nbsp; {formatBytes(img.bytes)}
           </span>
         </div>
       </div>
 
-      {/* Next */}
-      <button
-        className="bento-lb-nav bento-lb-next"
-        onClick={(e) => { e.stopPropagation(); next(); }}
-        aria-label="Next image"
-      >
-        ›
-      </button>
+      <button className="lb-nav lb-next" onClick={(e) => { e.stopPropagation(); next(); }}>›</button>
     </div>
   );
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Bento Card
+// Masonry Card (with Framer Motion reveals)
 // ──────────────────────────────────────────────────────────────────────────────
-function BentoCard({
+function MasonryCard({
   image,
   index,
   onClick,
@@ -208,73 +113,65 @@ function BentoCard({
   index: number;
   onClick: () => void;
 }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.1 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <button
-      ref={ref}
-      className={`bento-card ${getBentoClass(image, index)} ${visible ? "bento-card--visible" : ""}`}
-      style={{ "--delay": `${(index % 6) * 80}ms` } as React.CSSProperties}
-      onClick={onClick}
-      aria-label={`Open ${image.display_name}`}
+    <motion.div
+      className="masonry-item"
+      initial={{ opacity: 0, y: 40, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: (index % 4) * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="bento-card-img-wrap">
+      <button
+        className="masonry-card"
+        onClick={onClick}
+        aria-label={`Open ${image.display_name}`}
+      >
         <Image
           src={image.secure_url}
           alt={image.display_name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="bento-card-img"
+          width={image.width}
+          height={image.height}
+          sizes="(max-width: 640px) 50vw, 33vw"
+          className="masonry-img"
           quality={75}
         />
-      </div>
 
-      {/* Hover overlay */}
-      <div className="bento-card-overlay" aria-hidden="true">
-        <div className="bento-card-overlay-inner">
-          <span className="bento-card-title">{capitalize(image.display_name)}</span>
-          <div className="bento-card-badges">
-            <span className="bento-badge bento-badge--dim">
-              {image.width} × {image.height}
-            </span>
+        <div className="masonry-overlay" aria-hidden="true">
+          <div className="masonry-overlay-inner">
+            <span className="masonry-title">{capitalize(image.display_name)}</span>
+            <div className="masonry-badges">
+              <span className="masonry-badge">
+                {image.width} × {image.height}
+              </span>
+            </div>
           </div>
         </div>
-      </div>
-    </button>
+      </button>
+    </motion.div>
   );
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Main Gallery Component
+// Main Gallery Component (Exported as BentoGallery for compatibility)
 // ──────────────────────────────────────────────────────────────────────────────
-export default function BentoGallery({ images }: BentoGalleryProps) {
+export default function BentoGallery({ images }: { images: CloudinaryImage[] }) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   if (images.length === 0) {
     return (
-      <div className="bento-empty">
-        <div className="bento-empty-icon">🖼️</div>
-        <p className="bento-empty-text">No artworks yet</p>
-        <p className="bento-empty-sub">Upload images to Cloudinary and they will appear here automatically.</p>
+      <div className="masonry-empty">
+        <div className="masonry-empty-icon">🖼️</div>
+        <p className="masonry-empty-text">No artworks yet</p>
+        <p className="masonry-empty-sub">Upload images to Cloudinary and they will appear here automatically.</p>
       </div>
     );
   }
 
   return (
     <>
-      <div className="bento-grid" role="list" aria-label="Artwork gallery">
+      <div className="masonry-grid" role="list">
         {images.map((img, i) => (
-          <BentoCard
+          <MasonryCard
             key={img.public_id}
             image={img}
             index={i}
@@ -292,191 +189,119 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
       )}
 
       <style>{`
-        /* ── Grid ────────────────────────────────────────── */
-        .bento-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 240px;
-          grid-auto-flow: dense; /* Crucial for Bento gap filling */
-          gap: 12px;
-          padding: 0;
+        /* ── Masonry Grid ────────────────────────────────── */
+        .masonry-grid {
+          column-count: 3;
+          column-gap: 16px;
           width: 100%;
         }
         @media (max-width: 1024px) {
-          .bento-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
+          .masonry-grid { column-count: 2; }
         }
         @media (max-width: 640px) {
-          .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 8px; }
+          .masonry-grid { column-count: 2; column-gap: 8px; }
         }
 
-        /* Bento pattern classes */
-        .bento-lg   { grid-column: span 2; grid-row: span 2; }
-        .bento-sm   { grid-column: span 1; grid-row: span 1; }
-        .bento-tall { grid-column: span 1; grid-row: span 2; }
-        .bento-wide { grid-column: span 2; grid-row: span 1; }
-
+        .masonry-item {
+          break-inside: avoid;
+          margin-bottom: 16px;
+        }
         @media (max-width: 640px) {
-          .bento-lg   { grid-column: span 2; grid-row: span 2; }
-          .bento-tall { grid-column: span 1; grid-row: span 2; }
-          .bento-wide { grid-column: span 2; grid-row: span 1; }
+          .masonry-item { margin-bottom: 8px; }
+        }
+
+        /* ── Hover Dimming Effect ────────────────────────── */
+        /* When hovering over the grid, dim all cards slightly */
+        .masonry-grid:hover .masonry-card {
+          opacity: 0.5;
+          filter: grayscale(40%) blur(1px);
+        }
+        /* Except the one actually being hovered */
+        .masonry-grid .masonry-card:hover {
+          opacity: 1;
+          filter: grayscale(0%) blur(0px);
+          transform: scale(1.02);
+          z-index: 10;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.15);
         }
 
         /* ── Card ────────────────────────────────────────── */
-        .bento-card {
+        .masonry-card {
           position: relative;
+          display: block;
+          width: 100%;
           border-radius: 14px;
           overflow: hidden;
           cursor: pointer;
-          border: 1px solid rgba(0,0,0,0.08);
-          padding: 0;
           background: #f5f5f5;
-          opacity: 0;
-          transform: translateY(24px) scale(0.97);
-          transition:
-            opacity 0.55s ease var(--delay, 0ms),
-            transform 0.55s ease var(--delay, 0ms),
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
+          padding: 0;
+          border: none;
+          transform: scale(1);
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .bento-card--visible {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-        .bento-card:hover {
-          border-color: rgba(247, 138, 6, 0.4);
-          box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-          z-index: 2;
-        }
-        .bento-card:focus-visible {
-          outline: 2px solid #f78a06;
-          outline-offset: 3px;
-        }
-
-        .bento-card-img-wrap {
-          position: absolute;
-          inset: 0;
-        }
-        .bento-card-img {
+        .masonry-img {
+          width: 100%;
+          height: auto;
+          display: block;
           object-fit: cover;
-          transition: transform 0.5s ease;
+          transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .bento-card:hover .bento-card-img {
+        .masonry-card:hover .masonry-img {
           transform: scale(1.05);
         }
 
-        /* ── Hover overlay ────────────────────────────────── */
-        .bento-card-overlay {
+        /* ── Overlay ─────────────────────────────────────── */
+        .masonry-overlay {
           position: absolute;
           inset: 0;
           background: linear-gradient(
             to top,
-            rgba(0,0,0,0.75) 0%,
-            rgba(0,0,0,0.2) 50%,
+            rgba(0,0,0,0.85) 0%,
+            rgba(0,0,0,0.3) 40%,
             transparent 100%
           );
-          opacity: 1;
-          transition: opacity 0.3s ease;
+          opacity: 0;
+          transition: opacity 0.4s ease;
           display: flex;
           flex-direction: column;
           justify-content: flex-end;
-          padding: 16px;
+          padding: 20px;
         }
-        .bento-card:hover .bento-card-overlay {
-          opacity: 0;
+        .masonry-card:hover .masonry-overlay {
+          opacity: 1;
         }
-        .bento-card-overlay-inner {
+        .masonry-overlay-inner {
           display: flex;
           flex-direction: column;
           gap: 6px;
+          transform: translateY(10px);
+          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .masonry-card:hover .masonry-overlay-inner {
           transform: translateY(0);
-          transition: transform 0.3s ease;
         }
-        .bento-card:hover .bento-card-overlay-inner {
-          transform: translateY(6px);
-        }
-        .bento-card-title {
+        .masonry-title {
           font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 0.9rem;
+          font-size: 1.1rem;
           font-weight: 600;
           color: #fff;
           text-align: left;
-          text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
-        .bento-card-badges {
-          display: flex;
-          gap: 6px;
-          flex-wrap: wrap;
-        }
-        .bento-badge {
+        .masonry-badge {
           font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 0.6rem;
+          font-size: 0.65rem;
           font-weight: 700;
           letter-spacing: 0.08em;
-          padding: 2px 8px;
+          padding: 4px 10px;
           border-radius: 100px;
-          text-transform: uppercase;
-        }
-        .bento-badge--format {
-          background: rgba(247, 138, 6, 0.9);
+          background: rgba(255,255,255,0.2);
           color: #fff;
-        }
-        .bento-badge--dim {
-          background: rgba(255,255,255,0.18);
-          color: rgba(255,255,255,0.9);
-          backdrop-filter: blur(4px);
-        }
-        .bento-card-zoom-icon {
-          position: absolute;
-          top: 14px;
-          right: 14px;
-          width: 34px;
-          height: 34px;
-          border-radius: 50%;
-          background: rgba(247, 138, 6, 0.9);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: white;
-          opacity: 0;
-          transform: scale(0.7);
-          transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-        .bento-card:hover .bento-card-zoom-icon {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        /* ── Empty state ──────────────────────────────────── */
-        .bento-empty {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          padding: 80px 24px;
-          gap: 12px;
-        }
-        .bento-empty-icon { font-size: 3rem; }
-        .bento-empty-text {
-          font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 1.2rem;
-          font-weight: 600;
-          color: rgba(0,0,0,0.5);
-          margin: 0;
-        }
-        .bento-empty-sub {
-          font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 0.85rem;
-          color: rgba(0,0,0,0.3);
-          margin: 0;
-          text-align: center;
-          max-width: 380px;
+          backdrop-filter: blur(8px);
+          text-transform: uppercase;
         }
 
         /* ── Lightbox ─────────────────────────────────────── */
-        .bento-lightbox-overlay {
+        .lb-overlay {
           position: fixed;
           inset: 0;
           z-index: 9999;
@@ -487,12 +312,9 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           justify-content: center;
           animation: lb-fade-in 0.2s ease;
         }
-        @keyframes lb-fade-in {
-          from { opacity: 0; }
-          to   { opacity: 1; }
-        }
+        @keyframes lb-fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-        .bento-lb-close {
+        .lb-close {
           position: absolute;
           top: 20px;
           right: 24px;
@@ -507,17 +329,12 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: background 0.2s ease, transform 0.2s ease;
-          backdrop-filter: blur(8px);
+          transition: all 0.2s ease;
           z-index: 10000;
-          line-height: 1;
         }
-        .bento-lb-close:hover {
-          background: rgba(239,68,68,0.7);
-          transform: scale(1.1);
-        }
+        .lb-close:hover { background: rgba(239,68,68,0.7); transform: scale(1.1); }
 
-        .bento-lb-counter {
+        .lb-counter {
           position: absolute;
           top: 26px;
           left: 50%;
@@ -529,7 +346,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           z-index: 10000;
         }
 
-        .bento-lb-nav {
+        .lb-nav {
           position: absolute;
           top: 50%;
           transform: translateY(-50%);
@@ -545,18 +362,15 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: background 0.2s ease, transform 0.2s ease;
-          backdrop-filter: blur(8px);
+          transition: all 0.2s ease;
           z-index: 10000;
         }
-        .bento-lb-nav:hover {
-          background: rgba(247, 138, 6, 0.7);
-          transform: translateY(-50%) scale(1.08);
-        }
-        .bento-lb-prev { left: 20px; }
-        .bento-lb-next { right: 20px; }
+        .lb-nav:hover { background: rgba(247, 138, 6, 0.7); transform: translateY(-50%) scale(1.08); }
+        .lb-prev { left: 20px; }
+        .lb-next { right: 20px; }
+        @media (max-width: 640px) { .lb-nav { display: none; } }
 
-        .bento-lb-img-wrap {
+        .lb-img-wrap {
           position: relative;
           max-width: 90vw;
           max-height: 85vh;
@@ -565,8 +379,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           align-items: center;
           gap: 16px;
         }
-
-        .bento-lb-img {
+        .lb-img {
           max-width: 88vw;
           max-height: 78vh;
           width: auto;
@@ -577,49 +390,18 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           transition: opacity 0.35s ease;
           box-shadow: 0 24px 80px rgba(0,0,0,0.6);
         }
-        .bento-lb-img--loaded { opacity: 1; }
+        .lb-img--loaded { opacity: 1; }
 
-        .bento-lb-meta {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-        }
-        .bento-lb-name {
-          font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 1rem;
-          font-weight: 600;
-          color: rgba(255,255,255,0.9);
-        }
-        .bento-lb-details {
-          font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-          font-size: 0.75rem;
-          color: rgba(255,255,255,0.4);
-          letter-spacing: 0.05em;
-        }
+        .lb-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .lb-name { font-family: var(--font-plus-jakarta, system-ui, sans-serif); font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.9); }
+        .lb-details { font-family: var(--font-plus-jakarta, system-ui, sans-serif); font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }
 
-        .bento-lb-spinner {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .lb-spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+        .lb-spinner-ring {
+          width: 40px; height: 40px; border: 3px solid rgba(247,138,6,0.2);
+          border-top-color: #f78a06; border-radius: 50%; animation: spin 0.8s linear infinite;
         }
-        .bento-lb-spinner-ring {
-          width: 40px;
-          height: 40px;
-          border: 3px solid rgba(247,138,6,0.2);
-          border-top-color: #f78a06;
-          border-radius: 50%;
-          animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-
-        @media (max-width: 640px) {
-          .bento-lb-nav { display: none; }
-        }
+        @keyframes spin { to { transform: rotate(360deg); } }
       `}</style>
     </>
   );

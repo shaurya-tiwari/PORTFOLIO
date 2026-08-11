@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-08-11)
+# Graph Report - PORTFOLIO  (2026-08-12)
 
 ## Corpus Check
-- 50 files · ~74,692 words
+- 50 files · ~71,323 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 243 nodes · 234 edges · 41 communities (27 shown, 14 thin omitted)
+- 243 nodes · 251 edges · 37 communities (23 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2a1bde0`
+- Built from commit: `21df1e79`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,36 +39,38 @@
 - animated-stack.tsx
 - artworks/page.tsx
 - skills.tsx
-- navbar.tsx
 - webhook/route.ts
-- artworks/page.tsx
 - images/route.ts
 - side-tabs.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `Quadtree` - 7 edges
-3. `tailwind` - 6 edges
-4. `aliases` - 6 edges
-5. `include` - 6 edges
-6. `scripts` - 5 edges
-7. `useLoading()` - 5 edges
-8. `Hero()` - 4 edges
-9. `cn()` - 4 edges
-10. `lib` - 4 edges
+2. `toDisplayName()` - 8 edges
+3. `Quadtree` - 7 edges
+4. `tailwind` - 6 edges
+5. `aliases` - 6 edges
+6. `include` - 6 edges
+7. `CloudinaryImage` - 5 edges
+8. `scripts` - 5 edges
+9. `useLoading()` - 5 edges
+10. `BASE_ARTWORK_FOLDERS` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
+  app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
+- `Loading()` --calls--> `toDisplayName()`  [EXTRACTED]
+  app/artworks/loading.tsx → lib/cloudinary-types.ts
+- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
+  components/BentoGallery.tsx → lib/cloudinary-types.ts
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
   components/shared/preloader.tsx → scripts/hooks/loading-context.tsx
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
-- `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
-  app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (41 total, 14 thin omitted)
+## Communities (37 total, 14 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -115,23 +117,15 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 30 - "artworks/page.tsx"
-Cohesion: 0.33
-Nodes (5): ArtworksLayout(), ARTWORK_FOLDERS, CloudinaryImage, FolderGroup, toDisplayName()
-
-### Community 34 - "navbar.tsx"
-Cohesion: 0.33
-Nodes (7): BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox()
-
-### Community 36 - "artworks/page.tsx"
-Cohesion: 0.47
-Nodes (4): fetchFolder(), FolderData(), mapResource(), metadata
+Cohesion: 0.13
+Nodes (18): ArtworksLayout(), Loading(), ArtworksPage(), fetchFolder(), fetchFolderList(), FolderData(), mapResource(), metadata (+10 more)
 
 ### Community 37 - "images/route.ts"
 Cohesion: 0.67
 Nodes (3): checkRateLimit(), POST(), rateMap
 
 ## Knowledge Gaps
-- **104 isolated node(s):** `rateMap`, `Experience`, `ContactForm`, `PROJECTS`, `BentoGalleryProps` (+99 more)
+- **102 isolated node(s):** `metadata`, `FolderGroup`, `rateMap`, `Experience`, `ContactForm` (+97 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -144,8 +138,8 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **What connects `rateMap`, `Experience`, `ContactForm` to the rest of the system?**
-  _104 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `metadata`, `FolderGroup`, `rateMap` to the rest of the system?**
+  _102 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

@@ -33,11 +33,7 @@
   "31": "skills.tsx",
   "32": "cursor.tsx",
   "33": "scroll-progress.tsx",
-  "34": "navbar.tsx",
   "35": "webhook/route.ts",
-  "36": "artworks/page.tsx",
   "37": "images/route.ts",
-  "38": "FolderSkeleton.tsx",
-  "39": "side-tabs.tsx",
-  "40": "loading.tsx"
+  "39": "side-tabs.tsx"
 }

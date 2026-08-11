@@ -1,74 +1,67 @@
-"use client";
+function capitalize(str: string): string {
+  if (!str) return "";
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Animated skeleton placeholder for a folder section while data streams in.
-// Matches the bento grid layout so there's no visual jump when real content loads.
+// Folder Skeleton
 // ──────────────────────────────────────────────────────────────────────────────
-
 export default function FolderSkeleton({ name }: { name: string }) {
   return (
-    <section className="mb-24 animate-pulse" aria-label={`Loading ${name}`}>
-      {/* Heading skeleton — matches Pastamore heading layout */}
-      <div className="mb-8 pb-4 border-b border-black/[0.07]">
-        <div className="h-3 w-16 rounded bg-black/[0.06] mb-3" />
-        <div className="h-16 md:h-24 w-3/4 rounded-lg bg-black/[0.06]" />
+    <div className="mb-32">
+      <div className="flex items-center gap-4 mb-8">
+        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+          {capitalize(name)}
+        </h2>
+        <div className="h-6 w-12 rounded-full bg-black/[0.05] animate-pulse" />
       </div>
 
-      {/* Bento grid skeleton */}
-      <div className="skel-grid">
-        {/* Tall card */}
-        <div className="skel-card skel-tall" />
-        {/* Small card */}
-        <div className="skel-card" />
-        {/* Tall card */}
-        <div className="skel-card skel-tall" />
-        {/* Small card */}
-        <div className="skel-card" />
-        {/* Wide card */}
-        <div className="skel-card skel-wide" />
-        {/* Small card */}
-        <div className="skel-card" />
+      <div className="masonry-skel-grid">
+        <div className="masonry-skel-card h-[400px]" />
+        <div className="masonry-skel-card h-[250px]" />
+        <div className="masonry-skel-card h-[350px]" />
+        <div className="masonry-skel-card h-[300px]" />
+        <div className="masonry-skel-card h-[450px]" />
+        <div className="masonry-skel-card h-[200px]" />
       </div>
 
       <style>{`
-        .skel-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 240px;
-          grid-auto-flow: dense;
-          gap: 12px;
+        .masonry-skel-grid {
+          column-count: 3;
+          column-gap: 16px;
+          width: 100%;
         }
         @media (max-width: 1024px) {
-          .skel-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
+          .masonry-skel-grid { column-count: 2; }
         }
         @media (max-width: 640px) {
-          .skel-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 8px; }
+          .masonry-skel-grid { column-count: 2; column-gap: 8px; }
         }
 
-        .skel-card {
+        .masonry-skel-card {
+          break-inside: avoid;
+          margin-bottom: 16px;
           border-radius: 14px;
-          background: linear-gradient(
-            110deg,
-            rgba(0,0,0,0.04) 8%,
-            rgba(0,0,0,0.07) 18%,
-            rgba(0,0,0,0.04) 33%
+          background: #f5f5f5;
+          width: 100%;
+          animation: masonry-shimmer 2s infinite linear;
+          background-image: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.02) 0px,
+            rgba(0, 0, 0, 0.06) 50%,
+            rgba(0, 0, 0, 0.02) 100%
           );
-          background-size: 200% 100%;
-          animation: skel-shimmer 1.5s ease-in-out infinite;
+          background-size: 800px 100%;
         }
-        .skel-lg   { grid-column: span 2; grid-row: span 2; }
-        .skel-tall { grid-column: span 1; grid-row: span 2; }
-        .skel-wide { grid-column: span 2; grid-row: span 1; }
-
         @media (max-width: 640px) {
-          .skel-tall { grid-row: span 2; }
+          .masonry-skel-card { margin-bottom: 8px; }
         }
 
-        @keyframes skel-shimmer {
-          0%   { background-position: 200% 0; }
-          100% { background-position: -200% 0; }
+        @keyframes masonry-shimmer {
+          0% { background-position: -400px 0; }
+          100% { background-position: 400px 0; }
         }
       `}</style>
-    </section>
+    </div>
   );
 }
