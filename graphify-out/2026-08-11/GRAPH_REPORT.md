@@ -1,16 +1,16 @@
-# Graph Report - PORTFOLIO  (2026-08-10)
+# Graph Report - PORTFOLIO  (2026-08-11)
 
 ## Corpus Check
-- 44 files · ~73,328 words
+- 47 files · ~73,519 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 234 nodes · 233 edges · 36 communities (22 shown, 14 thin omitted)
+- 237 nodes · 245 edges · 37 communities (23 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8ae7941e`
+- Built from commit: `737769e5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,33 +41,36 @@
 - skills.tsx
 - navbar.tsx
 - webhook/route.ts
+- artworks/page.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `Quadtree` - 6 edges
-3. `tailwind` - 6 edges
-4. `aliases` - 6 edges
-5. `include` - 6 edges
-6. `scripts` - 5 edges
-7. `useLoading()` - 5 edges
-8. `CloudinaryImage` - 4 edges
-9. `FolderGroup` - 4 edges
-10. `getFolderGroups()` - 4 edges
+2. `toDisplayName()` - 8 edges
+3. `CloudinaryImage` - 6 edges
+4. `Quadtree` - 6 edges
+5. `tailwind` - 6 edges
+6. `aliases` - 6 edges
+7. `include` - 6 edges
+8. `scripts` - 5 edges
+9. `useLoading()` - 5 edges
+10. `ARTWORK_FOLDERS` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
+  components/BentoGallery.tsx → lib/cloudinary-types.ts
+- `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
+  app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
+- `ArtworksPage()` --calls--> `toDisplayName()`  [EXTRACTED]
+  app/artworks/page.tsx → lib/cloudinary-types.ts
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
   components/shared/preloader.tsx → scripts/hooks/loading-context.tsx
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
-- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
-  components/BentoGallery.tsx → app/api/cloudinary/images/route.ts
-- `ArtworksClientProps` --references--> `FolderGroup`  [EXTRACTED]
-  app/artworks/ArtworksClient.tsx → app/api/cloudinary/images/route.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (36 total, 14 thin omitted)
+## Communities (37 total, 14 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -114,8 +117,12 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 30 - "artworks/page.tsx"
-Cohesion: 0.13
-Nodes (19): ARTWORK_FOLDERS, CloudinaryImage, FolderGroup, GET(), mapResource(), toDisplayName(), ArtworksClientProps, ArtworksPage() (+11 more)
+Cohesion: 0.33
+Nodes (7): BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox()
+
+### Community 36 - "artworks/page.tsx"
+Cohesion: 0.21
+Nodes (13): GET(), mapResource(), ArtworksLayout(), FolderGallery(), ArtworksPage(), fetchFolder(), FolderData(), mapResource() (+5 more)
 
 ## Knowledge Gaps
 - **101 isolated node(s):** `metadata`, `BENTO_PATTERNS`, `nextConfig`, `name`, `version` (+96 more)
@@ -126,9 +133,9 @@ Nodes (19): ARTWORK_FOLDERS, CloudinaryImage, FolderGroup, GET(), mapResource(),
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.031) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **What connects `metadata`, `BENTO_PATTERNS`, `nextConfig` to the rest of the system?**

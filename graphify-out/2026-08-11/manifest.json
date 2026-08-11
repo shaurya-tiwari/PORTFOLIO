@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "app/artworks/page.tsx": {
-    "mtime": 1786377857.241716,
-    "ast_hash": "3b246987168f53a1ce3826033d5f87a6",
+    "mtime": 1786388906.9190106,
+    "ast_hash": "4a8e19532c617e4618d1a8ffe4895bcd",
     "semantic_hash": ""
   },
   "components/shared/side-tabs.tsx": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "app/api/cloudinary/images/route.ts": {
-    "mtime": 1786377461.9998717,
-    "ast_hash": "e95e1ee81f4bdba87f47962e474c23ae",
+    "mtime": 1786388823.034512,
+    "ast_hash": "d947b6a05edc7e17a3bd185026c4db4c",
     "semantic_hash": ""
   },
   "app/api/cloudinary/webhook/route.ts": {
@@ -294,14 +294,29 @@
     "ast_hash": "a3fab140b4123d3478a1a3f02c407506",
     "semantic_hash": ""
   },
-  "app/artworks/ArtworksClient.tsx": {
-    "mtime": 1786375410.1772215,
-    "ast_hash": "646190d34d4a7fb5bb52b30c5896dfaf",
+  "components/BentoGallery.tsx": {
+    "mtime": 1786389545.246886,
+    "ast_hash": "f1b2314c2695c50417da15c45fd3f8fa",
     "semantic_hash": ""
   },
-  "components/BentoGallery.tsx": {
-    "mtime": 1786375042.0941691,
-    "ast_hash": "f4c3ba143cd066c6dd5bdf68c85a7d45",
+  "app/artworks/ArtworksLayout.tsx": {
+    "mtime": 1786389223.4875498,
+    "ast_hash": "0c7b908e9a7ce4ab1bc9b635c38f0fd1",
+    "semantic_hash": ""
+  },
+  "app/artworks/FolderGallery.tsx": {
+    "mtime": 1786388871.584309,
+    "ast_hash": "3df40472b5604ec8142e20b7230188c0",
+    "semantic_hash": ""
+  },
+  "app/artworks/FolderSkeleton.tsx": {
+    "mtime": 1786387363.656814,
+    "ast_hash": "1cc1f3f76b4460758d5d816f2a506eda",
+    "semantic_hash": ""
+  },
+  "lib/cloudinary-types.ts": {
+    "mtime": 1786388791.792519,
+    "ast_hash": "42bdfec9de36502a4be256a78b6259ef",
     "semantic_hash": ""
   }
 }

@@ -81,6 +81,34 @@ function Lightbox({
     };
   }, [onClose, prev, next]);
 
+  // ── History API: push a fake entry so mobile "back" closes the lightbox
+  // instead of navigating away from the artworks page.
+  // Same pattern used by Instagram, Pinterest, Google Photos.
+  useEffect(() => {
+    // // Track whether this lightbox was closed by the back button.
+    // // If true, history is already popped — don't call history.back() in cleanup.
+    // let closedByBack = false;
+
+    // history.pushState({ lightbox: true }, "");
+
+    // const handlePopState = () => {
+    //   closedByBack = true;
+    //   onClose();
+    // };
+
+    // window.addEventListener("popstate", handlePopState);
+    // return () => {
+    //   window.removeEventListener("popstate", handlePopState);
+    //   // Only pop the fake entry if the user didn't already hit back.
+    //   // (If they hit back, the entry is already gone — calling history.back()
+    //   // again would navigate away from the artworks page.)
+    //   if (!closedByBack && history.state?.lightbox) {
+    //     history.back();
+    //   }
+    // };
+  }, [onClose]);
+
+
   const img = images[current];
 
   return (

@@ -35,5 +35,7 @@
   "33": "scroll-progress.tsx",
   "34": "navbar.tsx",
   "35": "webhook/route.ts",
-  "36": "artworks/page.tsx"
+  "36": "artworks/page.tsx",
+  "37": "images/route.ts",
+  "38": "FolderSkeleton.tsx"
 }

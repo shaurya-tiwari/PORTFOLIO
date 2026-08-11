@@ -4,102 +4,12 @@ import { useEffect, useRef } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { NameSVG } from "@/components/ui/name-svg"
+import { Quadtree } from "@/lib/quadtree"
 
-// ✅ Quadtree implementation (unchanged)
-class Quadtree {
-  boundary: { x: number; y: number; w: number; h: number }
-  capacity: number
-  points: any[]
-  divided: boolean
-  northeast: Quadtree | null
-  northwest: Quadtree | null
-  southeast: Quadtree | null
-  southwest: Quadtree | null
-
-  constructor(boundary: { x: number; y: number; w: number; h: number }, capacity: number) {
-    this.boundary = boundary
-    this.capacity = capacity
-    this.points = []
-    this.divided = false
-    this.northeast = null
-    this.northwest = null
-    this.southeast = null
-    this.southwest = null
-  }
-
-  subdivide() {
-    const x = this.boundary.x
-    const y = this.boundary.y
-    const w = this.boundary.w / 2
-    const h = this.boundary.h / 2
-
-    this.northeast = new Quadtree({ x: x + w, y: y, w, h }, this.capacity)
-    this.northwest = new Quadtree({ x, y, w, h }, this.capacity)
-    this.southeast = new Quadtree({ x: x + w, y: y + h, w, h }, this.capacity)
-    this.southwest = new Quadtree({ x, y: y + h, w, h }, this.capacity)
-
-    this.divided = true
-  }
-
-  insert(point: any): boolean {
-    const { x, y } = point
-    if (
-      x < this.boundary.x ||
-      x >= this.boundary.x + this.boundary.w ||
-      y < this.boundary.y ||
-      y >= this.boundary.y + this.boundary.h
-    ) {
-      return false
-    }
-
-    if (this.points.length < this.capacity) {
-      this.points.push(point)
-      return true
-    } else {
-      if (!this.divided) this.subdivide()
-
-      return Boolean(
-        this.northeast!.insert(point) ||
-        this.northwest!.insert(point) ||
-        this.southeast!.insert(point) ||
-        this.southwest!.insert(point)
-      )
-    }
-  }
-
-  queryRange(range: { x: number; y: number; w: number; h: number }, found: any[]) {
-    if (!this.intersects(range)) return found
-
-    for (let p of this.points) {
-      if (
-        p.x >= range.x &&
-        p.x < range.x + range.w &&
-        p.y >= range.y &&
-        p.y < range.y + range.h
-      ) {
-        found.push(p)
-      }
-    }
-
-    if (this.divided) {
-      this.northwest!.queryRange(range, found)
-      this.northeast!.queryRange(range, found)
-      this.southwest!.queryRange(range, found)
-      this.southeast!.queryRange(range, found)
-    }
-
-    return found
-  }
-
-  intersects(range: { x: number; y: number; w: number; h: number }) {
-    return !(
-      range.x > this.boundary.x + this.boundary.w ||
-      range.x + range.w < this.boundary.x ||
-      range.y > this.boundary.y + this.boundary.h ||
-      range.y + range.h < this.boundary.y
-    )
-  }
-}
+// ──────────────────────────────────────────────────────────────────────────────
+// Hero — interactive particle canvas with Quadtree spatial partitioning.
+// The Quadtree is imported from lib/quadtree.ts (was previously inlined here).
+// ──────────────────────────────────────────────────────────────────────────────
 
 export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -234,7 +144,6 @@ export function Hero() {
       const canvasWidth = canvas.width / devicePixelRatio
       const canvasHeight = canvas.height / devicePixelRatio
       const isSmall = window.innerWidth < 768
-      // Tighter grid on mobile = more visible particles on narrow screen
       const currentGridSize = isSmall ? 20 : 38
 
       const numX = Math.floor(canvasWidth / currentGridSize)
@@ -254,7 +163,9 @@ export function Hero() {
     const interactionPoints: { x: number; y: number }[] = []
 
     const animate = () => {
-      if (!isVisible.current || !ctx) {
+      // ── Skip rendering when tab is hidden (saves CPU/battery).
+      // IntersectionObserver handles scroll-away; this handles tab switching.
+      if (!isVisible.current || !ctx || document.hidden) {
         animationFrameId.current = requestAnimationFrame(animate)
         return
       }
@@ -295,9 +206,10 @@ export function Hero() {
           if (distSq < 1225) {
             const distance = Math.sqrt(distSq)
             ctx.beginPath()
-            ctx.strokeStyle = p.isMoving || n.isMoving
-              ? "rgba(251, 156, 40, 0.8)" /* Signature orange color on hover */
-              : `rgba(0, 0, 0, ${0.2 - distance / 120})`
+            ctx.strokeStyle =
+              p.isMoving || n.isMoving
+                ? "rgba(251, 156, 40, 0.8)" // signature orange on hover
+                : `rgba(0, 0, 0, ${0.2 - distance / 120})`
             ctx.lineWidth = 0.3
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(n.x, n.y)
@@ -309,9 +221,23 @@ export function Hero() {
       animationFrameId.current = requestAnimationFrame(animate)
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      isVisible.current = entries[0].isIntersecting
-    }, { threshold: 0.1 })
+    // ── Pause on tab switch, resume on return (production-grade battery saving)
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrameId.current)
+      } else {
+        // Restart the loop when user comes back to the tab
+        animate()
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible.current = entries[0].isIntersecting
+      },
+      { threshold: 0.1 }
+    )
 
     if (container) observer.observe(container)
 
@@ -320,6 +246,7 @@ export function Hero() {
     return () => {
       window.removeEventListener("resize", setCanvasDimensions)
       window.removeEventListener("mousemove", mouseMoveHandler)
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
       cancelAnimationFrame(animationFrameId.current)
       if (container) observer.unobserve(container)
     }
@@ -329,14 +256,13 @@ export function Hero() {
     <div
       ref={containerRef}
       className="relative w-full bg-white min-h-[100svh] md:min-h-screen"
-      style={{}}
     >
       {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
         className="relative flex flex-col items-end md:items-center justify-start md:justify-center pt-20 md:pt-0"
         style={{ minHeight: "100svh", width: "100%", overflow: "hidden" }}
       >
-        {/* ── Image box: mobile size increased and shifted right | desktop centered ── */}
+        {/* ── Image box ── */}
         <div
           className="relative flex justify-center
             w-[195vw] translate-x-[30%]
@@ -344,7 +270,7 @@ export function Hero() {
             max-w-[1100px]"
           style={{ overflow: "visible" }}
         >
-          {/* ── Particle canvas — z:0 behind everything ── */}
+          {/* ── Particle canvas ── */}
           <div
             className="absolute pointer-events-none w-[120px] md:w-[160%] h-[200vw] md:h-[clamp(120px,15vw,220px)] top-[70%] md:top-[68%] left-[60%] md:left-1/2 -translate-x-1/2 -translate-y-1/2 origin-center"
             style={{ zIndex: 1 }}
@@ -353,11 +279,12 @@ export function Hero() {
               ref={canvasRef}
               className="w-full h-full"
               style={{ display: "block" }}
+              aria-label="Interactive particle field animation"
+              role="img"
             />
           </div>
 
-          {/* ── SVG name — z:0, behind particles and photo ── */}
-          {/* overflow:visible lets it bleed past the image box without clipping */}
+          {/* ── SVG name ── */}
           <div
             className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[4%] -translate-y-[2%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
             style={{ zIndex: 0, overflow: "visible" }}
@@ -365,7 +292,7 @@ export function Hero() {
             <NameSVG className="w-[80%] md:w-full" />
           </div>
 
-          {/* Ground shadow — z:2 */}
+          {/* Ground shadow */}
           <div
             className="absolute translate-y-[80px] md:translate-y-0"
             style={{
@@ -379,7 +306,7 @@ export function Hero() {
             }}
           />
 
-          {/* ── Person photo — z:3, always in front ── */}
+          {/* ── Person photo ── */}
           <Image
             src="/heroshauryaimage.png"
             alt="Shaurya Tiwari"

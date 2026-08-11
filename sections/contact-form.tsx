@@ -10,32 +10,44 @@ import { Textarea } from "@/components/ui/textarea"
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [successMsg, setSuccessMsg] = useState("")
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setSuccessMsg("")
+    setStatus("idle")
 
     const form = e.currentTarget
     const formData = new FormData(form)
 
+    // ── Send to our server-side API route.
+    // The actual destination email lives in process.env.CONTACT_EMAIL on
+    // the server — it's never shipped to the browser bundle.
     try {
-      const res = await fetch("https://formsubmit.co/ajax/shauryatiwari120@gmail.com", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          subject: formData.get("subject"),
+          message: formData.get("message"),
+          // honeypot — intentionally left empty by real users
+          _honeypot: formData.get("_honeypot"),
+        }),
       })
 
       if (res.ok) {
-        setSuccessMsg("✅ Message sent successfully!")
+        setStatus("success")
         form.reset()
       } else {
-        setSuccessMsg("❌ Failed to send message. Please try again.")
+        const data = await res.json().catch(() => ({}))
+        console.error("[Contact]", data.error)
+        setStatus("error")
       }
     } catch (error) {
-      console.error(error)
-      setSuccessMsg("❌ Something went wrong. Please try again.")
+      console.error("[Contact] Network error:", error)
+      setStatus("error")
     }
 
     setIsSubmitting(false)
@@ -54,6 +66,16 @@ export function ContactForm() {
           <h3 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Send Me a Message</h3>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Honeypot — hidden from real users, bots fill it */}
+            <input
+              type="text"
+              name="_honeypot"
+              tabIndex={-1}
+              aria-hidden="true"
+              style={{ position: "absolute", opacity: 0, pointerEvents: "none", height: 0 }}
+              autoComplete="off"
+            />
+
             <Input
               name="name"
               placeholder="Your Name"
@@ -96,8 +118,23 @@ export function ContactForm() {
           </form>
         </div>
 
-        {successMsg && (
-          <p className="mt-4 text-center text-sm text-emerald-600 font-medium">{successMsg}</p>
+        {status === "success" && (
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-4 text-center text-sm text-emerald-600 font-medium"
+          >
+            ✅ Message sent successfully!
+          </motion.p>
+        )}
+        {status === "error" && (
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-4 text-center text-sm text-red-500 font-medium"
+          >
+            ❌ Failed to send. Please try again or email me directly.
+          </motion.p>
         )}
       </div>
     </motion.div>

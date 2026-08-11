@@ -7,6 +7,7 @@ import { Highlighter } from "@/components/ui/highlighter";
 
 const experiences = [
   {
+    id: "freelance-hayate-2026",
     period: "May 2026 — Present",
     title: "Freelance Full-Stack Developer",
     company: "hayateyecare.in",
@@ -20,18 +21,21 @@ const experiences = [
     ),
   },
   {
+    id: "deloitte-2025",
     period: "June 2025",
     title: "Technology Job Simulation",
     company: "Deloitte.",
     description: "Completed the Deloitte Software Engineering Virtual Experience.",
   },
   {
+    id: "fullstack-2024",
     period: "2024",
     title: "Full-Stack Developer",
     company: "",
     description: "Developed responsive web applications using React, Next.js, TailwindCSS, Socket.io, SQL, Python.",
   },
   {
+    id: "mentor-2024-2025",
     period: "2024 — 2025",
     title: "GitHub Mentor (Academic)",
     company: "Academic Experience",
@@ -137,7 +141,7 @@ export const Experience = memo(() => (
       {/* Entries */}
       <div>
         {experiences.map((exp, i) => (
-          <ExperienceItem key={i} exp={exp} index={i} />
+          <ExperienceItem key={exp.id} exp={exp} index={i} />
         ))}
       </div>
     </div>
