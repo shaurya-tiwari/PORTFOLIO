@@ -16,8 +16,8 @@ export default function FolderSkeleton({ name }: { name: string }) {
 
       {/* Bento grid skeleton */}
       <div className="skel-grid">
-        {/* Large card */}
-        <div className="skel-card skel-lg" />
+        {/* Tall card */}
+        <div className="skel-card skel-tall" />
         {/* Small card */}
         <div className="skel-card" />
         {/* Tall card */}
@@ -34,14 +34,15 @@ export default function FolderSkeleton({ name }: { name: string }) {
         .skel-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 280px;
+          grid-auto-rows: 240px;
+          grid-auto-flow: dense;
           gap: 12px;
         }
         @media (max-width: 1024px) {
           .skel-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
         }
         @media (max-width: 640px) {
-          .skel-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; gap: 8px; }
+          .skel-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 8px; }
         }
 
         .skel-card {
@@ -60,7 +61,7 @@ export default function FolderSkeleton({ name }: { name: string }) {
         .skel-wide { grid-column: span 2; grid-row: span 1; }
 
         @media (max-width: 640px) {
-          .skel-tall { grid-row: span 1; }
+          .skel-tall { grid-row: span 2; }
         }
 
         @keyframes skel-shimmer {

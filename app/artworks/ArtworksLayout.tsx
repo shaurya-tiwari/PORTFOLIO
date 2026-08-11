@@ -64,8 +64,7 @@ export default function ArtworksLayout({ children, folders }: { children: ReactN
             Artworks <span className="text-[#f78a06]">.</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-500 max-w-2xl leading-relaxed">
-            Sketches, paintings &amp; digital art across{" "}
-            <span className="font-semibold text-black">{folders.length} collections</span>.
+            Sketches, paintings &amp; digital art.
           </p>
 
           {/* Collection index pills */}

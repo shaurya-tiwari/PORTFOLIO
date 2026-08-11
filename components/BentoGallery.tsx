@@ -26,21 +26,28 @@ function capitalize(str: string): string {
 
 // ── Smart bento class based on actual image aspect ratio ──────────────────
 // Portrait (tall drawings) → bento-tall (col-span-1 row-span-2)
-// Very portrait (ratio > 1.8) → bento-tall at double width (bento-tall-lg)
 // Landscape → bento-wide (col-span-2 row-span-1)
-// Very landscape (ratio > 2.2) or large → bento-lg (col-span-2 row-span-2)
 // Square-ish → bento-sm (col-span-1 row-span-1)
-// First image always gets bento-lg as the hero card
+// We also throw in some bento-lg (2x2) cards periodically for visual variety.
 function getBentoClass(image: { width: number; height: number }, index: number): string {
-  if (index === 0) return "bento-lg"; // first card always hero-sized
-
   const ratio = image.width / image.height;
 
-  if (ratio < 0.6) return "bento-tall";  // portrait — col1 row2
-  if (ratio < 0.85) return "bento-sm";  // slightly portrait — small cell
-  if (ratio < 1.2) return "bento-sm";   // square-ish — small
-  if (ratio < 1.8) return "bento-wide"; // landscape — col2 row1
-  return "bento-lg";                     // very wide — col2 row2
+  // Portrait images (like 3:4 phone photos or 9:16)
+  if (ratio <= 0.85) {
+    return "bento-tall";
+  }
+
+  // Landscape images
+  if (ratio >= 1.2) {
+    // Periodically make a landscape image huge for variety
+    if (index % 4 === 0) return "bento-lg";
+    return "bento-wide";
+  }
+
+  // Square-ish images
+  // Periodically make a square image huge for variety
+  if (index % 5 === 0) return "bento-lg";
+  return "bento-sm";
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -289,7 +296,8 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
         .bento-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 280px;
+          grid-auto-rows: 240px;
+          grid-auto-flow: dense; /* Crucial for Bento gap filling */
           gap: 12px;
           padding: 0;
           width: 100%;
@@ -298,7 +306,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
           .bento-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
         }
         @media (max-width: 640px) {
-          .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; gap: 8px; }
+          .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 8px; }
         }
 
         /* Bento pattern classes */
@@ -309,7 +317,7 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
 
         @media (max-width: 640px) {
           .bento-lg   { grid-column: span 2; grid-row: span 2; }
-          .bento-tall { grid-column: span 1; grid-row: span 1; }
+          .bento-tall { grid-column: span 1; grid-row: span 2; }
           .bento-wide { grid-column: span 2; grid-row: span 1; }
         }
 
