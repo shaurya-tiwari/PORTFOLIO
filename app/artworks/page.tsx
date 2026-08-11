@@ -22,9 +22,10 @@ export const metadata: Metadata = {
 };
 
 // ──────────────────────────────────────────────────────────────────────────────
-// ISR: Revalidate every hour. Webhook busts this instantly on new uploads.
+// On-demand revalidation only — webhook busts cache instantly on new uploads.
+// No time-based polling, saving unnecessary Cloudinary API calls.
 // ──────────────────────────────────────────────────────────────────────────────
-export const revalidate = 3600;
+export const revalidate = false;
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Server-side Cloudinary setup

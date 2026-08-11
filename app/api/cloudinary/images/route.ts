@@ -15,8 +15,8 @@ cloudinary.config({
 });
 
 export const runtime = "nodejs";
-// Cache for 1 hour — webhook will bust this instantly on new uploads
-export const revalidate = 3600;
+// On-demand revalidation only — webhook busts cache on new uploads
+export const revalidate = false;
 
 function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImage {
   const publicId = r.public_id as string;
