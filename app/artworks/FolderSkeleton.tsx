@@ -34,14 +34,14 @@ export default function FolderSkeleton({ name }: { name: string }) {
         .skel-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 220px;
+          grid-auto-rows: 280px;
           gap: 12px;
         }
         @media (max-width: 1024px) {
-          .skel-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 180px; }
+          .skel-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
         }
         @media (max-width: 640px) {
-          .skel-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 8px; }
+          .skel-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; gap: 8px; }
         }
 
         .skel-card {

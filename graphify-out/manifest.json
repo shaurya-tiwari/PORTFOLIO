@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786271086.5026999,
-    "ast_hash": "32d67f5cbc3ac1adda498dd58120f268",
+    "mtime": 1786465116.768916,
+    "ast_hash": "76ed5748c32e9d16f02599961f8cf53f",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -115,23 +115,23 @@
     "semantic_hash": "5a6fd53fdcf2be529e9cc0b718fde352"
   },
   "sections/contact-form.tsx": {
-    "mtime": 1785870906.4044325,
-    "ast_hash": "0eb88643a96590df6e4e43bf4ec26059",
+    "mtime": 1786464983.2966793,
+    "ast_hash": "a76b15354a169aec7ea65d6a63d7ac2c",
     "semantic_hash": ""
   },
   "sections/experience.tsx": {
-    "mtime": 1785871088.6465921,
-    "ast_hash": "4d128c925eecb6818c1c676ac8e750e2",
+    "mtime": 1786464985.3497257,
+    "ast_hash": "10034e203a11032b0d860583ede4b84d",
     "semantic_hash": ""
   },
   "sections/hero.tsx": {
-    "mtime": 1786275687.108776,
-    "ast_hash": "1fe474985c2e94ca34fe8bb482237b87",
+    "mtime": 1786465034.4545782,
+    "ast_hash": "a4a441fe72329135d9c0089a7d1c5e91",
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1786375115.41936,
-    "ast_hash": "4322c706f918bec98d2c78075c682574",
+    "mtime": 1786465078.2755427,
+    "ast_hash": "acd3af69f8937211aa081b11db9ac9cd",
     "semantic_hash": ""
   },
   "sections/projects.tsx": {
@@ -284,19 +284,14 @@
     "ast_hash": "6a767104b42ca759c09ec566e61d1c17",
     "semantic_hash": ""
   },
-  "app/api/cloudinary/images/route.ts": {
-    "mtime": 1786463586.4456291,
-    "ast_hash": "d470a77b074b60ee02e21ba6f3d5214a",
-    "semantic_hash": ""
-  },
   "app/api/cloudinary/webhook/route.ts": {
     "mtime": 1786374342.7099545,
     "ast_hash": "a3fab140b4123d3478a1a3f02c407506",
     "semantic_hash": ""
   },
   "components/BentoGallery.tsx": {
-    "mtime": 1786389545.246886,
-    "ast_hash": "f1b2314c2695c50417da15c45fd3f8fa",
+    "mtime": 1786466552.348891,
+    "ast_hash": "918c034ff95bc5aa7a6b9429e0ec4126",
     "semantic_hash": ""
   },
   "app/artworks/ArtworksLayout.tsx": {
@@ -317,6 +312,26 @@
   "lib/cloudinary-types.ts": {
     "mtime": 1786388791.792519,
     "ast_hash": "42bdfec9de36502a4be256a78b6259ef",
+    "semantic_hash": ""
+  },
+  "app/api/contact/route.ts": {
+    "mtime": 1786464876.900643,
+    "ast_hash": "b3ba97585a6c7040825066dec4272b80",
+    "semantic_hash": ""
+  },
+  "app/artworks/loading.tsx": {
+    "mtime": 1786464919.866135,
+    "ast_hash": "e69f63059fca638f8266161f1e4849cd",
+    "semantic_hash": ""
+  },
+  "components/ProjectRow.tsx": {
+    "mtime": 1786464915.903811,
+    "ast_hash": "fd9c884d96ef77bad5e4f54f5c3bd3aa",
+    "semantic_hash": ""
+  },
+  "lib/quadtree.ts": {
+    "mtime": 1786464874.8315682,
+    "ast_hash": "7264f39c397296b3b338daf851254834",
     "semantic_hash": ""
   }
 }

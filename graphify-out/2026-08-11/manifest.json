@@ -275,8 +275,8 @@
     "semantic_hash": ""
   },
   "app/artworks/page.tsx": {
-    "mtime": 1786388906.9190106,
-    "ast_hash": "4a8e19532c617e4618d1a8ffe4895bcd",
+    "mtime": 1786463577.803481,
+    "ast_hash": "6f4b1ef61b732793971fd151841a923d",
     "semantic_hash": ""
   },
   "components/shared/side-tabs.tsx": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "app/api/cloudinary/images/route.ts": {
-    "mtime": 1786388823.034512,
-    "ast_hash": "d947b6a05edc7e17a3bd185026c4db4c",
+    "mtime": 1786463586.4456291,
+    "ast_hash": "d470a77b074b60ee02e21ba6f3d5214a",
     "semantic_hash": ""
   },
   "app/api/cloudinary/webhook/route.ts": {

@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-08-11)
 
 ## Corpus Check
-- 47 files · ~73,525 words
+- 50 files · ~74,692 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 237 nodes · 229 edges · 39 communities (24 shown, 15 thin omitted)
+- 243 nodes · 234 edges · 41 communities (27 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8dd16995`
+- Built from commit: `a2a1bde0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -43,18 +43,19 @@
 - webhook/route.ts
 - artworks/page.tsx
 - images/route.ts
+- side-tabs.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `Quadtree` - 6 edges
+2. `Quadtree` - 7 edges
 3. `tailwind` - 6 edges
 4. `aliases` - 6 edges
 5. `include` - 6 edges
 6. `scripts` - 5 edges
 7. `useLoading()` - 5 edges
-8. `CloudinaryImage` - 4 edges
-9. `Hero()` - 4 edges
-10. `cn()` - 4 edges
+8. `Hero()` - 4 edges
+9. `cn()` - 4 edges
+10. `lib` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
@@ -63,13 +64,11 @@
   sections/wings.tsx → scripts/hooks/loading-context.tsx
 - `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
   app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
-- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
-  components/BentoGallery.tsx → lib/cloudinary-types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (39 total, 15 thin omitted)
+## Communities (41 total, 14 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -108,37 +107,45 @@ Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
 ### Community 14 - "parallax.tsx"
-Cohesion: 0.15
-Nodes (8): ContactForm, Experience, Project, PROJECTS, SideTabs(), TABS, Hero(), Quadtree
+Cohesion: 0.14
+Nodes (10): ContactForm, Experience, PROJECTS, Project, ProjectRow(), Boundary, Quadtree, Hero() (+2 more)
 
 ### Community 22 - "scroll-progress.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 30 - "artworks/page.tsx"
-Cohesion: 0.18
-Nodes (12): ArtworksLayout(), BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox() (+4 more)
+Cohesion: 0.33
+Nodes (5): ArtworksLayout(), ARTWORK_FOLDERS, CloudinaryImage, FolderGroup, toDisplayName()
+
+### Community 34 - "navbar.tsx"
+Cohesion: 0.33
+Nodes (7): BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox()
 
 ### Community 36 - "artworks/page.tsx"
 Cohesion: 0.47
 Nodes (4): fetchFolder(), FolderData(), mapResource(), metadata
 
+### Community 37 - "images/route.ts"
+Cohesion: 0.67
+Nodes (3): checkRateLimit(), POST(), rateMap
+
 ## Knowledge Gaps
-- **102 isolated node(s):** `metadata`, `BENTO_PATTERNS`, `FolderGroup`, `nextConfig`, `name` (+97 more)
+- **104 isolated node(s):** `rateMap`, `Experience`, `ContactForm`, `PROJECTS`, `BentoGalleryProps` (+99 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **What connects `metadata`, `BENTO_PATTERNS`, `FolderGroup` to the rest of the system?**
-  _102 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `rateMap`, `Experience`, `ContactForm` to the rest of the system?**
+  _104 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

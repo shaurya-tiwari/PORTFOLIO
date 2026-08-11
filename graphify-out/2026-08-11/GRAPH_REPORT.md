@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-08-11)
 
 ## Corpus Check
-- 47 files · ~73,519 words
+- 47 files · ~73,525 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 237 nodes · 245 edges · 37 communities (23 shown, 14 thin omitted)
+- 237 nodes · 229 edges · 39 communities (24 shown, 15 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `737769e5`
+- Built from commit: `8dd16995`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,35 +42,34 @@
 - navbar.tsx
 - webhook/route.ts
 - artworks/page.tsx
+- images/route.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
-2. `toDisplayName()` - 8 edges
-3. `CloudinaryImage` - 6 edges
-4. `Quadtree` - 6 edges
-5. `tailwind` - 6 edges
-6. `aliases` - 6 edges
-7. `include` - 6 edges
-8. `scripts` - 5 edges
-9. `useLoading()` - 5 edges
-10. `ARTWORK_FOLDERS` - 4 edges
+2. `Quadtree` - 6 edges
+3. `tailwind` - 6 edges
+4. `aliases` - 6 edges
+5. `include` - 6 edges
+6. `scripts` - 5 edges
+7. `useLoading()` - 5 edges
+8. `CloudinaryImage` - 4 edges
+9. `Hero()` - 4 edges
+10. `cn()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
-  components/BentoGallery.tsx → lib/cloudinary-types.ts
-- `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
-  app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
-- `ArtworksPage()` --calls--> `toDisplayName()`  [EXTRACTED]
-  app/artworks/page.tsx → lib/cloudinary-types.ts
 - `Preloader()` --calls--> `useLoading()`  [EXTRACTED]
   components/shared/preloader.tsx → scripts/hooks/loading-context.tsx
 - `Wings()` --calls--> `useLoading()`  [EXTRACTED]
   sections/wings.tsx → scripts/hooks/loading-context.tsx
+- `ArtworksLayout()` --calls--> `toDisplayName()`  [EXTRACTED]
+  app/artworks/ArtworksLayout.tsx → lib/cloudinary-types.ts
+- `BentoGalleryProps` --references--> `CloudinaryImage`  [EXTRACTED]
+  components/BentoGallery.tsx → lib/cloudinary-types.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (37 total, 14 thin omitted)
+## Communities (39 total, 15 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -117,17 +116,17 @@ Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 30 - "artworks/page.tsx"
-Cohesion: 0.33
-Nodes (7): BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox()
+Cohesion: 0.18
+Nodes (12): ArtworksLayout(), BENTO_PATTERNS, BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox() (+4 more)
 
 ### Community 36 - "artworks/page.tsx"
-Cohesion: 0.21
-Nodes (13): GET(), mapResource(), ArtworksLayout(), FolderGallery(), ArtworksPage(), fetchFolder(), FolderData(), mapResource() (+5 more)
+Cohesion: 0.47
+Nodes (4): fetchFolder(), FolderData(), mapResource(), metadata
 
 ## Knowledge Gaps
-- **101 isolated node(s):** `metadata`, `BENTO_PATTERNS`, `nextConfig`, `name`, `version` (+96 more)
+- **102 isolated node(s):** `metadata`, `BENTO_PATTERNS`, `FolderGroup`, `nextConfig`, `name` (+97 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **15 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -138,8 +137,8 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **What connects `metadata`, `BENTO_PATTERNS`, `nextConfig` to the rest of the system?**
-  _101 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `metadata`, `BENTO_PATTERNS`, `FolderGroup` to the rest of the system?**
+  _102 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

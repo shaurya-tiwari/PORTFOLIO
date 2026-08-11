@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Cursor } from "@/components/shared/cursor";
-import { ARTWORK_FOLDERS } from "@/lib/cloudinary-types";
 import { toDisplayName } from "@/lib/cloudinary-types";
 import type { ReactNode } from "react";
 
@@ -13,7 +12,7 @@ import type { ReactNode } from "react";
 // ArtworksLayout — The page shell that renders INSTANTLY (no data fetching).
 // Children (folder sections wrapped in Suspense) stream in progressively.
 // ──────────────────────────────────────────────────────────────────────────────
-export default function ArtworksLayout({ children }: { children: ReactNode }) {
+export default function ArtworksLayout({ children, folders }: { children: ReactNode; folders: string[] }) {
   return (
     <div
       className="bg-white text-black min-h-[100svh] relative selection:bg-[#f78a06] selection:text-white"
@@ -66,12 +65,12 @@ export default function ArtworksLayout({ children }: { children: ReactNode }) {
           </h1>
           <p className="text-lg md:text-xl text-gray-500 max-w-2xl leading-relaxed">
             Sketches, paintings &amp; digital art across{" "}
-            <span className="font-semibold text-black">{ARTWORK_FOLDERS.length} collections</span>.
+            <span className="font-semibold text-black">{folders.length} collections</span>.
           </p>
 
           {/* Collection index pills */}
           <div className="flex flex-wrap gap-3 mt-6">
-            {ARTWORK_FOLDERS.map((folder) => (
+            {folders.map((folder) => (
               <a
                 key={folder}
                 href={`#section-${folder.replace(/\s+/g, "-")}`}

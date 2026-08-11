@@ -5,7 +5,7 @@ import ArtworksLayout from "./ArtworksLayout";
 import FolderGallery from "./FolderGallery";
 import FolderSkeleton from "./FolderSkeleton";
 import type { CloudinaryImage } from "@/lib/cloudinary-types";
-import { ARTWORK_FOLDERS, toDisplayName } from "@/lib/cloudinary-types";
+import { BASE_ARTWORK_FOLDERS, toDisplayName } from "@/lib/cloudinary-types";
 
 // ──────────────────────────────────────────────────────────────────────────────
 // SEO
@@ -96,19 +96,48 @@ async function FolderData({ folder, index }: { folder: string; index: number }) 
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Page — renders shell INSTANTLY, then streams folder sections progressively.
-//
-// What the user sees:
-//   0ms   → Header, title "Artworks.", collection pills, skeleton placeholders
-//   ~1-2s → First folder's images appear (skeleton fades out)
-//   ~2-3s → Remaining folders stream in as Cloudinary responds
-//
-// No more blank white screen!
+// Fetch dynamic list of folders. Sorts by BASE_ARTWORK_FOLDERS first, then
+// appends any newly discovered folders (like "Digital") to the end.
 // ──────────────────────────────────────────────────────────────────────────────
-export default function ArtworksPage() {
+async function fetchFolderList(): Promise<string[]> {
+  try {
+    const result = await cloudinary.api.root_folders();
+    const fetchedFolders = (result.folders as Record<string, unknown>[]).map(
+      (f) => f.name as string
+    );
+
+    const finalFolders: string[] = [];
+    
+    // 1. Add base folders first (if they exist in Cloudinary)
+    for (const folder of BASE_ARTWORK_FOLDERS) {
+      if (fetchedFolders.includes(folder)) {
+        finalFolders.push(folder);
+      }
+    }
+    
+    // 2. Append any newly discovered folders at the bottom
+    for (const folder of fetchedFolders) {
+      if (!BASE_ARTWORK_FOLDERS.includes(folder as any)) {
+        finalFolders.push(folder);
+      }
+    }
+
+    return finalFolders.length > 0 ? finalFolders : [...BASE_ARTWORK_FOLDERS];
+  } catch (err) {
+    console.error("[Artworks] Failed to fetch root folders:", err);
+    return [...BASE_ARTWORK_FOLDERS]; // Fallback
+  }
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Page — renders shell INSTANTLY, then streams folder sections progressively.
+// ──────────────────────────────────────────────────────────────────────────────
+export default async function ArtworksPage() {
+  const folders = await fetchFolderList();
+
   return (
-    <ArtworksLayout>
-      {ARTWORK_FOLDERS.map((folder, i) => (
+    <ArtworksLayout folders={folders}>
+      {folders.map((folder, i) => (
         <div key={folder} id={`section-${folder.replace(/\s+/g, "-")}`}>
           <Suspense fallback={<FolderSkeleton name={toDisplayName(folder)} />}>
             <FolderData folder={folder} index={i} />

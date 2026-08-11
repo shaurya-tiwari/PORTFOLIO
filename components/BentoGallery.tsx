@@ -24,18 +24,23 @@ function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-// Assign bento grid span classes in a repeating pattern
-const BENTO_PATTERNS = [
-  "bento-lg",   // col-span-2 row-span-2 — large
-  "bento-sm",   // col-span-1 row-span-1 — small
-  "bento-tall", // col-span-1 row-span-2 — tall
-  "bento-sm",   // col-span-1 row-span-1 — small
-  "bento-wide", // col-span-2 row-span-1 — wide
-  "bento-sm",   // col-span-1 row-span-1 — small
-];
+// ── Smart bento class based on actual image aspect ratio ──────────────────
+// Portrait (tall drawings) → bento-tall (col-span-1 row-span-2)
+// Very portrait (ratio > 1.8) → bento-tall at double width (bento-tall-lg)
+// Landscape → bento-wide (col-span-2 row-span-1)
+// Very landscape (ratio > 2.2) or large → bento-lg (col-span-2 row-span-2)
+// Square-ish → bento-sm (col-span-1 row-span-1)
+// First image always gets bento-lg as the hero card
+function getBentoClass(image: { width: number; height: number }, index: number): string {
+  if (index === 0) return "bento-lg"; // first card always hero-sized
 
-function getBentoClass(index: number): string {
-  return BENTO_PATTERNS[index % BENTO_PATTERNS.length];
+  const ratio = image.width / image.height;
+
+  if (ratio < 0.6) return "bento-tall";  // portrait — col1 row2
+  if (ratio < 0.85) return "bento-sm";  // slightly portrait — small cell
+  if (ratio < 1.2) return "bento-sm";   // square-ish — small
+  if (ratio < 1.8) return "bento-wide"; // landscape — col2 row1
+  return "bento-lg";                     // very wide — col2 row2
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -211,7 +216,7 @@ function BentoCard({
   return (
     <button
       ref={ref}
-      className={`bento-card ${getBentoClass(index)} ${visible ? "bento-card--visible" : ""}`}
+      className={`bento-card ${getBentoClass(image, index)} ${visible ? "bento-card--visible" : ""}`}
       style={{ "--delay": `${(index % 6) * 80}ms` } as React.CSSProperties}
       onClick={onClick}
       aria-label={`Open ${image.display_name}`}
@@ -236,14 +241,6 @@ function BentoCard({
               {image.width} × {image.height}
             </span>
           </div>
-        </div>
-        <div className="bento-card-zoom-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            <line x1="11" y1="8" x2="11" y2="14" />
-            <line x1="8" y1="11" x2="14" y2="11" />
-          </svg>
         </div>
       </div>
     </button>
@@ -292,16 +289,16 @@ export default function BentoGallery({ images }: BentoGalleryProps) {
         .bento-grid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
-          grid-auto-rows: 220px;
+          grid-auto-rows: 280px;
           gap: 12px;
           padding: 0;
           width: 100%;
         }
         @media (max-width: 1024px) {
-          .bento-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 180px; }
+          .bento-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; }
         }
         @media (max-width: 640px) {
-          .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 8px; }
+          .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 190px; gap: 8px; }
         }
 
         /* Bento pattern classes */

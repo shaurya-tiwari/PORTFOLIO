@@ -21,9 +21,10 @@ export interface FolderGroup {
   images: CloudinaryImage[];
 }
 
-// The exact 5 folder names as they appear in Cloudinary DAM.
-// Order controls display sequence on the page.
-export const ARTWORK_FOLDERS = [
+// The base 5 folder names as they appear in Cloudinary DAM.
+// Order controls display sequence on the page for these base folders.
+// Any newly discovered folders will automatically be appended after these.
+export const BASE_ARTWORK_FOLDERS = [
   "highly detailed",
   "greeks drawings",
   "medium detailed",
