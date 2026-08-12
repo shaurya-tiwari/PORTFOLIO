@@ -58,20 +58,11 @@ const ExperienceItem = memo(
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: index * 0.07 }}
-      className="relative border-b border-black/[0.06]"
-      style={{
-        display: "grid",
-        gridTemplateColumns: "clamp(5.5rem, 20vw, 12rem) 1px 1fr",
-        alignItems: "start",
-        gap: "clamp(0.5rem, 1.8vw, 1.5rem)",
-        paddingTop: "clamp(0.85rem, 2vw, 2rem)",
-        paddingBottom: "clamp(0.85rem, 2vw, 2rem)",
-      }}
+      className="relative border-b border-black/[0.06] grid grid-cols-[100px_1px_1fr] md:grid-cols-[200px_1px_1fr] items-start gap-4 md:gap-8 py-6 md:py-10"
     >
       {/* Period */}
       <span
-        className="font-mono uppercase text-black/40 tracking-widest"
-        style={{ fontSize: "clamp(0.48rem, 0.85vw, 0.65rem)" }}
+        className="font-mono uppercase text-black/40 tracking-widest text-[9px] sm:text-[11px] md:text-xs"
       >
         {exp.period}
       </span>
@@ -80,29 +71,25 @@ const ExperienceItem = memo(
       <div className="bg-black/[0.07] self-stretch min-h-[2.5rem]" />
 
       {/* Content */}
-      <div>
+      <div className="flex flex-col">
         <div
-          className="flex flex-wrap items-baseline"
-          style={{ gap: "clamp(0.35rem, 1vw, 0.9rem)", marginBottom: "clamp(0.2rem, 0.5vw, 0.45rem)" }}
+          className="flex flex-wrap items-baseline gap-2 mb-2"
         >
           <h3
-            className="font-black uppercase tracking-tight text-black leading-none"
-            style={{ fontSize: "clamp(0.7rem, 1.4vw, 1.2rem)" }}
+            className="font-black uppercase tracking-tight text-black leading-none text-base sm:text-lg md:text-xl"
           >
             {exp.title}
           </h3>
           {exp.company && (
             <span
-              className="font-mono text-black/40 uppercase tracking-widest"
-              style={{ fontSize: "clamp(0.48rem, 0.75vw, 0.6rem)" }}
+              className="font-mono text-black/40 uppercase tracking-widest text-[9px] sm:text-[11px] md:text-xs"
             >
               {exp.company}
             </span>
           )}
         </div>
         <div
-          className="text-black/55 leading-relaxed"
-          style={{ fontSize: "clamp(0.55rem, 0.95vw, 0.8rem)" }}
+          className="text-black/55 leading-relaxed text-xs sm:text-sm md:text-base"
         >
           {exp.description}
         </div>
@@ -115,14 +102,12 @@ ExperienceItem.displayName = "ExperienceItem";
 export const Experience = memo(() => (
   <section
     id="experience"
-    className="relative w-full bg-white overflow-hidden"
-    style={{ paddingTop: "clamp(3rem,6vw,6rem)", paddingBottom: "clamp(3rem,6vw,6rem)" }}
+    className="relative w-full bg-white overflow-hidden py-12 md:py-24"
   >
     <ConcentricRings opacity={0.035} />
 
     <div
-      className="relative z-10 w-full"
-      style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
+      className="relative z-10 w-full px-6 md:px-20"
     >
       {/* Centered heading */}
       <motion.div
@@ -130,10 +115,9 @@ export const Experience = memo(() => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-center border-b border-black/[0.07]"
-        style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}
+        className="text-center border-b border-black/[0.07] pb-8 mb-12"
       >
-        <h2 className="font-pastamore leading-none text-black" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
+        <h2 className="font-pastamore leading-none text-black text-[5.5rem] sm:text-7xl md:text-[10rem] lg:text-[12rem]">
           Experience<span style={{ color: "#FB9C28" }}>.</span>
         </h2>
       </motion.div>

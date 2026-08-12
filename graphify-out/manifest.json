@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786465116.768916,
-    "ast_hash": "76ed5748c32e9d16f02599961f8cf53f",
+    "mtime": 1786556686.4396944,
+    "ast_hash": "4c8898d0f2abb4d635158f34a5ecfd47",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -130,8 +130,8 @@
     "semantic_hash": ""
   },
   "sections/navbar.tsx": {
-    "mtime": 1786465078.2755427,
-    "ast_hash": "acd3af69f8937211aa081b11db9ac9cd",
+    "mtime": 1786556572.7472177,
+    "ast_hash": "c8cf452e237281b4c568619ee81014c6",
     "semantic_hash": ""
   },
   "sections/projects.tsx": {
@@ -162,11 +162,6 @@
   "README.md": {
     "mtime": 1780673986.2114313,
     "ast_hash": "68b329da9893e34099c7d8ad5cb9c940",
-    "semantic_hash": ""
-  },
-  "public/SHAURYA RESUME.pdf": {
-    "mtime": 1784100792.17938,
-    "ast_hash": "8dc844a78e0aad527a4b12815c934337",
     "semantic_hash": ""
   },
   "public/android-chrome-192x192.png": {
@@ -237,11 +232,6 @@
   "public/heroshauryaimage.png": {
     "mtime": 1785010562.118838,
     "ast_hash": "cd23a740623df7723b6f99b0b5e563dd",
-    "semantic_hash": ""
-  },
-  "public/shauryanamesvg.svg": {
-    "mtime": 1785084175.8184757,
-    "ast_hash": "e915cdc66d9b40e92f4ee4517a75cdc8",
     "semantic_hash": ""
   },
   "components/ui/name-svg.tsx": {
@@ -320,13 +310,23 @@
     "semantic_hash": ""
   },
   "components/ProjectRow.tsx": {
-    "mtime": 1786464915.903811,
-    "ast_hash": "fd9c884d96ef77bad5e4f54f5c3bd3aa",
+    "mtime": 1786556324.291749,
+    "ast_hash": "327109596e2f2e09e399e4b982b3f607",
     "semantic_hash": ""
   },
   "lib/quadtree.ts": {
     "mtime": 1786464874.8315682,
     "ast_hash": "7264f39c397296b3b338daf851254834",
+    "semantic_hash": ""
+  },
+  "components/ProjectCard.tsx": {
+    "mtime": 1786556391.0929425,
+    "ast_hash": "8756948d1bcdf3c29b0d50c72c0679ea",
+    "semantic_hash": ""
+  },
+  "public/detective-ai-ss.png": {
+    "mtime": 1786553391.5352986,
+    "ast_hash": "00e72d600ae39889b5c79985b01c181f",
     "semantic_hash": ""
   }
 }

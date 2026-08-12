@@ -128,13 +128,12 @@ export default function Portfolio() {
           >
             <h2 className="font-pastamore leading-tight flex flex-wrap items-baseline justify-center" style={{ letterSpacing: "-0.01em", columnGap: "clamp(0.6rem, 1.8vw, 1.8rem)" }}>
               <span
-                className="text-black"
-                style={{ fontSize: "clamp(6.5rem, 12.5vw, 12.5rem)" }}
+                className="text-black text-[6rem] sm:text-8xl md:text-[10rem] lg:text-[12.5rem]"
               >
                 hello,
               </span>
               <span
-                style={{ fontSize: "clamp(4.5rem, 9vw, 9rem)", color: "#FB9C28" }}
+                className="text-[#FB9C28] text-[5rem] sm:text-6xl md:text-8xl lg:text-[9rem]"
               >
                 this is shaurya.
               </span>
@@ -166,9 +165,9 @@ export default function Portfolio() {
               { label: "Role", value: "Software Engineer", sub: "AI / ML · Full-Stack", accent: false },
             ].map(({ label, value, sub, accent }) => (
               <div key={label}>
-                <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.25rem" }}>{label}</p>
-                <p style={{ fontSize: "clamp(0.58rem,1vw,0.8rem)", color: accent ? "#FB9C28" : undefined }} className={accent ? "font-medium" : "text-black/70"}>{value}</p>
-                {sub && <p className="text-black/40" style={{ fontSize: "clamp(0.5rem,0.85vw,0.65rem)" }}>{sub}</p>}
+                <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-1">{label}</p>
+                <p className={`text-xs sm:text-sm md:text-base ${accent ? "font-medium text-[#FB9C28]" : "text-black/70"}`}>{value}</p>
+                {sub && <p className="text-black/40 text-[10px] sm:text-xs md:text-sm">{sub}</p>}
               </div>
             ))}
           </motion.div>
@@ -187,20 +186,20 @@ export default function Portfolio() {
             }}
           >
             <div>
-              <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.6rem" }}>Biography</p>
+              <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-3">Biography</p>
               {[
                 "I operate across the entire technology stack, balancing heavy data computation with pixel-perfect frontend design. I specialize in building complex AI systems — from model training, LLM fine-tuning, and Deep Learning to deploying intelligent RAG architectures using modern MLOps.",
                 "I pair this AI expertise with robust full-stack engineering using Next.js, Node.js, and DevOps workflows to build scalable, zero-downtime applications. Engineering, for me, is as much an art as a science.",
-                "When I&apos;m not writing code or deploying containers, my creativity flows onto the canvas as a Greek mythological sketch artist. I believe true innovation lives at the intersection of structured logic and unbounded creativity.",
+                "When I'm not writing code or deploying containers, I'm exploring the latest research in Deep Learning and building scalable open-source tools. I believe true innovation lives at the intersection of structured logic and creative problem-solving.",
               ].map((p, i) => (
-                <p key={i} className="text-black/60 leading-relaxed" style={{ fontSize: "clamp(0.6rem,1vw,0.82rem)", marginBottom: i < 2 ? "0.7rem" : 0 }}>{p}</p>
+                <p key={i} className={`text-black/60 leading-relaxed text-xs sm:text-sm md:text-base ${i < 2 ? "mb-3" : ""}`}>{p}</p>
               ))}
             </div>
             <div>
-              <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", marginBottom: "0.6rem" }}>Interests</p>
+              <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-3">Interests</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(0.3rem,0.7vw,0.6rem)" }}>
-                {["Generative AI", "MLOps", "System Design", "Open Source", "Greek Mythology", "Sketch Art", "DSA"].map((t) => (
-                  <span key={t} className="border border-black/10 text-black/50 font-mono uppercase tracking-widest" style={{ fontSize: "clamp(0.42rem,0.75vw,0.58rem)", padding: "0.2rem 0.6rem" }}>{t}</span>
+                {["Gen AI", "ML", "UI/UX", "Backend", "DevOps", "Problem Solving", "DSA", "System Design"].map((t) => (
+                  <span key={t} className="border border-black/10 text-black/50 font-mono uppercase tracking-widest text-[8px] sm:text-[9px] md:text-xs px-2 py-1">{t}</span>
                 ))}
               </div>
             </div>
@@ -285,8 +284,8 @@ export default function Portfolio() {
           style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
         >
           {/* Centered heading */}
-          <div className="text-center border-b border-black/[0.07]" style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}>
-            <h2 className="font-pastamore leading-none text-black" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
+          <div className="text-center border-b border-black/[0.07] pb-6 sm:pb-8 mb-8 sm:mb-12">
+            <h2 className="font-pastamore leading-none text-black text-[5.5rem] sm:text-7xl md:text-[10rem] lg:text-[12rem]">
               Contact<span style={{ color: "#FB9C28" }}>.</span>
             </h2>
           </div>
@@ -302,18 +301,18 @@ export default function Portfolio() {
           >
             {/* Left — copy + links */}
             <div>
-              <p className="text-black/55 leading-relaxed" style={{ fontSize: "clamp(0.78rem,1.3vw,1rem)", marginBottom: "clamp(1.2rem,2.5vw,2.5rem)" }}>
+              <p className="text-black/55 leading-relaxed text-sm md:text-base lg:text-lg mb-6 sm:mb-10">
                 Looking for a Software Engineer × AI/ML Engineer for internships or technical collaboration?{" "}
                 <Highlighter color="sky" delay={600}>Let&apos;s connect</Highlighter>.
               </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "clamp(0.8rem,1.6vw,1.4rem)" }}>
+              <div className="flex flex-col gap-4 sm:gap-6">
                 {[
                   { label: "EMAIL", href: "mailto:shauryatiwari120@gmail.com", text: "shauryatiwari120@gmail.com" },
                   { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/", text: "shauryatiwari120" },
                 ].map(({ label, href, text }) => (
                   <div key={label}>
-                    <p className="font-mono uppercase text-black/30 tracking-[0.3em]" style={{ fontSize: "clamp(0.5rem,0.8vw,0.6rem)", marginBottom: "0.15rem" }}>{label}</p>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-black hover:text-[#FB9C28] transition-colors font-medium break-all" style={{ fontSize: "clamp(0.78rem,1.2vw,1rem)" }}>{text}</a>
+                    <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[10px] sm:text-xs mb-1">{label}</p>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-black hover:text-[#FB9C28] transition-colors font-medium break-all text-sm sm:text-base md:text-lg">{text}</a>
                   </div>
                 ))}
               </div>
@@ -326,7 +325,7 @@ export default function Portfolio() {
       </section>
 
       {/* ── Footer ───────────────────────────────────────────────────── */}
-      <footer className="bg-black text-white" style={{ padding: "clamp(1.5rem,3.5vw,3.5rem) clamp(1.5rem,5vw,5rem)" }}>
+      <footer className="bg-black text-white px-6 py-6 md:px-20 md:py-14">
         <div
           style={{
             display: "grid",
@@ -335,19 +334,18 @@ export default function Portfolio() {
             alignItems: "center",
           }}
         >
-          <span className="font-black uppercase tracking-tight text-white" style={{ fontSize: "clamp(0.9rem,1.8vw,1.4rem)" }}>SHAURYA TIWARI</span>
-          <div className="flex flex-wrap" style={{ gap: "clamp(0.8rem,1.8vw,1.8rem)" }}>
+          <span className="font-black uppercase tracking-tight text-white text-base sm:text-xl md:text-2xl">SHAURYA TIWARI</span>
+          <div className="flex flex-wrap gap-4 sm:gap-7">
             {[
               { label: "GITHUB", href: "https://github.com/shaurya-tiwari" },
               { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/" },
               { label: "TWITTER", href: "https://x.com/Shauryatiwari77" },
               { label: "INSTAGRAM", href: "https://www.instagram.com/thisisshaurya_" },
             ].map(({ label, href }) => (
-
-              <Link key={label} href={href} target="_blank" className="font-mono uppercase text-white/40 hover:text-white transition-colors tracking-widest" style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)" }}>{label}</Link>
+              <Link key={label} href={href} target="_blank" className="font-mono uppercase text-white/40 hover:text-white transition-colors tracking-widest text-[9px] sm:text-[10px] md:text-xs">{label}</Link>
             ))}
           </div>
-          <p className="font-mono text-white/30 tracking-widest text-right" style={{ fontSize: "clamp(0.45rem,0.75vw,0.6rem)" }}>© {new Date().getFullYear()} — NOIDA, IN</p>
+          <p className="font-mono text-white/30 tracking-widest text-left sm:text-right text-[9px] sm:text-[10px] md:text-xs mt-4 sm:mt-0">© {new Date().getFullYear()} — NOIDA, IN</p>
         </div>
       </footer>
     </div>

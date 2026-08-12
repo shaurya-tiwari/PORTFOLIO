@@ -17,17 +17,12 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative w-full bg-white overflow-hidden"
-      style={{ paddingTop: "clamp(3rem,6vw,6rem)", paddingBottom: "clamp(3rem,6vw,6rem)" }}
+      className="relative w-full bg-white overflow-hidden py-12 md:py-24"
     >
-      <ConcentricRings opacity={0.04} />
+      <ConcentricRings opacity={0.035} />
 
       <div
-        className="relative z-10 w-full"
-        style={{
-          paddingLeft: "clamp(1.5rem,5vw,5rem)",
-          paddingRight: "clamp(1.5rem,5vw,5rem)",
-        }}
+        className="relative z-10 w-full px-6 md:px-20"
       >
         {/* ── Centered heading ── */}
         <motion.div
@@ -35,12 +30,10 @@ export function SkillsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center border-b border-black/[0.07]"
-          style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}
+          className="text-center border-b border-black/[0.07] pb-8 mb-12"
         >
           <h2
-            className="font-pastamore leading-none text-black"
-            style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}
+            className="font-pastamore leading-none text-black text-[5.5rem] sm:text-7xl md:text-[10rem] lg:text-[12rem]"
           >
             Skills<span style={{ color: "#FB9C28" }}>.</span>
           </h2>
@@ -51,45 +44,35 @@ export function SkillsSection() {
           {DOMAINS.map((d, i) => (
             <motion.div
               key={d.index}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.055 }}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "clamp(6.2rem, 24vw, 14rem) 1px 1fr",
-                alignItems: "center",
-                gap: "clamp(0.5rem, 1.8vw, 1.5rem)",
-                paddingTop: "clamp(0.7rem, 1.6vw, 1.4rem)",
-                paddingBottom: "clamp(0.7rem, 1.6vw, 1.4rem)",
-              }}
+              transition={{ duration: 0.45, delay: i * 0.07 }}
+              className="grid grid-cols-[100px_1px_1fr] md:grid-cols-[200px_1px_1fr] items-start gap-4 md:gap-8 py-6 md:py-10"
             >
               {/* Index + Title */}
-              <div className="flex items-baseline" style={{ gap: "clamp(0.3rem, 0.8vw, 0.7rem)" }}>
+              <div className="flex items-baseline gap-2">
                 <span
-                  className="font-mono text-black/30 tracking-widest flex-shrink-0"
-                  style={{ fontSize: "clamp(0.5rem, 0.85vw, 0.65rem)" }}
+                  className="font-mono text-black/30 tracking-[0.2em] text-[10px] sm:text-xs"
                 >
                   {d.index}
                 </span>
                 <h3
-                  className="font-black uppercase tracking-tight text-black leading-none"
-                  style={{ fontSize: "clamp(0.62rem, 1.25vw, 1rem)" }}
+                  className="font-black uppercase tracking-tight text-black leading-none text-base sm:text-lg md:text-xl"
                 >
                   {d.title}
                 </h3>
               </div>
 
               {/* Hairline Divider */}
-              <div className="bg-black/[0.08] self-stretch min-h-[1.2rem]" />
+              <div className="bg-black/[0.07] self-stretch" />
 
-              {/* Skills (Clean, plain minimalist mono text - identical on PC & Mobile) */}
-              <div className="flex flex-wrap" style={{ gap: "clamp(0.2rem, 0.6vw, 0.5rem) clamp(0.4rem, 1.2vw, 1.2rem)" }}>
+              {/* Skills */}
+              <div className="flex flex-wrap gap-2 sm:gap-3 md:gap-4">
                 {d.skills.map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-black/60 transition-colors hover:text-black"
-                    style={{ fontSize: "clamp(0.5rem, 0.85vw, 0.68rem)" }}
+                    className="font-mono text-black/60 transition-colors hover:text-black text-xs sm:text-sm md:text-base"
                   >
                     {s}
                   </span>

@@ -4,15 +4,169 @@
   "graph": {},
   "nodes": [
     {
+      "label": "app/page.tsx",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_page",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "app/page.tsx"
+    },
+    {
+      "label": "Experience",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "app_page_experience",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "experience"
+    },
+    {
+      "label": "ContactForm",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L22",
+      "_origin": "ast",
+      "id": "app_page_contactform",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "contactform"
+    },
+    {
+      "label": "PROJECTS",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "app_page_projects",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projects"
+    },
+    {
+      "label": "Portfolio()",
+      "file_type": "code",
+      "source_file": "app/page.tsx",
+      "source_location": "L70",
+      "_origin": "ast",
+      "id": "app_page_portfolio",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "portfolio()"
+    },
+    {
+      "label": "ProjectCard.tsx",
+      "file_type": "code",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_projectcard",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projectcard.tsx"
+    },
+    {
+      "label": "ProjectCardProps",
+      "file_type": "code",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "components_projectcard_projectcardprops",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projectcardprops"
+    },
+    {
+      "label": "ProjectCard()",
+      "file_type": "code",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L15",
+      "_origin": "ast",
+      "id": "components_projectcard_projectcard",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projectcard()"
+    },
+    {
+      "label": "ProjectRow.tsx",
+      "file_type": "code",
+      "source_file": "components/ProjectRow.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_projectrow",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projectrow.tsx"
+    },
+    {
+      "label": "Project",
+      "file_type": "code",
+      "source_file": "components/ProjectRow.tsx",
+      "source_location": "L13",
+      "_origin": "ast",
+      "id": "components_projectrow_project",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "project"
+    },
+    {
+      "label": "ProjectRow()",
+      "file_type": "code",
+      "source_file": "components/ProjectRow.tsx",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "components_projectrow_projectrow",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "projectrow()"
+    },
+    {
+      "label": "navbar.tsx",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "sections_navbar",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "navbar.tsx"
+    },
+    {
+      "label": "navItems",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L12",
+      "_origin": "ast",
+      "id": "sections_navbar_navitems",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "navitems"
+    },
+    {
+      "label": "Navbar()",
+      "file_type": "code",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L21",
+      "_origin": "ast",
+      "id": "sections_navbar_navbar",
+      "community": 14,
+      "community_name": "parallax.tsx",
+      "norm_label": "navbar()"
+    },
+    {
       "label": "FolderSkeleton.tsx",
       "file_type": "code",
       "source_file": "app/artworks/FolderSkeleton.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_artworks_folderskeleton",
       "community": 30,
       "community_name": "artworks/page.tsx",
-      "norm_label": "folderskeleton.tsx"
+      "norm_label": "folderskeleton.tsx",
+      "id": "app_artworks_folderskeleton"
     },
     {
       "label": "capitalize()",
@@ -20,10 +174,10 @@
       "source_file": "app/artworks/FolderSkeleton.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_artworks_folderskeleton_capitalize",
       "community": 30,
       "community_name": "artworks/page.tsx",
-      "norm_label": "capitalize()"
+      "norm_label": "capitalize()",
+      "id": "app_artworks_folderskeleton_capitalize"
     },
     {
       "label": "FolderSkeleton()",
@@ -31,10 +185,10 @@
       "source_file": "app/artworks/FolderSkeleton.tsx",
       "source_location": "L9",
       "_origin": "ast",
-      "id": "app_artworks_folderskeleton_folderskeleton",
       "community": 30,
       "community_name": "artworks/page.tsx",
-      "norm_label": "folderskeleton()"
+      "norm_label": "folderskeleton()",
+      "id": "app_artworks_folderskeleton_folderskeleton"
     },
     {
       "label": "BentoGallery.tsx",
@@ -42,10 +196,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "components_bentogallery",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery.tsx"
+      "norm_label": "bentogallery.tsx",
+      "id": "components_bentogallery"
     },
     {
       "label": "formatBytes()",
@@ -53,10 +207,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "components_bentogallery_formatbytes",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "formatbytes()"
+      "norm_label": "formatbytes()",
+      "id": "components_bentogallery_formatbytes"
     },
     {
       "label": "capitalize()",
@@ -64,10 +218,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L17",
       "_origin": "ast",
-      "id": "components_bentogallery_capitalize",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "capitalize()"
+      "norm_label": "capitalize()",
+      "id": "components_bentogallery_capitalize"
     },
     {
       "label": "Lightbox()",
@@ -75,10 +229,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L24",
       "_origin": "ast",
-      "id": "components_bentogallery_lightbox",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "lightbox()"
+      "norm_label": "lightbox()",
+      "id": "components_bentogallery_lightbox"
     },
     {
       "label": "MasonryCard()",
@@ -86,10 +240,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L107",
       "_origin": "ast",
-      "id": "components_bentogallery_masonrycard",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "masonrycard()"
+      "norm_label": "masonrycard()",
+      "id": "components_bentogallery_masonrycard"
     },
     {
       "label": "BentoGallery()",
@@ -97,10 +251,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L157",
       "_origin": "ast",
-      "id": "components_bentogallery_bentogallery",
       "community": 34,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery()"
+      "norm_label": "bentogallery()",
+      "id": "components_bentogallery_bentogallery"
     },
     {
       "label": "ArtworksLayout.tsx",
@@ -323,101 +477,13 @@
       "id": "app_api_contact_route_post"
     },
     {
-      "label": "app/page.tsx",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "app/page.tsx",
-      "id": "app_page"
-    },
-    {
-      "label": "Experience",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "experience",
-      "id": "app_page_experience"
-    },
-    {
-      "label": "ContactForm",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L22",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "contactform",
-      "id": "app_page_contactform"
-    },
-    {
-      "label": "PROJECTS",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L24",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projects",
-      "id": "app_page_projects"
-    },
-    {
-      "label": "Portfolio()",
-      "file_type": "code",
-      "source_file": "app/page.tsx",
-      "source_location": "L68",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "portfolio()",
-      "id": "app_page_portfolio"
-    },
-    {
-      "label": "ProjectRow.tsx",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectrow.tsx",
-      "id": "components_projectrow"
-    },
-    {
-      "label": "Project",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L13",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "project",
-      "id": "components_projectrow_project"
-    },
-    {
-      "label": "ProjectRow()",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L22",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectrow()",
-      "id": "components_projectrow_projectrow"
-    },
-    {
       "label": "quadtree.ts",
       "file_type": "code",
       "source_file": "lib/quadtree.ts",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": "quadtree.ts",
       "id": "lib_quadtree"
     },
@@ -427,8 +493,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L6",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": "boundary",
       "id": "lib_quadtree_boundary"
     },
@@ -438,8 +504,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L8",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": "quadtree",
       "id": "lib_quadtree_quadtree"
     },
@@ -449,8 +515,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L18",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": ".constructor()",
       "id": "lib_quadtree_quadtree_constructor"
     },
@@ -460,8 +526,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L29",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": ".subdivide()",
       "id": "lib_quadtree_quadtree_subdivide"
     },
@@ -471,8 +537,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L41",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": ".insert()",
       "id": "lib_quadtree_quadtree_insert"
     },
@@ -482,8 +548,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L66",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": ".queryrange()",
       "id": "lib_quadtree_quadtree_queryrange"
     },
@@ -493,8 +559,8 @@
       "source_file": "lib/quadtree.ts",
       "source_location": "L90",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": ".intersects()",
       "id": "lib_quadtree_quadtree_intersects"
     },
@@ -570,8 +636,8 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": "hero.tsx",
       "id": "sections_hero"
     },
@@ -581,43 +647,10 @@
       "source_file": "sections/hero.tsx",
       "source_location": "L14",
       "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
+      "community": 36,
+      "community_name": "Quadtree",
       "norm_label": "hero()",
       "id": "sections_hero_hero"
-    },
-    {
-      "label": "navbar.tsx",
-      "file_type": "code",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "navbar.tsx",
-      "id": "sections_navbar"
-    },
-    {
-      "label": "navItems",
-      "file_type": "code",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "navitems",
-      "id": "sections_navbar_navitems"
-    },
-    {
-      "label": "Navbar()",
-      "file_type": "code",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L21",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "navbar()",
-      "id": "sections_navbar_navbar"
     },
     {
       "label": "FolderGallery.tsx",
@@ -2670,13 +2703,231 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_contactform",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_experience",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_portfolio",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "app_page_projects",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_projectcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_projectcard_projectcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_projectrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "components_projectrow_project",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/page.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_page",
+      "target": "sections_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectcard",
+      "target": "components_projectcard_projectcard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectcard",
+      "target": "components_projectcard_projectcardprops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectcard",
+      "target": "components_projectrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectcard",
+      "target": "components_projectrow_project",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "field",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectCard.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectcard_projectcardprops",
+      "target": "components_projectrow_project",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectRow.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectrow",
+      "target": "components_projectrow_project",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectRow.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectrow",
+      "target": "components_projectrow_projectrow",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navbar",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "sections/navbar.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "sections_navbar",
+      "target": "sections_navbar_navitems",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "app/artworks/FolderSkeleton.tsx",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_artworks_folderskeleton",
-      "target": "app_artworks_folderskeleton_capitalize",
-      "confidence_score": 1.0
+      "target": "app_artworks_folderskeleton_capitalize"
     },
     {
       "relation": "contains",
@@ -2685,9 +2936,9 @@
       "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_artworks_folderskeleton",
-      "target": "app_artworks_folderskeleton_folderskeleton",
-      "confidence_score": 1.0
+      "target": "app_artworks_folderskeleton_folderskeleton"
     },
     {
       "relation": "imports_from",
@@ -2721,9 +2972,9 @@
       "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_artworks_folderskeleton_folderskeleton",
-      "target": "app_artworks_folderskeleton_capitalize",
-      "confidence_score": 1.0
+      "target": "app_artworks_folderskeleton_capitalize"
     },
     {
       "relation": "imports_from",
@@ -2744,9 +2995,9 @@
       "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_bentogallery",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_bentogallery"
     },
     {
       "relation": "contains",
@@ -2755,9 +3006,9 @@
       "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "contains",
@@ -2766,9 +3017,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_formatbytes",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_formatbytes"
     },
     {
       "relation": "contains",
@@ -2777,9 +3028,9 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_lightbox",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_lightbox"
     },
     {
       "relation": "contains",
@@ -2788,9 +3039,9 @@
       "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_masonrycard",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_masonrycard"
     },
     {
       "relation": "calls",
@@ -2800,9 +3051,9 @@
       "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_formatbytes",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_formatbytes"
     },
     {
       "relation": "calls",
@@ -2812,9 +3063,9 @@
       "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "calls",
@@ -2824,9 +3075,9 @@
       "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_masonrycard",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "contains",
@@ -3212,156 +3463,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_contactform"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_experience"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L68",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_portfolio"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L24",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "app_page_projects"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "components_projectrow"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "components_projectrow_project"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "components_projectrow_projectrow"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "sections_hero"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "sections_hero_hero"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "sections_navbar"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_page",
-      "target": "sections_navbar_navbar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectrow",
-      "target": "components_projectrow_project"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectrow",
-      "target": "components_projectrow_projectrow"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "lib/quadtree.ts",
       "source_location": "L6",
       "weight": 1.0,
@@ -3562,28 +3663,6 @@
       "confidence_score": 1.0,
       "source": "sections_hero",
       "target": "sections_hero_hero"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "sections_navbar_navbar"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/navbar.tsx",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_navbar",
-      "target": "sections_navbar_navitems"
     },
     {
       "relation": "contains",
@@ -5433,5 +5512,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "6b844c94a8ab826b0128deec6b4c334b8be08414"
+  "built_at_commit": "7c60a26b31eb4d1980d62bf943ef0297075ec182"
 }
