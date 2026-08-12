@@ -17,6 +17,7 @@ export type Project = {
   image: string;
   demoUrl: string;
   repoUrl: string;
+  presentationUrl?: string;
 };
 
 export function ProjectRow({ project: p, index: i }: { project: Project; index: number }) {

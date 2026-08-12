@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "components/BentoGallery.tsx": {
-    "mtime": 1786477835.7513397,
-    "ast_hash": "62be943cbe1d9584f0d73a51c0f3a374",
+    "mtime": 1786478132.9750173,
+    "ast_hash": "05c21e06652101cfcf9b69c1a6ee12e5",
     "semantic_hash": ""
   },
   "app/artworks/ArtworksLayout.tsx": {
@@ -300,8 +300,8 @@
     "semantic_hash": ""
   },
   "app/artworks/FolderSkeleton.tsx": {
-    "mtime": 1786477837.8443532,
-    "ast_hash": "486626c0551155719f7bb56c9ee03db7",
+    "mtime": 1786478222.7512867,
+    "ast_hash": "10fb5ad2c67df5f89519ca10816e4bca",
     "semantic_hash": ""
   },
   "lib/cloudinary-types.ts": {

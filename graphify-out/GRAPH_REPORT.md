@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-08-12)
 
 ## Corpus Check
-- 50 files · ~71,311 words
+- 50 files · ~70,689 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 243 nodes · 245 edges · 38 communities (24 shown, 14 thin omitted)
+- 242 nodes · 244 edges · 38 communities (24 shown, 14 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4aa41340`
+- Built from commit: `6b844c94`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -119,18 +119,18 @@ Nodes (3): Experience, ExperienceItem, experiences
 
 ### Community 30 - "artworks/page.tsx"
 Cohesion: 0.17
-Nodes (11): Loading(), ArtworksPage(), fetchFolder(), fetchFolderList(), FolderData(), mapResource(), metadata, BASE_ARTWORK_FOLDERS (+3 more)
+Nodes (13): capitalize(), FolderSkeleton(), Loading(), ArtworksPage(), fetchFolder(), fetchFolderList(), FolderData(), mapResource() (+5 more)
 
 ### Community 34 - "BentoGallery.tsx"
-Cohesion: 0.39
-Nodes (6): BentoCard(), BentoGalleryProps, capitalize(), formatBytes(), getBentoClass(), Lightbox()
+Cohesion: 0.53
+Nodes (4): capitalize(), formatBytes(), Lightbox(), MasonryCard()
 
 ### Community 37 - "images/route.ts"
 Cohesion: 0.67
 Nodes (3): checkRateLimit(), POST(), rateMap
 
 ## Knowledge Gaps
-- **103 isolated node(s):** `BentoGalleryProps`, `metadata`, `FolderGroup`, `rateMap`, `Experience` (+98 more)
+- **102 isolated node(s):** `metadata`, `FolderGroup`, `rateMap`, `Experience`, `ContactForm` (+97 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **14 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -143,8 +143,8 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `Community 8`?**
   _High betweenness centrality (0.011) - this node is a cross-community bridge._
-- **What connects `BentoGalleryProps`, `metadata`, `FolderGroup` to the rest of the system?**
-  _103 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `metadata`, `FolderGroup`, `rateMap` to the rest of the system?**
+  _102 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

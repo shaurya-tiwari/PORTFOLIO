@@ -8,8 +8,8 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Github, Linkedin } from "lucide-react"
 
-import { ProjectRow } from "@/components/ProjectRow"
 import type { Project } from "@/components/ProjectRow"
+import { ProjectCard } from "@/components/ProjectCard"
 import { SkillsSection } from "@/sections/skills"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
@@ -22,6 +22,23 @@ const Experience = dynamic(() => import("@/sections/experience").then(mod => mod
 const ContactForm = dynamic(() => import("@/sections/contact-form").then(mod => mod.ContactForm), { ssr: true })
 
 const PROJECTS = [
+  {
+    title: "Detective AI Camera",
+    description: "SentinelAI is a real-time smart surveillance system designed to monitor CCTV / camera feeds and automatically alert security personnel when anomalies occur.",
+    tags: ["Python", "AI", "Computer Vision"],
+    image: "/detective-ai-ss.png",
+    demoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
+    repoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
+    presentationUrl: "https://notebook.google.com/notebook/65c1456f-7f1d-4b82-a7c2-515cd2d4f277/artifact/b2c1c3d7-7504-42f2-8506-0999f7576980?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
+  },
+  {
+    title: "Stickman Race",
+    description: "A real-time 2D online multiplayer game built with Socket.io and React.",
+    tags: ["React.js", "Socket.io", "Node.js"],
+    image: "/project1.webp",
+    demoUrl: "https://online-multiplayer-game-socket-io.onrender.com/",
+    repoUrl: "https://github.com/shaurya-tiwari/ONLINE-MULTIPLAYER-GAME-socket.io-",
+  },
   {
     title: "RideShield — AI-Powered Parametric Income Protection",
     description: "AI-powered parametric insurance platform protecting gig delivery workers' income in real time. Monitors disruption signals, runs fraud/anomaly detection, and auto-generates zero-touch claims with instant payouts.",
@@ -39,22 +56,6 @@ const PROJECTS = [
     repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
   },
   {
-    title: "Gen AI Image App",
-    description: "Offline Image Captioning lightweight app that generates AI descriptions of images locally.",
-    tags: ["FastAPI", "Hugging Face", "Python"],
-    image: "/img1.webp",
-    demoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
-    repoUrl: "https://github.com/shaurya-tiwari/genai-image-app",
-  },
-  {
-    title: "Stickman Race",
-    description: "A real-time 2D online multiplayer game built with Socket.io and React.",
-    tags: ["React.js", "Socket.io", "Node.js"],
-    image: "/project1.webp",
-    demoUrl: "https://online-multiplayer-game-socket-io.onrender.com/",
-    repoUrl: "https://github.com/shaurya-tiwari/ONLINE-MULTIPLAYER-GAME-socket.io-",
-  },
-  {
     title: "YouTube Analytics",
     description: "Fetches and displays YouTube videos based on user searches with deep YouTube API data integration.",
     tags: ["React.js", "Tailwind CSS", "YouTube API"],
@@ -62,7 +63,8 @@ const PROJECTS = [
     demoUrl: "https://you-tube-api-rose.vercel.app/",
     repoUrl: "https://github.com/shaurya-tiwari/YouTube-API",
   },
-]
+];
+
 
 
 export default function Portfolio() {
@@ -91,18 +93,18 @@ export default function Portfolio() {
 
         {/* ── Social Links — Top Right ── */}
         <div className="absolute top-4 md:top-8 right-4 md:right-8 z-50 flex flex-row gap-3 md:gap-4">
-          <Link 
-            href="https://www.linkedin.com/in/shauryatiwari120/" 
-            target="_blank" 
+          <Link
+            href="https://www.linkedin.com/in/shauryatiwari120/"
+            target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
             aria-label="LinkedIn Profile"
           >
             <Linkedin className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
           </Link>
-          <Link 
-            href="https://github.com/shaurya-tiwari" 
-            target="_blank" 
+          <Link
+            href="https://github.com/shaurya-tiwari"
+            target="_blank"
             rel="noopener noreferrer"
             className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
             aria-label="GitHub Profile"
@@ -218,36 +220,44 @@ export default function Portfolio() {
         {/* Projects */}
         <section
           id="projects"
-          className="relative bg-[#111] overflow-hidden"
+          className="relative bg-white overflow-hidden"
           style={{
             paddingTop: "clamp(3rem,6vw,6rem)",
             paddingBottom: "clamp(3rem,6vw,6rem)",
-            boxShadow: "0 -20px 50px rgba(0,0,0,0.22)",
           }}
         >
-          {/* Faint concentric on dark */}
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full">
-            {[160, 320, 480, 640, 800].map((r) => (
-              <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="white" strokeWidth="0.6" style={{ opacity: 0.04 }} />
-            ))}
-          </svg>
-
           <div
             className="relative z-10 w-full"
             style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
           >
-            {/* Centered heading */}
-            <div className="text-center border-b border-white/[0.07]" style={{ paddingBottom: "clamp(1rem, 2.5vw, 2.5rem)", marginBottom: "clamp(1.5rem, 3.5vw, 3.5rem)" }}>
-              <h2 className="font-pastamore leading-none text-white" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
+            {/* Heading — stays at top */}
+            <div className="text-center border-b border-black/[0.07]" style={{ paddingBottom: "clamp(1rem,2.5vw,2.5rem)", marginBottom: "clamp(1.5rem,3.5vw,3.5rem)" }}>
+              <h2 className="font-pastamore leading-none text-black" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
                 Projects<span style={{ color: "#FB9C28" }}>.</span>
               </h2>
             </div>
 
-            {/* Project rows — hover reveals image */}
-            <div className="divide-y divide-white/[0.06]">
-              {PROJECTS.map((p, i) => (
-                <ProjectRow key={p.title} project={p} index={i} />
-              ))}
+            {/* Counter row */}
+            <div className="flex items-center gap-4" style={{ marginBottom: "clamp(1.2rem,2.5vw,2.5rem)" }}>
+              <span className="font-mono text-black/30 uppercase tracking-[0.3em]" style={{ fontSize: "clamp(0.48rem,0.82vw,0.62rem)" }}>Selected Work</span>
+              <div className="flex-1 h-px bg-black/10" />
+              <span className="font-mono text-black/30 uppercase tracking-[0.3em]" style={{ fontSize: "clamp(0.48rem,0.82vw,0.62rem)" }}>{String(PROJECTS.length).padStart(2, "0")} Projects</span>
+            </div>
+          </div>
+
+          {/* ── Bento Grid Container ── */}
+          <div
+            className="w-full"
+            style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
+          >
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 auto-rows-[380px] md:auto-rows-[420px]">
+              {PROJECTS.map((p, i) => {
+                // All items have the exact same logical small size, none are 'big'
+                let spanClass = "col-span-1"; 
+                return (
+                  <ProjectCard key={p.title} project={p} index={i} className={spanClass} />
+                );
+              })}
             </div>
           </div>
         </section>
