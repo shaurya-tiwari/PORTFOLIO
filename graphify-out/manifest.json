@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786556686.4396944,
-    "ast_hash": "4c8898d0f2abb4d635158f34a5ecfd47",
+    "mtime": 1786557341.9356248,
+    "ast_hash": "b063bc2044f3d8c463e9ee8abc6254e4",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -120,8 +120,8 @@
     "semantic_hash": ""
   },
   "sections/experience.tsx": {
-    "mtime": 1786464985.3497257,
-    "ast_hash": "10034e203a11032b0d860583ede4b84d",
+    "mtime": 1786557363.957249,
+    "ast_hash": "39be31e8e5f9f8c11c64288031ea3d5e",
     "semantic_hash": ""
   },
   "sections/hero.tsx": {
@@ -245,8 +245,8 @@
     "semantic_hash": ""
   },
   "sections/skills.tsx": {
-    "mtime": 1785871329.5992327,
-    "ast_hash": "97e562235bfa15e8b6757466a47b1ab2",
+    "mtime": 1786557353.572685,
+    "ast_hash": "fd789ee24bd7c10ec1c45b9e60a164c7",
     "semantic_hash": ""
   },
   "components/shared/section-primitives.tsx": {

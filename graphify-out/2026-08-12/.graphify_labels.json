@@ -35,6 +35,7 @@
   "33": "scroll-progress.tsx",
   "34": "BentoGallery.tsx",
   "35": "webhook/route.ts",
+  "36": "Quadtree",
   "37": "images/route.ts",
   "39": "side-tabs.tsx"
 }

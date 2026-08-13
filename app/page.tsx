@@ -8,8 +8,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Github, Linkedin } from "lucide-react"
 
-import type { Project } from "@/components/ProjectRow"
-import { ProjectCard } from "@/components/ProjectCard"
+import { ProjectsShowcase } from "@/components/ProjectsShowcase"
 import { SkillsSection } from "@/sections/skills"
 import { Hero } from "@/sections/hero"
 import { Navbar } from "@/sections/navbar"
@@ -236,28 +235,11 @@ export default function Portfolio() {
               </h2>
             </div>
 
-            {/* Counter row */}
-            <div className="flex items-center gap-4" style={{ marginBottom: "clamp(1.2rem,2.5vw,2.5rem)" }}>
-              <span className="font-mono text-black/30 uppercase tracking-[0.3em]" style={{ fontSize: "clamp(0.48rem,0.82vw,0.62rem)" }}>Selected Work</span>
-              <div className="flex-1 h-px bg-black/10" />
-              <span className="font-mono text-black/30 uppercase tracking-[0.3em]" style={{ fontSize: "clamp(0.48rem,0.82vw,0.62rem)" }}>{String(PROJECTS.length).padStart(2, "0")} Projects</span>
-            </div>
           </div>
 
-          {/* ── Bento Grid Container ── */}
-          <div
-            className="w-full"
-            style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
-          >
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6 auto-rows-[380px] md:auto-rows-[420px]">
-              {PROJECTS.map((p, i) => {
-                // All items have the exact same logical small size, none are 'big'
-                let spanClass = "col-span-1"; 
-                return (
-                  <ProjectCard key={p.title} project={p} index={i} className={spanClass} />
-                );
-              })}
-            </div>
+          {/* ── Projects Showcase ── */}
+          <div className="w-full">
+            <ProjectsShowcase projects={PROJECTS} defaultIndex={0} />
           </div>
         </section>
 
