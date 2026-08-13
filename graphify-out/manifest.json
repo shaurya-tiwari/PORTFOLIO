@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786557341.9356248,
-    "ast_hash": "b063bc2044f3d8c463e9ee8abc6254e4",
+    "mtime": 1786647136.1242852,
+    "ast_hash": "b69b2e8e92507b5ed0d3053be54a3468",
     "semantic_hash": ""
   },
   "app/robots.ts": {
@@ -24,19 +24,9 @@
     "ast_hash": "d9a4d90b5fc6af62c9cddf7f771f3d59",
     "semantic_hash": "d9a4d90b5fc6af62c9cddf7f771f3d59"
   },
-  "components/shared/SmoothScroll.tsx": {
-    "mtime": 1785870813.9092534,
-    "ast_hash": "4aba80c5a50ac75946166bcc0d18a45a",
-    "semantic_hash": ""
-  },
   "components/shared/cursor.tsx": {
     "mtime": 1785870931.3732963,
     "ast_hash": "b1a076a0a97dd10458db8cd49739a6db",
-    "semantic_hash": ""
-  },
-  "components/shared/parallax.tsx": {
-    "mtime": 1785044102.7322474,
-    "ast_hash": "038fa2f3bbe9acad1e3265ec124afb56",
     "semantic_hash": ""
   },
   "components/shared/preloader.tsx": {
@@ -47,11 +37,6 @@
   "components/shared/scroll-progress.tsx": {
     "mtime": 1785870918.8263593,
     "ast_hash": "a54761455a2f8517b659952aadab255e",
-    "semantic_hash": ""
-  },
-  "components/shared/vertical-label.tsx": {
-    "mtime": 1785680980.1043162,
-    "ast_hash": "391f72c78fa76cae67a833e223d62d5b",
     "semantic_hash": ""
   },
   "components/ui/button.tsx": {
@@ -68,16 +53,6 @@
     "mtime": 1780673986.212951,
     "ast_hash": "3b6527a5431221878f188e3eeca0e5be",
     "semantic_hash": "3b6527a5431221878f188e3eeca0e5be"
-  },
-  "components/ui/red-banner-heading.tsx": {
-    "mtime": 1785528121.0990787,
-    "ast_hash": "474366d10fb423926c10a2099df74c3d",
-    "semantic_hash": ""
-  },
-  "components/ui/skill-badge.tsx": {
-    "mtime": 1780673986.2131977,
-    "ast_hash": "fb2db7da4307c62ac7c273c5afaf500a",
-    "semantic_hash": "fb2db7da4307c62ac7c273c5afaf500a"
   },
   "components/ui/textarea.tsx": {
     "mtime": 1780673986.213275,
@@ -133,16 +108,6 @@
     "mtime": 1786556572.7472177,
     "ast_hash": "c8cf452e237281b4c568619ee81014c6",
     "semantic_hash": ""
-  },
-  "sections/projects.tsx": {
-    "mtime": 1780673986.2320287,
-    "ast_hash": "7ac101991f30001768b55e29bbeeea2b",
-    "semantic_hash": "7ac101991f30001768b55e29bbeeea2b"
-  },
-  "sections/wings.tsx": {
-    "mtime": 1784274767.0779521,
-    "ast_hash": "547ff7311e9b1e146bdad9d729f5f789",
-    "semantic_hash": "547ff7311e9b1e146bdad9d729f5f789"
   },
   "tailwind.config.ts": {
     "mtime": 1784275018.4084702,
@@ -239,11 +204,6 @@
     "ast_hash": "bf98a1931dc3c5a3c88dc47ca5e68786",
     "semantic_hash": ""
   },
-  "components/ui/animated-stack.tsx": {
-    "mtime": 1785441484.7137413,
-    "ast_hash": "93c22e1d3efd9407866b0385d901c537",
-    "semantic_hash": ""
-  },
   "sections/skills.tsx": {
     "mtime": 1786557353.572685,
     "ast_hash": "fd789ee24bd7c10ec1c45b9e60a164c7",
@@ -272,11 +232,6 @@
   "app/api/cloudinary/webhook/route.ts": {
     "mtime": 1786374342.7099545,
     "ast_hash": "a3fab140b4123d3478a1a3f02c407506",
-    "semantic_hash": ""
-  },
-  "components/BentoGallery.tsx": {
-    "mtime": 1786478132.9750173,
-    "ast_hash": "05c21e06652101cfcf9b69c1a6ee12e5",
     "semantic_hash": ""
   },
   "app/artworks/ArtworksLayout.tsx": {
@@ -309,24 +264,19 @@
     "ast_hash": "d3f75c2f510801b4a38c6c5319d9a5a8",
     "semantic_hash": ""
   },
-  "components/ProjectRow.tsx": {
-    "mtime": 1786556324.291749,
-    "ast_hash": "327109596e2f2e09e399e4b982b3f607",
-    "semantic_hash": ""
-  },
   "lib/quadtree.ts": {
     "mtime": 1786464874.8315682,
     "ast_hash": "7264f39c397296b3b338daf851254834",
     "semantic_hash": ""
   },
-  "components/ProjectCard.tsx": {
-    "mtime": 1786556391.0929425,
-    "ast_hash": "8756948d1bcdf3c29b0d50c72c0679ea",
-    "semantic_hash": ""
-  },
   "public/detective-ai-ss.png": {
     "mtime": 1786553391.5352986,
     "ast_hash": "00e72d600ae39889b5c79985b01c181f",
+    "semantic_hash": ""
+  },
+  "components/ProjectsShowcase.tsx": {
+    "mtime": 1786648891.8546925,
+    "ast_hash": "b240b6bff785eb7bfd4c8741501d7156",
     "semantic_hash": ""
   }
 }
