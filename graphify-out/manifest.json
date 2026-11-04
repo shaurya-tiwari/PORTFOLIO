@@ -1,7 +1,7 @@
 {
   "app/layout.tsx": {
-    "mtime": 1786266016.7278934,
-    "ast_hash": "7134e79874b2c24f05a42cb9b9557835",
+    "mtime": 1793784729.43178,
+    "ast_hash": "95bed6267225edfef37e6a1730ff5da8",
     "semantic_hash": ""
   },
   "app/page.tsx": {
@@ -15,9 +15,9 @@
     "semantic_hash": "f65976f0be2603a8305b99addbfeea35"
   },
   "app/sitemap.ts": {
-    "mtime": 1784273904.9273765,
-    "ast_hash": "f45678f5aa3d0f3bde061cbc6425fee8",
-    "semantic_hash": "f45678f5aa3d0f3bde061cbc6425fee8"
+    "mtime": 1793783488.9696274,
+    "ast_hash": "f0677dc6329c12cc85a383d8527ee4c2",
+    "semantic_hash": ""
   },
   "components.json": {
     "mtime": 1780673986.2119281,
@@ -282,6 +282,16 @@
   "components/BentoGallery.tsx": {
     "mtime": 1786649345.2173524,
     "ast_hash": "05c21e06652101cfcf9b69c1a6ee12e5",
+    "semantic_hash": ""
+  },
+  "public/og-image.jpg": {
+    "mtime": 1793785115.2024453,
+    "ast_hash": "2903f36fff2c9f56384f57f3a038a12c",
+    "semantic_hash": ""
+  },
+  "public/og-image.webp": {
+    "mtime": 1793784445.6243258,
+    "ast_hash": "60d9de2da3f1022b76b5be8acdb335f3",
     "semantic_hash": ""
   }
 }

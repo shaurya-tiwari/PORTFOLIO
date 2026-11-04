@@ -1,7 +1,7 @@
-# Graph Report - PORTFOLIO  (2026-08-14)
+# Graph Report - PORTFOLIO  (2026-11-04)
 
 ## Corpus Check
-- 42 files · ~160,312 words
+- 42 files · ~164,279 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `45f4bbc6`
+- Built from commit: `ef24def4`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -130,7 +130,7 @@ Cohesion: 0.67
 Nodes (3): checkRateLimit(), POST(), rateMap
 
 ## Knowledge Gaps
-- **97 isolated node(s):** `Experience`, `ContactForm`, `PROJECTS`, `ShowcaseProject`, `ProjectsShowcaseProps` (+92 more)
+- **97 isolated node(s):** `plusJakarta`, `metadata`, `personSchema`, `websiteSchema`, `Experience` (+92 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -143,7 +143,7 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `navbar.tsx`?**
   _High betweenness centrality (0.013) - this node is a cross-community bridge._
-- **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
+- **What connects `plusJakarta`, `metadata`, `personSchema` to the rest of the system?**
   _97 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.08695652173913043 - nodes in this community are weakly interconnected._
