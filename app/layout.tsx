@@ -34,8 +34,6 @@ export const metadata: Metadata = {
     'Shaurya Tiwari full stack developer',
     'Shaurya Tiwari GL Bajaj',
     'Shaurya Tiwari Noida',
-    'Shaurya RAG deep learning engineer',
-    'Shaurya Tiwari Gen AI',
     'Shaurya Tiwari DevOps',
   ],
 
