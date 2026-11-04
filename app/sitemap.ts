@@ -7,7 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       // Only the root URL — Google ignores #hash fragment URLs (they are treated as the same page)
       url: BASE_URL,
-      lastModified: new Date(),
+      // Fixed date — prevents unnecessary re-crawl churn on every build.
+      // Update this manually when you make real content changes.
+      lastModified: '2026-11-04',
       changeFrequency: 'monthly',
       priority: 1,
     },

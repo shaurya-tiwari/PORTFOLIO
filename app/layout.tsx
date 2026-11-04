@@ -17,12 +17,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: 'Shaurya Tiwari — Software Engineer × AI/ML Engineer | Full-Stack & Gen AI, Noida',
+    // 55 chars — under Google's ~60 char limit
+    default: 'Shaurya Tiwari — Software & AI/ML Engineer, Noida',
     template: '%s | Shaurya Tiwari',
   },
 
+  // 150 chars — under Google's ~155 char limit
   description:
-    'Portfolio of Shaurya Tiwari — Software Engineer, AI/ML Engineer, and Full-Stack Developer from Noida, India. Building RAG systems, deep learning models, and production-grade applications with React, Next.js, Python, and DevOps.',
+    'Portfolio of Shaurya Tiwari — Software Engineer & AI/ML Developer from Noida. Building RAG systems, deep learning models & full-stack apps with Next.js.',
 
   keywords: [
     'Shaurya Tiwari',
@@ -58,14 +60,14 @@ export const metadata: Metadata = {
 
   // ✅ Open Graph — how it looks when shared on LinkedIn / WhatsApp / FB
   openGraph: {
-    title: 'Shaurya Tiwari — Software Engineer × AI/ML Engineer | Full-Stack & Gen AI, Noida',
+    title: 'Shaurya Tiwari — Software & AI/ML Engineer',
     description:
-      'Portfolio of Shaurya Tiwari — Software Engineer, AI/ML Engineer, and Full-Stack Developer from Noida, India. Building RAG systems, deep learning models, and production apps.',
+      'Software Engineer & AI/ML Developer from Noida. RAG systems, deep learning models & production-grade full-stack apps.',
     url: BASE_URL,
     siteName: 'Shaurya Tiwari Portfolio',
     images: [
       {
-        url: '/thumbnail.webp',
+        url: '/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'Shaurya Tiwari Portfolio Preview',
@@ -78,14 +80,17 @@ export const metadata: Metadata = {
   // ✅ Twitter / X Card — how it looks when shared on X/Twitter
   twitter: {
     card: 'summary_large_image',
-    title: 'Shaurya Tiwari — Software Engineer × AI/ML Engineer | Full-Stack & Gen AI, Noida',
+    title: 'Shaurya Tiwari — Software & AI/ML Engineer',
     description:
-      'Portfolio of Shaurya Tiwari — Software Engineer, AI/ML Engineer, and Full-Stack Developer from Noida, India.',
+      'Software Engineer & AI/ML Developer from Noida. RAG systems, deep learning models & production-grade full-stack apps.',
     creator: '@Shauryatiwari77',
-    images: ['/thumbnail.webp'],
+    images: ['/og-image.jpg'],
   },
 
-  // ✅ Canonical URL — prevents duplicate content issues
+  // ✅ Canonical URL — single-page site so homepage canonical is correct here.
+  // ⚠️ If you add more pages (e.g. /blog, /projects/xyz), move canonical
+  // out of layout.tsx and set it per-page, otherwise all pages will claim
+  // to be the homepage and Google will ignore them.
   alternates: {
     canonical: BASE_URL,
   },

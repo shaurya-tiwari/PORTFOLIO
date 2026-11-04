@@ -5,7 +5,7 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1786647136.1242852,
+    "mtime": 1786649235.1184657,
     "ast_hash": "b69b2e8e92507b5ed0d3053be54a3468",
     "semantic_hash": ""
   },
@@ -90,8 +90,8 @@
     "semantic_hash": "5a6fd53fdcf2be529e9cc0b718fde352"
   },
   "sections/contact-form.tsx": {
-    "mtime": 1786464983.2966793,
-    "ast_hash": "a76b15354a169aec7ea65d6a63d7ac2c",
+    "mtime": 1786649128.5596776,
+    "ast_hash": "ae69c0ee6537c2ce8a1274e58c4f662a",
     "semantic_hash": ""
   },
   "sections/experience.tsx": {
@@ -277,6 +277,11 @@
   "components/ProjectsShowcase.tsx": {
     "mtime": 1786648891.8546925,
     "ast_hash": "b240b6bff785eb7bfd4c8741501d7156",
+    "semantic_hash": ""
+  },
+  "components/BentoGallery.tsx": {
+    "mtime": 1786649345.2173524,
+    "ast_hash": "05c21e06652101cfcf9b69c1a6ee12e5",
     "semantic_hash": ""
   }
 }

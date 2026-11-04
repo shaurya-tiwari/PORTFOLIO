@@ -1,16 +1,16 @@
 # Graph Report - PORTFOLIO  (2026-08-14)
 
 ## Corpus Check
-- 41 files · ~159,095 words
+- 42 files · ~160,312 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 213 nodes · 212 edges · 32 communities (23 shown, 9 thin omitted)
+- 219 nodes · 220 edges · 33 communities (24 shown, 9 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6e4819ba`
+- Built from commit: `45f4bbc6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,6 +27,7 @@
 - Community 9
 - navbar.tsx
 - experience.tsx
+- BentoGallery.tsx
 - preloader-wrapper.tsx
 - highlighter.tsx
 - scroll-progress.tsx
@@ -66,7 +67,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (32 total, 9 thin omitted)
+## Communities (33 total, 9 thin omitted)
 
 ### Community 0 - "dependencies"
 Cohesion: 0.09
@@ -104,6 +105,10 @@ Nodes (8): name, private, scripts, build, dev, lint, start, version
 Cohesion: 0.22
 Nodes (8): .next/dev/types/**/*.ts, next-env.d.ts, .next/types/**/*.ts, node_modules, **/*.ts, **/*.tsx, exclude, include
 
+### Community 13 - "BentoGallery.tsx"
+Cohesion: 0.53
+Nodes (4): capitalize(), formatBytes(), Lightbox(), MasonryCard()
+
 ### Community 22 - "scroll-progress.tsx"
 Cohesion: 0.50
 Nodes (3): Experience, ExperienceItem, experiences
@@ -133,11 +138,11 @@ Nodes (3): checkRateLimit(), POST(), rateMap
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `dependencies` connect `dependencies` to `Community 7`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `Community 7`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Why does `compilerOptions` connect `compilerOptions` to `navbar.tsx`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `Experience`, `ContactForm`, `PROJECTS` to the rest of the system?**
   _97 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `dependencies` be split into smaller, more focused modules?**

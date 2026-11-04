@@ -18,7 +18,7 @@
       "label": "Experience",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L21",
+      "source_location": "L20",
       "_origin": "ast",
       "id": "app_page_experience",
       "community": 31,
@@ -29,7 +29,7 @@
       "label": "ContactForm",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L22",
+      "source_location": "L21",
       "_origin": "ast",
       "id": "app_page_contactform",
       "community": 31,
@@ -40,7 +40,7 @@
       "label": "PROJECTS",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L24",
+      "source_location": "L23",
       "_origin": "ast",
       "id": "app_page_projects",
       "community": 31,
@@ -51,7 +51,7 @@
       "label": "Portfolio()",
       "file_type": "code",
       "source_file": "app/page.tsx",
-      "source_location": "L70",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "app_page_portfolio",
       "community": 31,
@@ -59,15 +59,59 @@
       "norm_label": "portfolio()"
     },
     {
+      "label": "ProjectsShowcase.tsx",
+      "file_type": "code",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "components_projectsshowcase",
+      "community": 31,
+      "community_name": "skills.tsx",
+      "norm_label": "projectsshowcase.tsx"
+    },
+    {
+      "label": "ShowcaseProject",
+      "file_type": "code",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L9",
+      "_origin": "ast",
+      "id": "components_projectsshowcase_showcaseproject",
+      "community": 31,
+      "community_name": "skills.tsx",
+      "norm_label": "showcaseproject"
+    },
+    {
+      "label": "ProjectsShowcaseProps",
+      "file_type": "code",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L19",
+      "_origin": "ast",
+      "id": "components_projectsshowcase_projectsshowcaseprops",
+      "community": 31,
+      "community_name": "skills.tsx",
+      "norm_label": "projectsshowcaseprops"
+    },
+    {
+      "label": "ProjectsShowcase()",
+      "file_type": "code",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L24",
+      "_origin": "ast",
+      "id": "components_projectsshowcase_projectsshowcase",
+      "community": 31,
+      "community_name": "skills.tsx",
+      "norm_label": "projectsshowcase()"
+    },
+    {
       "label": "experience.tsx",
       "file_type": "code",
       "source_file": "sections/experience.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_experience",
       "community": 22,
       "community_name": "scroll-progress.tsx",
-      "norm_label": "experience.tsx"
+      "norm_label": "experience.tsx",
+      "id": "sections_experience"
     },
     {
       "label": "experiences",
@@ -75,10 +119,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L8",
       "_origin": "ast",
-      "id": "sections_experience_experiences",
       "community": 22,
       "community_name": "scroll-progress.tsx",
-      "norm_label": "experiences"
+      "norm_label": "experiences",
+      "id": "sections_experience_experiences"
     },
     {
       "label": "ExperienceItem",
@@ -86,10 +130,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L54",
       "_origin": "ast",
-      "id": "sections_experience_experienceitem",
       "community": 22,
       "community_name": "scroll-progress.tsx",
-      "norm_label": "experienceitem"
+      "norm_label": "experienceitem",
+      "id": "sections_experience_experienceitem"
     },
     {
       "label": "Experience",
@@ -97,10 +141,10 @@
       "source_file": "sections/experience.tsx",
       "source_location": "L102",
       "_origin": "ast",
-      "id": "sections_experience_experience",
       "community": 22,
       "community_name": "scroll-progress.tsx",
-      "norm_label": "experience"
+      "norm_label": "experience",
+      "id": "sections_experience_experience"
     },
     {
       "label": "skills.tsx",
@@ -108,10 +152,10 @@
       "source_file": "sections/skills.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_skills",
-      "community": 31,
-      "community_name": "skills.tsx",
-      "norm_label": "skills.tsx"
+      "community": 12,
+      "community_name": "experience.tsx",
+      "norm_label": "skills.tsx",
+      "id": "sections_skills"
     },
     {
       "label": "DOMAINS",
@@ -119,10 +163,10 @@
       "source_file": "sections/skills.tsx",
       "source_location": "L7",
       "_origin": "ast",
-      "id": "sections_skills_domains",
-      "community": 31,
-      "community_name": "skills.tsx",
-      "norm_label": "domains"
+      "community": 12,
+      "community_name": "experience.tsx",
+      "norm_label": "domains",
+      "id": "sections_skills_domains"
     },
     {
       "label": "SkillsSection()",
@@ -130,76 +174,10 @@
       "source_file": "sections/skills.tsx",
       "source_location": "L16",
       "_origin": "ast",
-      "id": "sections_skills_skillssection",
-      "community": 31,
-      "community_name": "skills.tsx",
-      "norm_label": "skillssection()"
-    },
-    {
-      "label": "ProjectCard.tsx",
-      "file_type": "code",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectcard.tsx",
-      "id": "components_projectcard"
-    },
-    {
-      "label": "ProjectCardProps",
-      "file_type": "code",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L9",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectcardprops",
-      "id": "components_projectcard_projectcardprops"
-    },
-    {
-      "label": "ProjectCard()",
-      "file_type": "code",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L15",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectcard()",
-      "id": "components_projectcard_projectcard"
-    },
-    {
-      "label": "ProjectRow.tsx",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectrow.tsx",
-      "id": "components_projectrow"
-    },
-    {
-      "label": "Project",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L13",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "project",
-      "id": "components_projectrow_project"
-    },
-    {
-      "label": "ProjectRow()",
-      "file_type": "code",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L23",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "parallax.tsx",
-      "norm_label": "projectrow()",
-      "id": "components_projectrow_projectrow"
+      "community": 12,
+      "community_name": "experience.tsx",
+      "norm_label": "skillssection()",
+      "id": "sections_skills_skillssection"
     },
     {
       "label": "navbar.tsx",
@@ -266,72 +244,6 @@
       "community_name": "artworks/page.tsx",
       "norm_label": "folderskeleton()",
       "id": "app_artworks_folderskeleton_folderskeleton"
-    },
-    {
-      "label": "BentoGallery.tsx",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery.tsx",
-      "id": "components_bentogallery"
-    },
-    {
-      "label": "formatBytes()",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L11",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "formatbytes()",
-      "id": "components_bentogallery_formatbytes"
-    },
-    {
-      "label": "capitalize()",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L17",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "capitalize()",
-      "id": "components_bentogallery_capitalize"
-    },
-    {
-      "label": "Lightbox()",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L24",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "lightbox()",
-      "id": "components_bentogallery_lightbox"
-    },
-    {
-      "label": "MasonryCard()",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L107",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "masonrycard()",
-      "id": "components_bentogallery_masonrycard"
-    },
-    {
-      "label": "BentoGallery()",
-      "file_type": "code",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L157",
-      "_origin": "ast",
-      "community": 34,
-      "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery()",
-      "id": "components_bentogallery_bentogallery"
     },
     {
       "label": "ArtworksLayout.tsx",
@@ -1467,28 +1379,6 @@
       "id": "app_layout_rootlayout"
     },
     {
-      "label": "SmoothScroll.tsx",
-      "file_type": "code",
-      "source_file": "components/shared/SmoothScroll.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "SmoothScroll.tsx",
-      "norm_label": "smoothscroll.tsx",
-      "id": "components_shared_smoothscroll"
-    },
-    {
-      "label": "SmoothScroll()",
-      "file_type": "code",
-      "source_file": "components/shared/SmoothScroll.tsx",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "SmoothScroll.tsx",
-      "norm_label": "smoothscroll()",
-      "id": "components_shared_smoothscroll_smoothscroll"
-    },
-    {
       "label": "cursor.tsx",
       "file_type": "code",
       "source_file": "components/shared/cursor.tsx",
@@ -1599,116 +1489,6 @@
       "id": "components_shared_section_primitives_sectionmark"
     },
     {
-      "label": "vertical-label.tsx",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "experience.tsx",
-      "norm_label": "vertical-label.tsx",
-      "id": "components_shared_vertical_label"
-    },
-    {
-      "label": "VerticalLabelProps",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "experience.tsx",
-      "norm_label": "verticallabelprops",
-      "id": "components_shared_vertical_label_verticallabelprops"
-    },
-    {
-      "label": "VerticalLabel()",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L9",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "experience.tsx",
-      "norm_label": "verticallabel()",
-      "id": "components_shared_vertical_label_verticallabel"
-    },
-    {
-      "label": "DotGrid()",
-      "file_type": "code",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L31",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "experience.tsx",
-      "norm_label": "dotgrid()",
-      "id": "components_shared_vertical_label_dotgrid"
-    },
-    {
-      "label": "animated-stack.tsx",
-      "file_type": "code",
-      "source_file": "components/ui/animated-stack.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 28,
-      "community_name": "animated-stack.tsx",
-      "norm_label": "animated-stack.tsx",
-      "id": "components_ui_animated_stack"
-    },
-    {
-      "label": "STACK_DATA",
-      "file_type": "code",
-      "source_file": "components/ui/animated-stack.tsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "community": 28,
-      "community_name": "animated-stack.tsx",
-      "norm_label": "stack_data",
-      "id": "components_ui_animated_stack_stack_data"
-    },
-    {
-      "label": "AnimatedStack()",
-      "file_type": "code",
-      "source_file": "components/ui/animated-stack.tsx",
-      "source_location": "L51",
-      "_origin": "ast",
-      "community": 28,
-      "community_name": "animated-stack.tsx",
-      "norm_label": "animatedstack()",
-      "id": "components_ui_animated_stack_animatedstack"
-    },
-    {
-      "label": "red-banner-heading.tsx",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "navbar.tsx",
-      "norm_label": "red-banner-heading.tsx",
-      "id": "components_ui_red_banner_heading"
-    },
-    {
-      "label": "RedBannerHeadingProps",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "navbar.tsx",
-      "norm_label": "redbannerheadingprops",
-      "id": "components_ui_red_banner_heading_redbannerheadingprops"
-    },
-    {
-      "label": "RedBannerHeading()",
-      "file_type": "code",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L12",
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "navbar.tsx",
-      "norm_label": "redbannerheading()",
-      "id": "components_ui_red_banner_heading_redbannerheading"
-    },
-    {
       "label": "name-svg.tsx",
       "file_type": "code",
       "source_file": "components/ui/name-svg.tsx",
@@ -1729,39 +1509,6 @@
       "community_name": "name-svg.tsx",
       "norm_label": "namesvg()",
       "id": "components_ui_name_svg_namesvg"
-    },
-    {
-      "label": "parallax.tsx",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 27,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallax.tsx",
-      "id": "components_shared_parallax"
-    },
-    {
-      "label": "ParallaxProps",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L6",
-      "_origin": "ast",
-      "community": 27,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallaxprops",
-      "id": "components_shared_parallax_parallaxprops"
-    },
-    {
-      "label": "Parallax()",
-      "file_type": "code",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L13",
-      "_origin": "ast",
-      "community": 27,
-      "community_name": "parallax.tsx",
-      "norm_label": "parallax()",
-      "id": "components_shared_parallax_parallax"
     },
     {
       "label": "robots.ts",
@@ -2127,39 +1874,6 @@
       "id": "components_ui_input_input"
     },
     {
-      "label": "skill-badge.tsx",
-      "file_type": "code",
-      "source_file": "components/ui/skill-badge.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 18,
-      "norm_label": "skill-badge.tsx",
-      "community_name": "skill-badge.tsx",
-      "id": "components_ui_skill_badge"
-    },
-    {
-      "label": "SkillBadgeProps",
-      "file_type": "code",
-      "source_file": "components/ui/skill-badge.tsx",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 18,
-      "norm_label": "skillbadgeprops",
-      "community_name": "skill-badge.tsx",
-      "id": "components_ui_skill_badge_skillbadgeprops"
-    },
-    {
-      "label": "SkillBadge()",
-      "file_type": "code",
-      "source_file": "components/ui/skill-badge.tsx",
-      "source_location": "L10",
-      "_origin": "ast",
-      "community": 18,
-      "norm_label": "skillbadge()",
-      "community_name": "skill-badge.tsx",
-      "id": "components_ui_skill_badge_skillbadge"
-    },
-    {
       "label": "textarea.tsx",
       "file_type": "code",
       "source_file": "components/ui/textarea.tsx",
@@ -2281,72 +1995,6 @@
       "id": "scripts_lib_utils_cn"
     },
     {
-      "label": "projects.tsx",
-      "file_type": "code",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 13,
-      "norm_label": "projects.tsx",
-      "community_name": "projects.tsx",
-      "id": "sections_projects"
-    },
-    {
-      "label": "Project",
-      "file_type": "code",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L22",
-      "_origin": "ast",
-      "community": 13,
-      "norm_label": "project",
-      "community_name": "projects.tsx",
-      "id": "sections_projects_project"
-    },
-    {
-      "label": "ProjectsProps",
-      "file_type": "code",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L31",
-      "_origin": "ast",
-      "community": 13,
-      "norm_label": "projectsprops",
-      "community_name": "projects.tsx",
-      "id": "sections_projects_projectsprops"
-    },
-    {
-      "label": "Projects()",
-      "file_type": "code",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L35",
-      "_origin": "ast",
-      "community": 13,
-      "norm_label": "projects()",
-      "community_name": "projects.tsx",
-      "id": "sections_projects_projects"
-    },
-    {
-      "label": "wings.tsx",
-      "file_type": "code",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 6,
-      "norm_label": "wings.tsx",
-      "community_name": "loading-context.tsx",
-      "id": "sections_wings"
-    },
-    {
-      "label": "Wings()",
-      "file_type": "code",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L8",
-      "_origin": "ast",
-      "community": 6,
-      "norm_label": "wings()",
-      "community_name": "loading-context.tsx",
-      "id": "sections_wings_wings"
-    },
-    {
       "label": "tailwind.config.ts",
       "file_type": "code",
       "source_file": "tailwind.config.ts",
@@ -2363,9 +2011,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L1",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "tsconfig.json",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "tsconfig"
     },
     {
@@ -2583,9 +2231,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "include",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "tsconfig_include"
     },
     {
@@ -2594,9 +2242,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "next-env.d.ts",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_next_env_d_ts"
     },
     {
@@ -2605,9 +2253,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "**/*.ts",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_ts"
     },
     {
@@ -2616,9 +2264,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "**/*.tsx",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_tsx"
     },
     {
@@ -2627,9 +2275,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": ".next/types/**/*.ts",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_next_types_ts"
     },
     {
@@ -2638,9 +2286,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L31",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": ".next/dev/types/**/*.ts",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_next_dev_types_ts"
     },
     {
@@ -2649,9 +2297,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L38",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "exclude",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "tsconfig_exclude"
     },
     {
@@ -2660,9 +2308,9 @@
       "source_file": "tsconfig.json",
       "source_location": "L38",
       "_origin": "ast",
-      "community": 2,
+      "community": 10,
       "norm_label": "node_modules",
-      "community_name": "compilerOptions",
+      "community_name": "navbar.tsx",
       "id": "ref_node_modules"
     },
     {
@@ -2704,7 +2352,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L22",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
@@ -2715,7 +2363,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L21",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
@@ -2726,7 +2374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L70",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
@@ -2737,7 +2385,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L24",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
@@ -2749,11 +2397,11 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L13",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
-      "target": "sections_skills",
+      "target": "components_projectsshowcase",
       "confidence_score": 1.0
     },
     {
@@ -2761,11 +2409,44 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/page.tsx",
-      "source_location": "L13",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_page",
-      "target": "sections_skills_skillssection",
+      "target": "components_projectsshowcase_projectsshowcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectsshowcase",
+      "target": "components_projectsshowcase_projectsshowcase",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectsshowcase",
+      "target": "components_projectsshowcase_projectsshowcaseprops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ProjectsShowcase.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "components_projectsshowcase",
+      "target": "components_projectsshowcase_showcaseproject",
       "confidence_score": 1.0
     },
     {
@@ -2775,9 +2456,9 @@
       "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experience",
-      "confidence_score": 1.0
+      "target": "sections_experience_experience"
     },
     {
       "relation": "contains",
@@ -2786,9 +2467,9 @@
       "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experienceitem",
-      "confidence_score": 1.0
+      "target": "sections_experience_experienceitem"
     },
     {
       "relation": "contains",
@@ -2797,9 +2478,9 @@
       "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_experience",
-      "target": "sections_experience_experiences",
-      "confidence_score": 1.0
+      "target": "sections_experience_experiences"
     },
     {
       "relation": "contains",
@@ -2808,9 +2489,9 @@
       "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_skills",
-      "target": "sections_skills_domains",
-      "confidence_score": 1.0
+      "target": "sections_skills_domains"
     },
     {
       "relation": "contains",
@@ -2819,89 +2500,9 @@
       "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_skills",
-      "target": "sections_skills_skillssection",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectcard",
-      "target": "components_projectcard_projectcard"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectcard",
-      "target": "components_projectcard_projectcardprops"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectcard",
-      "target": "components_projectrow"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectcard",
-      "target": "components_projectrow_project"
-    },
-    {
-      "relation": "references",
-      "context": "field",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectCard.tsx",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectcard_projectcardprops",
-      "target": "components_projectrow_project"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectrow",
-      "target": "components_projectrow_project"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ProjectRow.tsx",
-      "source_location": "L23",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_projectrow",
-      "target": "components_projectrow_projectrow"
+      "target": "sections_skills_skillssection"
     },
     {
       "relation": "contains",
@@ -2982,109 +2583,6 @@
       "confidence_score": 1.0,
       "source": "app_artworks_folderskeleton_folderskeleton",
       "target": "app_artworks_folderskeleton_capitalize"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/artworks/FolderGallery.tsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_artworks_foldergallery",
-      "target": "components_bentogallery"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L157",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery",
-      "target": "components_bentogallery_bentogallery"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery",
-      "target": "components_bentogallery_capitalize"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L11",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery",
-      "target": "components_bentogallery_formatbytes"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L24",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery",
-      "target": "components_bentogallery_lightbox"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L107",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery",
-      "target": "components_bentogallery_masonrycard"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L94",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_formatbytes"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L92",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_capitalize"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "components/BentoGallery.tsx",
-      "source_location": "L141",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_bentogallery_masonrycard",
-      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "contains",
@@ -4377,17 +3875,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components/shared/SmoothScroll.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_smoothscroll",
-      "target": "components_shared_smoothscroll_smoothscroll"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/shared/cursor.tsx",
       "source_location": "L6",
       "weight": 1.0,
@@ -4454,83 +3941,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L31",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_vertical_label",
-      "target": "components_shared_vertical_label_dotgrid"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L9",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_vertical_label",
-      "target": "components_shared_vertical_label_verticallabel"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/shared/vertical-label.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_vertical_label",
-      "target": "components_shared_vertical_label_verticallabelprops"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/animated-stack.tsx",
-      "source_location": "L51",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_animated_stack",
-      "target": "components_ui_animated_stack_animatedstack"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/animated-stack.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_animated_stack",
-      "target": "components_ui_animated_stack_stack_data"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L12",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "components_ui_red_banner_heading_redbannerheading"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/red-banner-heading.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_red_banner_heading",
-      "target": "components_ui_red_banner_heading_redbannerheadingprops"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/ui/name-svg.tsx",
       "source_location": "L9",
       "weight": 1.0,
@@ -4538,28 +3948,6 @@
       "confidence_score": 1.0,
       "source": "components_ui_name_svg",
       "target": "components_ui_name_svg_namesvg"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_parallax",
-      "target": "components_shared_parallax_parallax"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/shared/parallax.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_shared_parallax",
-      "target": "components_shared_parallax_parallaxprops"
     },
     {
       "relation": "contains",
@@ -4934,28 +4322,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "components/ui/skill-badge.tsx",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_skill_badge",
-      "target": "components_ui_skill_badge_skillbadge"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/ui/skill-badge.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "components_ui_skill_badge",
-      "target": "components_ui_skill_badge_skillbadgeprops"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/ui/textarea.tsx",
       "source_location": "L5",
       "weight": 1.0,
@@ -5044,42 +4410,6 @@
       "target": "scripts_hooks_loading_context_useloading"
     },
     {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_wings",
-      "target": "scripts_hooks_loading_context"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_wings",
-      "target": "scripts_hooks_loading_context_useloading"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L10",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_wings_wings",
-      "target": "scripts_hooks_loading_context_useloading"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "scripts/lib/utils.ts",
@@ -5089,50 +4419,6 @@
       "confidence_score": 1.0,
       "source": "scripts_lib_utils",
       "target": "scripts_lib_utils_cn"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_projects",
-      "target": "sections_projects_project"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L35",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_projects",
-      "target": "sections_projects_projects"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/projects.tsx",
-      "source_location": "L31",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_projects",
-      "target": "sections_projects_projectsprops"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "sections/wings.tsx",
-      "source_location": "L8",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "sections_wings",
-      "target": "sections_wings_wings"
     },
     {
       "relation": "contains",
@@ -5464,5 +4750,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "158d762bd89d5f92b76899a916359d5202ae295a"
+  "built_at_commit": "6e4819bac3ad4f46662dd8ccfc0bffb42af45f21"
 }
