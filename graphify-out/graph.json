@@ -40,7 +40,7 @@
       "label": "personSchema",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L106",
+      "source_location": "L104",
       "_origin": "ast",
       "id": "app_layout_personschema",
       "community": 5,
@@ -51,7 +51,7 @@
       "label": "websiteSchema",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L153",
+      "source_location": "L151",
       "_origin": "ast",
       "id": "app_layout_websiteschema",
       "community": 5,
@@ -62,7 +62,7 @@
       "label": "RootLayout()",
       "file_type": "code",
       "source_file": "app/layout.tsx",
-      "source_location": "L165",
+      "source_location": "L163",
       "_origin": "ast",
       "id": "app_layout_rootlayout",
       "community": 5,
@@ -75,10 +75,10 @@
       "source_file": "app/sitemap.ts",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "app_sitemap",
       "community": 20,
       "community_name": "sitemap.ts",
-      "norm_label": "sitemap.ts"
+      "norm_label": "sitemap.ts",
+      "id": "app_sitemap"
     },
     {
       "label": "sitemap()",
@@ -86,10 +86,10 @@
       "source_file": "app/sitemap.ts",
       "source_location": "L5",
       "_origin": "ast",
-      "id": "app_sitemap_sitemap",
       "community": 20,
       "community_name": "sitemap.ts",
-      "norm_label": "sitemap()"
+      "norm_label": "sitemap()",
+      "id": "app_sitemap_sitemap"
     },
     {
       "label": "BentoGallery.tsx",
@@ -2429,7 +2429,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/layout.tsx",
-      "source_location": "L106",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_layout",
@@ -2451,7 +2451,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/layout.tsx",
-      "source_location": "L165",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_layout",
@@ -2462,7 +2462,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/layout.tsx",
-      "source_location": "L153",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_layout",
@@ -2476,9 +2476,9 @@
       "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "app_sitemap",
-      "target": "app_sitemap_sitemap",
-      "confidence_score": 1.0
+      "target": "app_sitemap_sitemap"
     },
     {
       "relation": "contains",
@@ -4907,5 +4907,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "ef24def4f8a4545a2e76cce983da9bfe9ae04cc4"
+  "built_at_commit": "6597a772569725d78f31ed2bb719a657afc1ef25"
 }

@@ -4,15 +4,103 @@
   "graph": {},
   "nodes": [
     {
+      "label": "layout.tsx",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_layout",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "layout.tsx"
+    },
+    {
+      "label": "plusJakarta",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "app_layout_plusjakarta",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "plusjakarta"
+    },
+    {
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L16",
+      "_origin": "ast",
+      "id": "app_layout_metadata",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "metadata"
+    },
+    {
+      "label": "personSchema",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L106",
+      "_origin": "ast",
+      "id": "app_layout_personschema",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "personschema"
+    },
+    {
+      "label": "websiteSchema",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L153",
+      "_origin": "ast",
+      "id": "app_layout_websiteschema",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "websiteschema"
+    },
+    {
+      "label": "RootLayout()",
+      "file_type": "code",
+      "source_file": "app/layout.tsx",
+      "source_location": "L165",
+      "_origin": "ast",
+      "id": "app_layout_rootlayout",
+      "community": 5,
+      "community_name": "layout.tsx",
+      "norm_label": "rootlayout()"
+    },
+    {
+      "label": "sitemap.ts",
+      "file_type": "code",
+      "source_file": "app/sitemap.ts",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_sitemap",
+      "community": 20,
+      "community_name": "sitemap.ts",
+      "norm_label": "sitemap.ts"
+    },
+    {
+      "label": "sitemap()",
+      "file_type": "code",
+      "source_file": "app/sitemap.ts",
+      "source_location": "L5",
+      "_origin": "ast",
+      "id": "app_sitemap_sitemap",
+      "community": 20,
+      "community_name": "sitemap.ts",
+      "norm_label": "sitemap()"
+    },
+    {
       "label": "BentoGallery.tsx",
       "file_type": "code",
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "components_bentogallery",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery.tsx"
+      "norm_label": "bentogallery.tsx",
+      "id": "components_bentogallery"
     },
     {
       "label": "formatBytes()",
@@ -20,10 +108,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "components_bentogallery_formatbytes",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "formatbytes()"
+      "norm_label": "formatbytes()",
+      "id": "components_bentogallery_formatbytes"
     },
     {
       "label": "capitalize()",
@@ -31,10 +119,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L17",
       "_origin": "ast",
-      "id": "components_bentogallery_capitalize",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "capitalize()"
+      "norm_label": "capitalize()",
+      "id": "components_bentogallery_capitalize"
     },
     {
       "label": "Lightbox()",
@@ -42,10 +130,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L24",
       "_origin": "ast",
-      "id": "components_bentogallery_lightbox",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "lightbox()"
+      "norm_label": "lightbox()",
+      "id": "components_bentogallery_lightbox"
     },
     {
       "label": "MasonryCard()",
@@ -53,10 +141,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L107",
       "_origin": "ast",
-      "id": "components_bentogallery_masonrycard",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "masonrycard()"
+      "norm_label": "masonrycard()",
+      "id": "components_bentogallery_masonrycard"
     },
     {
       "label": "BentoGallery()",
@@ -64,10 +152,10 @@
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L157",
       "_origin": "ast",
-      "id": "components_bentogallery_bentogallery",
       "community": 13,
       "community_name": "BentoGallery.tsx",
-      "norm_label": "bentogallery()"
+      "norm_label": "bentogallery()",
+      "id": "components_bentogallery_bentogallery"
     },
     {
       "label": "contact-form.tsx",
@@ -75,10 +163,10 @@
       "source_file": "sections/contact-form.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "sections_contact_form",
       "community": 29,
       "community_name": "navbar.tsx",
-      "norm_label": "contact-form.tsx"
+      "norm_label": "contact-form.tsx",
+      "id": "sections_contact_form"
     },
     {
       "label": "ContactForm()",
@@ -86,10 +174,10 @@
       "source_file": "sections/contact-form.tsx",
       "source_location": "L11",
       "_origin": "ast",
-      "id": "sections_contact_form_contactform",
       "community": 29,
       "community_name": "navbar.tsx",
-      "norm_label": "contactform()"
+      "norm_label": "contactform()",
+      "id": "sections_contact_form_contactform"
     },
     {
       "label": "app/page.tsx",
@@ -1379,72 +1467,6 @@
       "id": "components_shared_side_tabs_sidetabs"
     },
     {
-      "label": "layout.tsx",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "layout.tsx",
-      "id": "app_layout"
-    },
-    {
-      "label": "plusJakarta",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L7",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "plusjakarta",
-      "id": "app_layout_plusjakarta"
-    },
-    {
-      "label": "metadata",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L16",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "metadata",
-      "id": "app_layout_metadata"
-    },
-    {
-      "label": "personSchema",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L101",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "personschema",
-      "id": "app_layout_personschema"
-    },
-    {
-      "label": "websiteSchema",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L148",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "websiteschema",
-      "id": "app_layout_websiteschema"
-    },
-    {
-      "label": "RootLayout()",
-      "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": "L160",
-      "_origin": "ast",
-      "community": 5,
-      "community_name": "layout.tsx",
-      "norm_label": "rootlayout()",
-      "id": "app_layout_rootlayout"
-    },
-    {
       "label": "cursor.tsx",
       "file_type": "code",
       "source_file": "components/shared/cursor.tsx",
@@ -1597,28 +1619,6 @@
       "norm_label": "robots()",
       "community_name": "robots.ts",
       "id": "app_robots_robots"
-    },
-    {
-      "label": "sitemap.ts",
-      "file_type": "code",
-      "source_file": "app/sitemap.ts",
-      "source_location": "L1",
-      "_origin": "ast",
-      "community": 20,
-      "norm_label": "sitemap.ts",
-      "community_name": "sitemap.ts",
-      "id": "app_sitemap"
-    },
-    {
-      "label": "sitemap()",
-      "file_type": "code",
-      "source_file": "app/sitemap.ts",
-      "source_location": "L5",
-      "_origin": "ast",
-      "community": 20,
-      "norm_label": "sitemap()",
-      "community_name": "sitemap.ts",
-      "id": "app_sitemap_sitemap"
     },
     {
       "label": "components.json",
@@ -2417,13 +2417,79 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_layout",
+      "target": "app_layout_metadata",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_layout",
+      "target": "app_layout_personschema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_layout",
+      "target": "app_layout_plusjakarta",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_layout",
+      "target": "app_layout_rootlayout",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/layout.tsx",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_layout",
+      "target": "app_layout_websiteschema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/sitemap.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_sitemap",
+      "target": "app_sitemap_sitemap",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "components/BentoGallery.tsx",
       "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_bentogallery",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_bentogallery"
     },
     {
       "relation": "contains",
@@ -2432,9 +2498,9 @@
       "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "contains",
@@ -2443,9 +2509,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_formatbytes",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_formatbytes"
     },
     {
       "relation": "contains",
@@ -2454,9 +2520,9 @@
       "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_lightbox",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_lightbox"
     },
     {
       "relation": "contains",
@@ -2465,9 +2531,9 @@
       "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery",
-      "target": "components_bentogallery_masonrycard",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_masonrycard"
     },
     {
       "relation": "calls",
@@ -2477,9 +2543,9 @@
       "source_location": "L94",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_formatbytes",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_formatbytes"
     },
     {
       "relation": "calls",
@@ -2489,9 +2555,9 @@
       "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_lightbox",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "calls",
@@ -2501,9 +2567,9 @@
       "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "components_bentogallery_masonrycard",
-      "target": "components_bentogallery_capitalize",
-      "confidence_score": 1.0
+      "target": "components_bentogallery_capitalize"
     },
     {
       "relation": "contains",
@@ -2512,9 +2578,9 @@
       "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast",
+      "confidence_score": 1.0,
       "source": "sections_contact_form",
-      "target": "sections_contact_form_contactform",
-      "confidence_score": 1.0
+      "target": "sections_contact_form_contactform"
     },
     {
       "relation": "contains",
@@ -3977,61 +4043,6 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "app/layout.tsx",
-      "source_location": "L16",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_metadata"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/layout.tsx",
-      "source_location": "L101",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_personschema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/layout.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_plusjakarta"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/layout.tsx",
-      "source_location": "L160",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_rootlayout"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/layout.tsx",
-      "source_location": "L148",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_layout",
-      "target": "app_layout_websiteschema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
       "source_file": "components/shared/cursor.tsx",
       "source_location": "L6",
       "weight": 1.0,
@@ -4116,17 +4127,6 @@
       "confidence_score": 1.0,
       "source": "app_robots",
       "target": "app_robots_robots"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "app/sitemap.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast",
-      "confidence_score": 1.0,
-      "source": "app_sitemap",
-      "target": "app_sitemap_sitemap"
     },
     {
       "relation": "contains",
@@ -4907,5 +4907,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "45f4bbc6fe5a286c143e0b1ec5cb3755bfbd0434"
+  "built_at_commit": "ef24def4f8a4545a2e76cce983da9bfe9ae04cc4"
 }
