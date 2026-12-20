@@ -4,64 +4,29 @@ function capitalize(str: string): string {
 }
 
 // ──────────────────────────────────────────────────────────────────────────────
-// Folder Skeleton
+// Folder Skeleton — warm paper shimmer matching the main site aesthetic
 // ──────────────────────────────────────────────────────────────────────────────
 export default function FolderSkeleton({ name }: { name: string }) {
+  const heights = [280, 210, 320, 240, 300, 190];
+
   return (
-    <div className="mb-32">
-      <div className="flex items-center gap-4 mb-8">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+    <div className="mb-14 sm:mb-20">
+      <div className="flex items-baseline justify-between gap-4 mb-6 pb-3 border-b border-black/[0.08]">
+        <h2 className="font-editorial text-2xl sm:text-4xl tracking-[-0.02em] text-black/75">
           {capitalize(name)}
         </h2>
-        <div className="h-6 w-12 rounded-full bg-black/[0.05] animate-pulse" />
+        <div className="h-4 w-14 rounded-full bg-black/[0.05] animate-pulse" />
       </div>
 
-      <div className="masonry-skel-grid">
-        <div className="masonry-skel-card h-[400px]" />
-        <div className="masonry-skel-card h-[250px]" />
-        <div className="masonry-skel-card h-[350px]" />
-        <div className="masonry-skel-card h-[300px]" />
-        <div className="masonry-skel-card h-[450px]" />
-        <div className="masonry-skel-card h-[200px]" />
+      <div className="columns-2 lg:columns-3 gap-2 sm:gap-4">
+        {heights.map((h, i) => (
+          <div
+            key={i}
+            style={{ height: `${h}px` }}
+            className="mb-2 sm:mb-4 break-inside-avoid rounded-[12px] sm:rounded-[16px] border border-black/[0.05] bg-[#ebe9e2]/80 animate-pulse"
+          />
+        ))}
       </div>
-
-      <style>{`
-        .masonry-skel-grid {
-          column-count: 3;
-          column-gap: 16px;
-          width: 100%;
-        }
-        @media (max-width: 1024px) {
-          .masonry-skel-grid { column-count: 2; }
-        }
-        @media (max-width: 640px) {
-          .masonry-skel-grid { column-count: 2; column-gap: 8px; }
-        }
-
-        .masonry-skel-card {
-          break-inside: avoid;
-          margin-bottom: 16px;
-          border-radius: 14px;
-          background: #f5f5f5;
-          width: 100%;
-          animation: masonry-shimmer 2s infinite linear;
-          background-image: linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.02) 0px,
-            rgba(0, 0, 0, 0.06) 50%,
-            rgba(0, 0, 0, 0.02) 100%
-          );
-          background-size: 800px 100%;
-        }
-        @media (max-width: 640px) {
-          .masonry-skel-card { margin-bottom: 8px; }
-        }
-
-        @keyframes masonry-shimmer {
-          0% { background-position: -400px 0; }
-          100% { background-position: 400px 0; }
-        }
-      `}</style>
     </div>
   );
 }

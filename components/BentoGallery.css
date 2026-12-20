@@ -8,7 +8,7 @@
   .masonry-grid { column-count: 2; }
 }
 @media (max-width: 640px) {
-  .masonry-grid { column-count: 2; column-gap: 8px; }
+  .masonry-grid { column-count: 2; column-gap: 10px; }
 }
 
 .masonry-item {
@@ -18,11 +18,11 @@
 }
 @media (max-width: 640px) {
   .masonry-item {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 }
 
-/* ── Card ────────────────────────────────────────── */
+/* ── Card Print Frame ────────────────────────────── */
 .masonry-card {
   position: relative;
   display: block;
@@ -30,15 +30,23 @@
   border-radius: 14px;
   overflow: hidden;
   cursor: pointer;
-  background: #f5f5f5;
+  background: #eeede8;
   padding: 0;
-  border: none;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.35s ease;
+}
+@media (max-width: 640px) {
+  .masonry-card {
+    border-radius: 10px;
+  }
 }
 .masonry-card:focus-visible,
 .lb-close:focus-visible,
 .lb-nav:focus-visible {
-  outline: 2px solid #f78a06;
+  outline: 2px solid #FB9C28;
   outline-offset: 2px;
 }
 .masonry-card:active {
@@ -50,40 +58,39 @@
   height: auto;
   display: block;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── Hover effects restricted to hover-capable devices (prevents sticky/heavy filter passes on mobile) ── */
+/* ── Desktop Hover Reveal (kept off touch screens for clean mobile UX/RAM) ── */
 .masonry-overlay {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .masonry-grid:hover .masonry-card {
-    opacity: 0.55;
-    filter: grayscale(35%);
+    opacity: 0.65;
   }
   .masonry-grid .masonry-card:hover {
     opacity: 1;
-    filter: none;
-    transform: scale(1.02);
+    border-color: rgba(251, 156, 40, 0.55);
+    transform: translateY(-2px);
     z-index: 10;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.16);
   }
   .masonry-card:hover .masonry-img {
-    transform: scale(1.05);
+    transform: scale(1.035);
   }
   .masonry-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.84) 0%,
-      rgba(0, 0, 0, 0.28) 42%,
+      rgba(14, 14, 14, 0.82) 0%,
+      rgba(14, 14, 14, 0.25) 38%,
       transparent 100%
     );
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.28s ease;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -96,8 +103,8 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    transform: translateY(8px);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(6px);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .masonry-card:hover .masonry-overlay-inner {
     transform: translateY(0);
@@ -105,9 +112,10 @@
 }
 
 .masonry-title {
-  font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   color: #fff;
   text-align: left;
 }
@@ -115,15 +123,13 @@
   display: flex;
 }
 .masonry-badge {
-  font-family: var(--font-plus-jakarta, system-ui, sans-serif);
+  font-family: var(--font-mono-code), ui-monospace, monospace;
   font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 4px 10px;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* ── Empty state ─────────────────────────────────── */
@@ -150,7 +156,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.94);
+  background: rgba(16, 16, 15, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,14 +166,14 @@
 
 .lb-close {
   position: absolute;
-  top: 20px;
-  right: 24px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  top: 18px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  font-size: 1.1rem;
-  width: 40px;
-  height: 40px;
+  font-size: 1rem;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -176,16 +182,16 @@
   transition: all 0.2s ease;
   z-index: 10000;
 }
-.lb-close:hover { background: rgba(239, 68, 68, 0.7); transform: scale(1.1); }
+.lb-close:hover { background: #FB9C28; border-color: #FB9C28; color: #111; }
 
 .lb-counter {
   position: absolute;
-  top: 26px;
+  top: 25px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-plus-jakarta, system-ui, sans-serif);
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-mono-code), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.55);
   letter-spacing: 0.1em;
   z-index: 10000;
 }
@@ -195,54 +201,77 @@
   top: 50%;
   transform: translateY(-50%);
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fff;
-  font-size: 2.5rem;
+  font-size: 2rem;
   line-height: 1;
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
   z-index: 10000;
 }
-.lb-nav:hover { background: rgba(247, 138, 6, 0.7); transform: translateY(-50%) scale(1.08); }
+@media (hover: hover) and (pointer: fine) {
+  .lb-nav:hover { background: #FB9C28; border-color: #FB9C28; color: #111; transform: translateY(-50%) scale(1.06); }
+}
 .lb-prev { left: 20px; }
 .lb-next { right: 20px; }
-@media (max-width: 640px) { .lb-nav { display: none; } }
+@media (max-width: 640px) {
+  .lb-nav {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+    font-size: 1.65rem;
+  }
+  .lb-prev { left: 24px; }
+  .lb-next { right: 24px; }
+}
 
 .lb-img-wrap {
   position: relative;
   max-width: 90vw;
-  max-height: 85vh;
+  max-height: 84vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 .lb-img {
   max-width: 88vw;
-  max-height: 78vh;
+  max-height: 74vh;
   width: auto;
   height: auto;
   border-radius: 10px;
   object-fit: contain;
   opacity: 0;
-  transition: opacity 0.35s ease;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.3s ease;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
 }
 .lb-img--loaded { opacity: 1; }
 
-.lb-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.lb-name { font-family: var(--font-plus-jakarta, system-ui, sans-serif); font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
-.lb-details { font-family: var(--font-plus-jakarta, system-ui, sans-serif); font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.05em; }
+.lb-meta { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.lb-name {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.94);
+}
+.lb-details {
+  font-family: var(--font-mono-code), ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.48);
+  letter-spacing: 0.06em;
+}
 
 .lb-spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 .lb-spinner-ring {
-  width: 40px; height: 40px; border: 3px solid rgba(247, 138, 6, 0.2);
-  border-top-color: #f78a06; border-radius: 50%; animation: spin 0.8s linear infinite;
+  width: 36px; height: 36px; border: 2.5px solid rgba(251, 156, 40, 0.2);
+  border-top-color: #FB9C28; border-radius: 50%; animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
