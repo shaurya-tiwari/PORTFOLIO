@@ -134,7 +134,7 @@ const personSchema = {
   jobTitle: 'Software Engineer | AI/ML Engineer | Full-Stack Developer',
   description:
     'Software Engineer and AI/ML Engineer from Noida, India. Builds RAG pipelines, deep learning models, and full-stack applications. Also a Greek mythology sketch artist.',
-  image: `${BASE_URL}/shauryaphoto.webp`,
+  image: `${BASE_URL}/heroshauryaimage.png`,
   sameAs: [
     'https://github.com/shaurya-tiwari',
     'https://www.linkedin.com/in/shauryatiwari120/',

@@ -103,36 +103,8 @@ html {
 }
 
 @layer utilities {
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-
-  .animation-delay-4000 {
-    animation-delay: 4s;
-  }
-
-  .editorial-heading {
-    letter-spacing: -0.05em;
-    line-height: 0.85;
-    @apply font-black;
-  }
-
-  .banner-title {
-    font-family: var(--font-plus-jakarta), system-ui, sans-serif;
-    font-weight: 600;
-    font-style: normal;
-    letter-spacing: -0.03em;
-    line-height: 0.85;
-    text-transform: capitalize;
-    display: inline-block;
-  }
-
   .mono-label {
     @apply font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground;
-  }
-
-  .glass-card {
-    @apply bg-foreground/[0.01] backdrop-blur-sm border border-foreground/[0.05] transition-all duration-500;
   }
 
   /* --- Organic Layered Highlighter Effect (GSAP-driven) --- */
@@ -188,18 +160,6 @@ html {
   .highlight-wrapper.orange .highlight-layer-accent {
     background-color: rgba(251, 156, 40, 0.38);
   }
-
-  .designer-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .designer-grid {
-      grid-template-columns: 1fr;
-    }
-  }
 }
 
 * {
@@ -223,4 +183,3 @@ body {
     padding: 0 2rem;
   }
 }
-@keyframes bento-spin { to { transform: rotate(180deg); } }
