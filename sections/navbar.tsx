@@ -11,9 +11,9 @@ import { useLoading } from "@/scripts/hooks/loading-context";
 
 const navItems = [
   { name: "About", href: "#about", page: false },
+  { name: "Skills", href: "#skills", page: false },
   { name: "Projects", href: "#projects", page: false },
   { name: "Experience", href: "#experience", page: false },
-  { name: "Skills", href: "#skills", page: false },
   { name: "Contact", href: "#contact", page: false },
   { name: "Artworks", href: "/artworks", page: true },
 ];

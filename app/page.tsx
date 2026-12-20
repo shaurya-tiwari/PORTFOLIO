@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -14,8 +15,8 @@ import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { Highlighter } from "@/components/ui/highlighter";
 import { SideTabs } from "@/components/shared/side-tabs";
 import {
-  ChapterRail,
   GsapHeading,
+  ParallaxLayer,
 } from "@/components/shared/gsap-primitives";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
 
@@ -30,10 +31,12 @@ const ContactForm = dynamic(
 
 const PROJECTS: ShowcaseProject[] = [
   {
-    title: "DetectiveAI — Real-Time Intelligent Surveillance System",
+    title: "DetectiveAI",
+    discipline: "Computer Vision",
+    tagline: "Observe fast. Respond first.",
     description:
-      "Built a real-time computer vision pipeline using YOLOv8, DeepSORT, and OpenCV to detect firearms, sharp objects, crowd surges, and unattended baggage, paired with a Python temporal rules engine and a Streamlit dashboard powered by fine-tuned Hugging Face models.",
-    tags: ["Python", "YOLOv8", "DeepSORT", "OpenCV", "Streamlit", "Hugging Face"],
+      "Real-time surveillance intelligence pairing YOLOv8 object detection, DeepSORT multi-object tracking, and a temporal rule engine to surface weapons, crowd surges, and unattended baggage.",
+    tags: ["Python", "YOLOv8", "DeepSORT", "OpenCV", "Hugging Face"],
     image: "/detective-ai-ss.png",
     demoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
     repoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
@@ -41,56 +44,72 @@ const PROJECTS: ShowcaseProject[] = [
       "https://notebook.google.com/notebook/65c1456f-7f1d-4b82-a7c2-515cd2d4f277/artifact/b2c1c3d7-7504-42f2-8506-0999f7576980?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
   },
   {
-    title: "Stickman Online Multiplayer Race Game",
+    title: "Stickman Multiplayer Race",
+    discipline: "Real-Time Web",
+    tagline: "Built for 500+ live racers.",
     description:
-      "Built a real-time multiplayer browser game supporting 500+ concurrent users at sub-100ms latency using React, Node.js, and Socket.io. Deployed with Docker and Render through a GitHub Actions CI/CD pipeline.",
-    tags: ["React", "Node.js", "Socket.io", "Docker", "GitHub Actions", "Render"],
+      "High-frequency multiplayer browser race running on Node.js and Socket.io with sub-100ms state sync, containerized in Docker with GitHub Actions continuous delivery.",
+    tags: ["React", "Node.js", "Socket.io", "Docker", "CI/CD"],
     image: "/project1.webp",
     demoUrl: "https://online-multiplayer-game-socket-io.onrender.com/",
     repoUrl: "https://github.com/shaurya-tiwari/ONLINE-MULTIPLAYER-GAME-socket.io-",
   },
   {
-    title: "AI Resume ATS Optimiser — RAG-Based Resume Personalisation",
+    title: "AI Resume ATS Optimiser",
+    discipline: "GenAI · RAG",
+    tagline: "Precision alignment, zero formatting loss.",
     description:
-      "Built a RAG pipeline using FAISS, Hugging Face embeddings, and LangChain for semantic resume-to-job-description matching, plus a custom python-docx engine that edits text in place while preserving document formatting.",
-    tags: ["Python", "RAG", "FAISS", "LangChain", "Hugging Face", "python-docx"],
+      "Semantic RAG pipeline powered by FAISS embeddings and LangChain, paired with an in-place python-docx rewriting engine that adapts copy while preserving typography.",
+    tags: ["Python", "RAG", "FAISS", "LangChain", "python-docx"],
     image: "/pr1.webp",
     demoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
     repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
   },
   {
-    title: "RideShield — AI-Powered Parametric Income Protection",
+    title: "RideShield",
+    discipline: "InsurTech AI",
+    tagline: "Zero-touch income protection.",
     description:
-      "AI-powered parametric insurance platform protecting gig delivery workers' income in real time. Monitors disruption signals, runs fraud/anomaly detection, and auto-generates zero-touch claims with instant payouts.",
-    tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Machine Learning", "Docker"],
+      "Parametric protection platform safeguarding gig workers' daily earnings by evaluating disruption signals, running anomaly checks, and automating instant payouts.",
+    tags: ["FastAPI", "React", "PostgreSQL", "ML", "Docker"],
     image: "/ridesheild.webp",
     demoUrl: "https://ride-shield-hazel.vercel.app/",
     repoUrl:
       "https://github.com/shaurya-tiwari/RideShield-AI-Powered-Parametric-Income-Protection",
   },
   {
-    title: "YouTube Analytics",
+    title: "YouTube Analytics Explorer",
+    discipline: "Media Interface",
+    tagline: "Signal over noise.",
     description:
-      "Fetches and displays YouTube videos based on user searches with deep YouTube API data integration.",
-    tags: ["React.js", "Tailwind CSS", "YouTube API"],
+      "Clean video search and analytics experience built over the YouTube Data API for instant media inspection and discovery.",
+    tags: ["React", "Tailwind CSS", "YouTube API"],
     image: "/tube.webp",
     demoUrl: "https://you-tube-api-rose.vercel.app/",
     repoUrl: "https://github.com/shaurya-tiwari/YouTube-API",
   },
 ];
 
-const EDUCATION = [
+const ABOUT_PILLARS = [
   {
-    degree: "B.Tech in Computer Science (AI/ML)",
-    school: "GL Bajaj Institute of Technology and Management",
-    period: "2025 – 2028",
-    detail: "Expected graduation: 2028",
+    num: "01.",
+    title: "AI & ML",
+    body: "YOLOv8 & DeepSORT vision pipelines and FAISS RAG systems.",
   },
   {
-    degree: "Diploma in Computer Science and Engineering",
-    school: "Accurate Institute of Management",
-    period: "2022 – 2025",
-    detail: "CGPA: 8.0",
+    num: "02.",
+    title: "Backend & Web",
+    body: "500+ player Socket.io engines (<100ms), FastAPI & Next.js.",
+  },
+  {
+    num: "03.",
+    title: "Production",
+    body: "Shipped hayateyecare.in via CI/CD; web ops & AI at ROI Gains.",
+  },
+  {
+    num: "04.",
+    title: "Art & Writing",
+    body: "Graphite portraits, mythology studies & clarity essays.",
   },
 ];
 
@@ -102,8 +121,10 @@ export default function Portfolio() {
     const root = pageRef.current;
     if (!root || prefersReducedMotion()) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      // ── About section layer-by-layer reveal ─────────────────────────────
+      // ── Section 1: Reference 2 Layered About Entrance ─────────────────────
       const aboutTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#about",
@@ -114,90 +135,101 @@ export default function Portfolio() {
 
       aboutTl
         .fromTo(
-          ".about-headline",
-          { yPercent: 105, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.78, ease: GSAP_EASE.editorial }
-        )
-        .fromTo(
-          ".about-fact",
+          ".studio-nav-item",
           { y: 12, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.45,
-            stagger: 0.06,
-            ease: GSAP_EASE.settle,
-          },
-          "-=0.4"
+          { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: GSAP_EASE.settle }
         )
         .fromTo(
-          ".about-copy",
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.58,
-            stagger: 0.08,
-            ease: GSAP_EASE.editorial,
-          },
+          ".studio-sketch",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.78, ease: GSAP_EASE.editorial },
+          "-=0.3"
+        )
+        .fromTo(
+          ".about-statement",
+          { yPercent: 100, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.78, ease: GSAP_EASE.editorial },
           "-=0.5"
+        )
+        .fromTo(
+          ".about-glass-sheet",
+          { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, ease: GSAP_EASE.editorial },
+          "-=0.65"
         );
 
-      // ── Education cards reveal ──────────────────────────────────────────
-      gsap.fromTo(
-        ".edu-item",
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: GSAP_EASE.editorial,
-          scrollTrigger: {
-            trigger: ".edu-grid",
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
+      mm.add("(min-width: 1024px)", () => {
+        gsap.fromTo(
+          ".about-bg-script",
+          { y: 16 },
+          {
+            y: -26,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
 
-      // ── Contact links stagger ───────────────────────────────────────────
-      gsap.fromTo(
-        ".contact-row",
-        { x: -12, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.48,
-          stagger: 0.07,
-          ease: GSAP_EASE.settle,
-          scrollTrigger: {
-            trigger: ".contact-list",
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
+        gsap.fromTo(
+          ".about-glass-sheet",
+          { rotate: 2.3, y: 26 },
+          {
+            rotate: 0.4,
+            y: -22,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
+      });
 
-      // ── Footer editorial wordmark reveal ────────────────────────────────
+      // ── Ref 3 Monumental "Contact me" Headline Reveal ─────────────────────
       gsap.fromTo(
-        ".footer-wordmark",
-        { yPercent: 100, opacity: 0 },
+        ".contact-giant-title",
+        { yPercent: 105, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.82,
           ease: GSAP_EASE.editorial,
           scrollTrigger: {
-            trigger: ".footer-root",
-            start: "top 92%",
+            trigger: "#contact",
+            start: "top 82%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".contact-meta-item",
+        { y: 12, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: GSAP_EASE.settle,
+          scrollTrigger: {
+            trigger: "#contact",
+            start: "top 75%",
             once: true,
           },
         }
       );
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -211,138 +243,204 @@ export default function Portfolio() {
       <SideTabs />
       <Navbar />
 
-      {/* ── Hero — Design Preserved, Enhanced with GSAP Load + Scroll ─── */}
+      {/* ── Hero — Preserved untouched ───────────────────────────────────── */}
       <Hero />
 
-      {/* ── About — Editorial Monograph Opening ───────────────────────── */}
+      {/* ── Section 1: Reference 2 Layered Studio + Center Character + Overlapping Glass "About" ── */}
       <section
         id="about"
-        className="relative bg-white border-t border-black/[0.08] overflow-x-clip py-20 md:py-28 scroll-mt-12"
+        className="relative bg-[#f4f3ef] border-t border-black/[0.08] overflow-x-clip py-7 sm:py-10 md:py-16 scroll-mt-12"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <ChapterRail
-            index="01"
-            label="Profile"
-            meta="Noida, UP · GMT +5:30"
-          />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+          {/* Layer Grid: Desktop Left Copy (hidden on mobile) + Center Character (z-15) + Right Frosted Glass "About" (z-20) */}
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-center">
+            {/* Desktop Left Side (hidden on mobile so mobile stays ultra-compact with just boy + card) */}
+            <div className="hidden lg:flex relative z-10 lg:col-span-5 flex-col justify-between gap-10">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <ul className="space-y-1 font-body text-[13px] text-black">
+                  {[
+                    { label: "Skills", href: "#skills" },
+                    { label: "Projects", href: "#projects" },
+                    { label: "Experience", href: "#experience" },
+                    { label: "Contact", href: "#contact" },
+                  ].map((item, i) => (
+                    <li key={item.label} className="studio-nav-item">
+                      <a
+                        href={item.href}
+                        className="group inline-flex items-center gap-2 hover:text-[#d97706] transition-colors"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`inline-block h-px bg-black transition-all duration-200 ${
+                            i === 0 ? "w-4" : "w-0 group-hover:w-4"
+                          }`}
+                        />
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left — Editorial Headline & Hairline Facts */}
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden pb-1">
-                <h2 className="about-headline font-editorial font-normal tracking-[-0.03em] leading-[1.06] text-black text-[2.4rem] sm:text-5xl md:text-[3.3rem]">
-                  Shaurya Tiwari,{" "}
-                  <span className="italic text-[#d97706]">
-                    building AI systems &amp; production web software.
-                  </span>
-                </h2>
+                <p className="studio-nav-item font-code text-[10.5px] uppercase tracking-[0.14em] text-black/45 leading-relaxed">
+                  Shaurya Tiwari · Noida, IN
+                </p>
               </div>
 
-              <dl className="mt-10 divide-y divide-black/[0.08] border-y border-black/[0.08]">
-                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-code text-xs text-black/45">Location</dt>
-                  <dd className="font-body text-sm text-black/85 text-right">
-                    Noida, UP · GMT +5:30
-                  </dd>
+              {/* Bottom-Left Headline + Crisp Resume Narrative Summary (PC only) */}
+              <div>
+                <div className="overflow-hidden pb-1.5">
+                  <h2 className="about-statement font-editorial font-normal tracking-[-0.03em] leading-[1.06] text-black text-[2.2rem]">
+                    Shaping intelligent systems with{" "}
+                    <Highlighter color="neon" delay={120}>
+                      clarity, intention
+                    </Highlighter>
+                    , and craft.
+                  </h2>
                 </div>
-                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-code text-xs text-black/45">Phone</dt>
-                  <dd>
-                    <a
-                      href="tel:+917065649910"
-                      className="font-code text-xs sm:text-sm text-black/85 hover:text-[#d97706] transition-colors focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
-                    >
-                      +91 7065649910
-                    </a>
-                  </dd>
-                </div>
-                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-code text-xs text-black/45">Email</dt>
-                  <dd className="min-w-0">
-                    <a
-                      href="mailto:shauryatiwari120@gmail.com"
-                      className="font-body text-sm text-black/85 hover:text-[#d97706] transition-colors break-all focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
-                    >
-                      shauryatiwari120@gmail.com
-                    </a>
-                  </dd>
-                </div>
-                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
-                  <dt className="font-code text-xs text-black/45">Availability</dt>
-                  <dd className="inline-flex items-center gap-2 font-body text-sm font-medium text-black">
-                    <span aria-hidden="true" className="w-2 h-2 bg-[#FB9C28]" />
-                    <span>Open to AI/ML &amp; Full-Stack roles</span>
-                  </dd>
-                </div>
-              </dl>
+                <p className="mt-2.5 font-body text-[13.5px] text-black/70 leading-[1.65] max-w-[40ch]">
+                  AI/ML &amp; Full-Stack Developer building computer vision pipelines, RAG workflows, and production web products.
+                </p>
+              </div>
             </div>
 
-            {/* Right — Resume Summary & Academic Record */}
-            <div className="lg:col-span-7">
-              <p className="about-copy font-code text-xs text-black/45 mb-4">
-                Summary
-              </p>
-              <p className="about-copy font-body text-base sm:text-lg md:text-[19px] text-black/85 leading-[1.72] max-w-[62ch] mb-5">
-                B.Tech Computer Science (AI/ML) student and Freelance Full-Stack Developer building toward an{" "}
-                <Highlighter color="neon" delay={100} layer={0}>
-                  end-to-end AI/ML
-                </Highlighter>{" "}
-                and{" "}
-                <Highlighter color="orange" delay={100} layer={1}>
-                  Generative AI
-                </Highlighter>{" "}
-                engineering career.
-              </p>
-              <p className="about-copy font-body text-base sm:text-lg md:text-[19px] text-black/65 leading-[1.72] max-w-[62ch] mb-8">
-                Built and deployed web applications with CI/CD (GitHub Actions, Docker) and shipped computer vision and LLM-based projects. Beyond engineering, I draw portraits and publish essays.
-              </p>
+            {/* Dead-Center Character Layer (Desktop: sits cleanly between Left Statement & Overlapping Right Glass Card) */}
+            <div className="hidden lg:flex lg:col-span-2 relative z-[15] items-center justify-center pointer-events-none">
+              <ParallaxLayer offset={-18}>
+                <Image
+                  src="/creator-illustration.webp"
+                  alt="Editorial ink illustration of Shaurya working on a laptop"
+                  width={540}
+                  height={675}
+                  className="studio-sketch w-[195px] xl:w-[215px] max-w-none -ml-4 xl:-ml-6 h-auto mix-blend-multiply select-none"
+                />
+              </ParallaxLayer>
+            </div>
 
-              <div className="about-copy flex flex-wrap items-center gap-6 pb-10 border-b border-black/[0.1]">
-                {[
-                  { label: "GitHub", href: "https://github.com/shaurya-tiwari", external: true },
-                  { label: "LinkedIn", href: "https://www.linkedin.com/in/shauryatiwari120/", external: true },
-                  { label: "Artworks", href: "/artworks", external: false },
-                  { label: "Articles", href: "/articles", external: false },
-                ].map(({ label, href, external }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-black border-b border-black/25 pb-0.5 hover:border-[#FB9C28] hover:text-[#d97706] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
-                  >
-                    <span>{label}</span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
-                    />
-                  </Link>
-                ))}
+            {/* Right / Mobile Main Column: Mobile Boy Overlap (z-15) + Background Script (z-0) + Compact Glass Card (z-20) */}
+            <div className="lg:col-span-5 relative lg:-ml-4">
+              {/* Mobile-only Seated Boy tucked smoothly behind top rim of the About glass card */}
+              <div className="flex lg:hidden justify-center -mb-4 relative z-[15] pointer-events-none">
+                <Image
+                  src="/creator-illustration.webp"
+                  alt="Editorial ink illustration of Shaurya working on a laptop"
+                  width={540}
+                  height={675}
+                  className="studio-sketch w-[112px] sm:w-[132px] h-auto mix-blend-multiply select-none"
+                />
               </div>
 
-              {/* Education */}
-              <div className="pt-8">
-                <p className="font-code text-xs text-black/45 mb-5">Education</p>
-                <div className="edu-grid grid grid-cols-1 sm:grid-cols-2 gap-8">
-                  {EDUCATION.map((edu) => (
-                    <div
-                      key={edu.degree}
-                      className="edu-item group pt-4 border-t border-black/[0.14] hover:border-[#FB9C28] transition-colors duration-200"
-                    >
-                      <span className="font-code text-xs text-[#d97706] block mb-2 tabular-nums">
-                        {edu.period}
-                      </span>
-                      <h3 className="font-editorial text-xl tracking-[-0.01em] text-black leading-snug mb-1.5">
-                        {edu.degree}
-                      </h3>
-                      <p className="font-body text-sm text-black/65 mb-1">
-                        {edu.school}
-                      </p>
-                      <p className="font-code text-xs text-black/45">
-                        {edu.detail}
-                      </p>
+              <div className="relative">
+                {/* Layer 0 (z-0): Right-aligned background copy behind the About card so glass blur half-obscures it */}
+                <div
+                  aria-hidden="true"
+                  className="about-bg-script pointer-events-none select-none absolute -left-1 -right-1 sm:left-2 sm:-right-4 -inset-y-3 sm:-inset-y-5 z-0 overflow-hidden px-3 py-2 flex flex-col justify-between text-black/[0.45]"
+                >
+                  <div className="space-y-2">
+                    <p className="font-editorial text-xl sm:text-3xl lg:text-4xl tracking-[-0.03em] leading-[1.04]">
+                      Computer vision, GenAI RAG &amp; real-time web systems.
+                    </p>
+                    <p className="font-code text-[9.5px] sm:text-[11px] leading-[1.7] uppercase tracking-[0.08em]">
+                      SHAURYA TIWARI · DETECTIVEAI YOLOV8 DEEPSORT · STICKMAN 500+ SOCKET.IO · RESUME ATS RAG FAISS LANGCHAIN.
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 py-1.5">
+                    <p className="font-body text-[11px] sm:text-[13.5px] leading-[1.65] font-medium">
+                      Built end-to-end inference pipelines, containerized Node &amp; FastAPI backends with Docker and GitHub Actions CI/CD, and shipped production web interfaces.
+                    </p>
+                    <p className="font-code text-[9.5px] sm:text-[11px] leading-[1.7] uppercase tracking-[0.08em]">
+                      NEXT.JS · REACT · PYTHON · OPENCV · HUGGING FACE · CHARCOAL PORTRAITS · CLARITY ESSAYS.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <p className="font-editorial italic text-lg sm:text-2xl lg:text-3xl tracking-[-0.02em] leading-[1.06]">
+                      Engineering meets expressive craft.
+                    </p>
+                    <p className="font-code text-[9.5px] sm:text-[10px] leading-[1.65] uppercase tracking-[0.09em]">
+                      PRODUCTION AI PIPELINES · SUB-100MS REAL-TIME STATE · NOIDA, IN.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Layer 2 (z-20): Compact Translucent Frosted Glass "About" Sheet (slightly tilted on mobile too) */}
+                <div
+                  style={{
+                    backdropFilter: "blur(4.5px) saturate(1.3)",
+                    WebkitBackdropFilter: "blur(4.5px) saturate(1.3)",
+                  }}
+                  className="about-glass-sheet relative z-20 w-full rotate-[0.9deg] lg:rotate-0 rounded-xl bg-gradient-to-br from-white/30 via-white/[0.12] to-white/[0.06] border border-white/90 shadow-[0_22px_55px_-24px_rgba(0,0,0,0.22),inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.09] p-4 sm:p-6 md:p-7"
+                >
+                  <div className="mb-2.5 sm:mb-4">
+                    <h3 className="font-editorial text-2xl sm:text-3xl md:text-4xl tracking-[-0.025em] text-black">
+                      About
+                    </h3>
+                  </div>
+
+                  <div className="divide-y divide-black/[0.14] border-y border-black/[0.14]">
+                    {ABOUT_PILLARS.map((row) => (
+                      <div
+                        key={row.num}
+                        className="grid grid-cols-[24px_1fr] sm:grid-cols-[28px_108px_1fr] gap-x-2 gap-y-0.5 py-2 sm:py-2.5 items-baseline"
+                      >
+                        <span className="font-code text-[10px] sm:text-[11px] text-black/70 tabular-nums">
+                          {row.num}
+                        </span>
+                        <span className="font-body text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-black">
+                          {row.title}
+                        </span>
+                        <p className="col-start-2 sm:col-start-auto font-body text-[11px] sm:text-[12.5px] font-medium text-black/90 leading-[1.45] sm:leading-[1.5]">
+                          {row.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Bottom Links & Contact Bar inside the elevated About glass sheet */}
+                  <div className="pt-3 mt-0.5 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 font-body text-[11px] sm:text-xs font-medium text-black/90">
+                      <Link
+                        href="https://github.com/shaurya-tiwari"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-[#d97706] transition-colors"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href="https://www.linkedin.com/in/shauryatiwari120/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-[#d97706] transition-colors"
+                      >
+                        <span>LinkedIn</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href="/artworks"
+                        className="inline-flex items-center gap-0.5 hover:text-[#d97706] transition-colors"
+                      >
+                        <span>Artworks</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true" />
+                      </Link>
+                      <Link
+                        href="/articles"
+                        className="inline-flex items-center gap-0.5 hover:text-[#d97706] transition-colors"
+                      >
+                        <span>Articles</span>
+                        <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true" />
+                      </Link>
                     </div>
-                  ))}
+
+                    <a
+                      href="#contact"
+                      className="inline-flex items-center gap-1 rounded-full bg-black text-white px-3 py-1 sm:px-3.5 sm:py-1.5 font-body text-[11px] sm:text-xs font-medium hover:bg-[#FB9C28] hover:text-black transition-colors duration-200"
+                    >
+                      <span>Contact me</span>
+                      <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -350,188 +448,132 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── Selected Work — Interactive Split Studio Stage ────────────── */}
+      {/* ── Section 2: Technical Skills (Right after About) ──────────────── */}
+      <SkillsSection />
+
+      {/* ── Section 3: Projects ─────────────────────────────────────────── */}
       <section
         id="projects"
-        className="relative bg-[#f7f6f3] border-y border-black/[0.08] overflow-x-clip py-20 md:py-28 scroll-mt-12"
+        className="relative bg-[#e9eae3] border-y border-black/[0.08] overflow-x-clip py-14 md:py-20 scroll-mt-12"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <ChapterRail
-            index="02"
-            label="Selected Work"
-            meta="05 Featured Builds"
-          />
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <GsapHeading
-              title="Selected"
-              italicWord="Work"
-              subtitle="Computer vision pipelines, real-time multiplayer systems, and RAG-based tools."
-            />
-            <span className="font-code text-xs text-black/45">
-              Select a project to inspect
-            </span>
-          </div>
+          <GsapHeading title="Projects" className="mb-8 md:mb-10" />
 
           <ProjectsShowcase projects={PROJECTS} defaultIndex={0} />
         </div>
       </section>
 
-      {/* ── Experience & Certifications ───────────────────────────────── */}
+      {/* ── Section 4: Experience + Compact Artworks & Writing ───────────── */}
       <Experience />
 
-      {/* ── Technical Specification Sheet ─────────────────────────────── */}
-      <SkillsSection />
-
-      {/* ── Contact — Architectural Split ─────────────────────────────── */}
+      {/* ── Section 5: Reference 3 Swiss Monumental "Contact me" ─────────── */}
       <section
         id="contact"
-        className="relative bg-white overflow-x-clip py-20 md:py-28 scroll-mt-12"
+        className="relative bg-white border-t border-black/[0.08] overflow-x-clip pt-16 md:pt-28 pb-12 scroll-mt-12"
       >
         <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <ChapterRail
-            index="05"
-            label="Contact"
-            meta="Available for 2026–2027"
-          />
+          {/* Monumental Display Headline */}
+          <div className="overflow-hidden pb-3 mb-10 md:mb-14 border-b border-black/[0.08]">
+            <h2 className="contact-giant-title font-body font-bold tracking-[-0.045em] leading-[0.94] text-black text-[3.1rem] sm:text-[5rem] md:text-[6.2rem] lg:text-[7.5rem]">
+              Contact me
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5">
-              <GsapHeading
-                title="Let’s"
-                italicWord="connect"
-                className="mb-6"
-              />
+          {/* Swiss 2-Column Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-14 md:pb-24">
+            <div className="lg:col-span-4 space-y-6 pt-1">
+              <div className="contact-meta-item">
+                <p className="font-body text-xs text-black/45 mb-1">
+                  Studio Base
+                </p>
+                <p className="font-body text-sm text-black font-medium">
+                  Noida, India
+                </p>
+              </div>
 
-              <p className="font-body text-black/65 leading-relaxed text-base md:text-lg mb-8 max-w-md">
-                Open to AI/ML engineering internships, full-stack roles, and technical collaborations.{" "}
-                <Highlighter color="sky" delay={140} layer={0}>
-                  Reach out directly
-                </Highlighter>
-                .
-              </p>
-
-              <div className="contact-list divide-y divide-black/[0.08] border-y border-black/[0.08]">
-                {[
-                  {
-                    label: "Email",
-                    href: "mailto:shauryatiwari120@gmail.com",
-                    text: "shauryatiwari120@gmail.com",
-                    external: false,
-                  },
-                  {
-                    label: "Phone",
-                    href: "tel:+917065649910",
-                    text: "+91 7065649910",
-                    external: false,
-                  },
-                  {
-                    label: "LinkedIn",
-                    href: "https://www.linkedin.com/in/shauryatiwari120/",
-                    text: "linkedin.com/in/shauryatiwari120",
-                    external: true,
-                  },
-                  {
-                    label: "GitHub",
-                    href: "https://github.com/shaurya-tiwari",
-                    text: "github.com/shaurya-tiwari",
-                    external: true,
-                  },
-                ].map(({ label, href, text, external }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noopener noreferrer" : undefined}
-                    className="contact-row group flex items-center justify-between gap-4 py-4 text-black hover:text-[#d97706] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
-                  >
-                    <div className="min-w-0">
-                      <span className="block font-code text-[11px] text-black/45 mb-0.5">
-                        {label}
-                      </span>
-                      <span className="block font-body text-sm sm:text-base font-medium truncate">
-                        {text}
-                      </span>
-                    </div>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="w-4 h-4 shrink-0 text-black/35 group-hover:text-[#FB9C28] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 motion-reduce:transform-none"
-                    />
-                  </a>
-                ))}
+              <div className="contact-meta-item">
+                <p className="font-body text-xs text-black/45 mb-1">
+                  Focus
+                </p>
+                <p className="font-body text-sm text-black/80 leading-relaxed">
+                  AI/ML Engineering<br />
+                  Full-Stack Products<br />
+                  Visual Direction
+                </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-8">
               <ContactForm />
             </div>
           </div>
+
+          {/* Direct Email & Handles Strip */}
+          <div className="py-8 border-t border-black/[0.12] flex flex-col md:flex-row md:items-baseline justify-between gap-5">
+            <a
+              href="mailto:shauryatiwari120@gmail.com"
+              className="group inline-flex items-baseline gap-2 font-body font-bold tracking-[-0.03em] text-xl sm:text-3xl md:text-4xl text-black hover:text-[#d97706] transition-colors break-all"
+            >
+              <span>shauryatiwari120@gmail.com</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+
+            <div className="flex flex-wrap items-center gap-6 font-body font-semibold text-sm text-black">
+              <Link
+                href="https://github.com/shaurya-tiwari"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#d97706] transition-colors"
+              >
+                GitHub
+              </Link>
+              <Link
+                href="https://www.linkedin.com/in/shauryatiwari120/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#d97706] transition-colors"
+              >
+                LinkedIn
+              </Link>
+              <Link
+                href="https://x.com/Shauryatiwari77"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#d97706] transition-colors"
+              >
+                X / Twitter
+              </Link>
+              <Link
+                href="https://www.instagram.com/thisisshaurya_"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#d97706] transition-colors"
+              >
+                Instagram
+              </Link>
+            </div>
+          </div>
+
+          {/* Closing Colophon Row */}
+          <footer className="pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-black/45">
+            <div className="flex flex-wrap items-center gap-6">
+              <span>© {new Date().getFullYear()} Shaurya Tiwari</span>
+              <Link href="/artworks" className="hover:text-black transition-colors">
+                Artworks
+              </Link>
+              <Link href="/articles" className="hover:text-black transition-colors">
+                Articles
+              </Link>
+            </div>
+            <a href="#about" className="underline underline-offset-4 hover:text-black transition-colors">
+              Back to top
+            </a>
+          </footer>
         </div>
       </section>
-
-      {/* ── Footer ───────────────────────────────────────────────────── */}
-      <footer className="footer-root bg-[#111111] text-white border-t border-white/[0.1] py-14 md:py-20 overflow-hidden">
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-white/[0.1]">
-            <div>
-              <div className="overflow-hidden">
-                <p className="footer-wordmark font-editorial text-4xl sm:text-5xl md:text-6xl tracking-[-0.03em] text-white leading-none">
-                  Shaurya <span className="italic text-[#FB9C28]">Tiwari</span>
-                </p>
-              </div>
-              <p className="mt-3 font-code text-xs text-white/50">
-                AI/ML &amp; Full-Stack Engineer · Noida, IN
-              </p>
-            </div>
-
-            <nav
-              aria-label="Footer navigation"
-              className="flex flex-wrap items-center gap-6"
-            >
-              {[
-                { label: "About", href: "#about" },
-                { label: "Work", href: "#projects" },
-                { label: "Experience", href: "#experience" },
-                { label: "Stack", href: "#skills" },
-                { label: "Artworks", href: "/artworks" },
-                { label: "Articles", href: "/articles" },
-              ].map(({ label, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="font-body text-xs sm:text-sm text-white/65 hover:text-[#FB9C28] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p className="font-code text-xs text-white/45">
-              © {new Date().getFullYear()} Shaurya Tiwari
-            </p>
-            <div className="flex flex-wrap items-center gap-6">
-              {[
-                { label: "GitHub", href: "https://github.com/shaurya-tiwari" },
-                { label: "LinkedIn", href: "https://www.linkedin.com/in/shauryatiwari120/" },
-                { label: "Twitter", href: "https://x.com/Shauryatiwari77" },
-                { label: "Instagram", href: "https://www.instagram.com/thisisshaurya_" },
-              ].map(({ label, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-code text-xs text-white/55 hover:text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

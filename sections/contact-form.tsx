@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
@@ -11,45 +10,31 @@ import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap"
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-  const cardRef = useRef<HTMLDivElement>(null);
+  const formWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     registerGsap();
-    const card = cardRef.current;
-    if (!card || prefersReducedMotion()) return;
+    const el = formWrapRef.current;
+    if (!el || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: card,
-          start: "top 88%",
-          once: true,
-        },
-      });
-
-      tl.fromTo(
-        card,
-        { y: 24, opacity: 0, clipPath: "inset(0% 0% 8% 0%)" },
+      gsap.fromTo(
+        el.querySelectorAll(".cf-line"),
+        { y: 16, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.72,
+          duration: 0.55,
+          stagger: 0.06,
           ease: GSAP_EASE.editorial,
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
         }
-      ).fromTo(
-        card.querySelectorAll(".cf-step"),
-        { y: 12, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.45,
-          stagger: 0.055,
-          ease: GSAP_EASE.settle,
-        },
-        "-=0.4"
       );
-    }, card);
+    }, el);
 
     return () => ctx.revert();
   }, []);
@@ -92,27 +77,8 @@ export function ContactForm() {
   };
 
   return (
-    <div
-      ref={cardRef}
-      className="relative border border-black/[0.12] bg-white p-6 sm:p-8 md:p-10 transition-[border-color] duration-200 hover:border-black/25"
-    >
-      <span
-        aria-hidden="true"
-        className="absolute -top-px -left-px w-4 h-4 border-t-2 border-l-2 border-[#FB9C28]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute -bottom-px -right-px w-4 h-4 border-b-2 border-r-2 border-[#FB9C28]"
-      />
-
-      <h3 className="cf-step font-editorial text-2xl sm:text-3xl mb-2 tracking-[-0.02em] text-black">
-        Send a note
-      </h3>
-      <p className="cf-step font-body text-black/55 text-sm mb-8">
-        Direct messages land in my inbox. Expect a reply within a day.
-      </p>
-
-      <form onSubmit={handleSubmit} className="space-y-5">
+    <div ref={formWrapRef} className="relative">
+      <form onSubmit={handleSubmit} className="space-y-8">
         <input
           type="text"
           name="_honeypot"
@@ -127,11 +93,12 @@ export function ContactForm() {
           autoComplete="off"
         />
 
-        <div className="cf-step grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="space-y-1.5">
+        {/* Reference 3 Swiss underline fields */}
+        <div className="cf-line grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-1">
             <label
               htmlFor="contact-name"
-              className="block font-code text-[11px] text-black/55"
+              className="block font-body text-xs font-medium text-black"
             >
               Name
             </label>
@@ -141,13 +108,14 @@ export function ContactForm() {
               placeholder="Your name"
               autoComplete="name"
               required
-              className="h-11 bg-[#f7f6f3] border-black/[0.12] hover:border-black/25 focus:bg-white focus:border-[#FB9C28] focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-0 text-foreground transition-[background-color,border-color] duration-200 rounded-none px-3.5 motion-reduce:transition-none"
+              className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
             />
           </div>
-          <div className="space-y-1.5">
+
+          <div className="space-y-1">
             <label
               htmlFor="contact-email"
-              className="block font-code text-[11px] text-black/55"
+              className="block font-body text-xs font-medium text-black"
             >
               Email
             </label>
@@ -155,85 +123,83 @@ export function ContactForm() {
               id="contact-email"
               type="email"
               name="email"
-              placeholder="name@example.com"
+              placeholder="you@domain.com"
               autoComplete="email"
               required
-              className="h-11 bg-[#f7f6f3] border-black/[0.12] hover:border-black/25 focus:bg-white focus:border-[#FB9C28] focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-0 text-foreground transition-[background-color,border-color] duration-200 rounded-none px-3.5 motion-reduce:transition-none"
+              className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
             />
           </div>
         </div>
 
-        <div className="cf-step space-y-1.5">
+        <div className="cf-line space-y-1">
           <label
             htmlFor="contact-subject"
-            className="block font-code text-[11px] text-black/55"
+            className="block font-body text-xs font-medium text-black"
           >
             Subject
           </label>
           <Input
             id="contact-subject"
             name="subject"
-            placeholder="Internship, freelance project, or collaboration"
+            placeholder="What's this about?"
             required
-            className="h-11 bg-[#f7f6f3] border-black/[0.12] hover:border-black/25 focus:bg-white focus:border-[#FB9C28] focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-0 text-foreground transition-[background-color,border-color] duration-200 rounded-none px-3.5 motion-reduce:transition-none"
+            className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
           />
         </div>
 
-        <div className="cf-step space-y-1.5">
+        <div className="cf-line space-y-1">
           <label
             htmlFor="contact-message"
-            className="block font-code text-[11px] text-black/55"
+            className="block font-body text-xs font-medium text-black"
           >
             Message
           </label>
           <Textarea
             id="contact-message"
             name="message"
-            placeholder="Tell me about the role or project…"
-            rows={4}
+            placeholder="Brief note on what you have in mind…"
+            rows={3}
             required
-            className="resize-y min-h-[112px] bg-[#f7f6f3] border-black/[0.12] hover:border-black/25 focus:bg-white focus:border-[#FB9C28] focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-0 text-foreground transition-[background-color,border-color] duration-200 rounded-none px-3.5 py-3 motion-reduce:transition-none"
+            className="resize-y min-h-[88px] rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
           />
         </div>
 
-        <div className="cf-step">
-          <Button
+        <div className="cf-line pt-2">
+          <button
             type="submit"
-            className="group w-full h-12 rounded-none bg-black hover:bg-[#FB9C28] hover:text-black active:translate-y-px disabled:opacity-55 disabled:cursor-not-allowed text-white font-body font-semibold text-sm sm:text-base transition-[background-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:transform-none"
             disabled={isSubmitting}
+            className="inline-flex items-center justify-center rounded-full bg-[#111111] px-8 py-3 font-body text-xs sm:text-sm font-medium text-white hover:bg-[#FB9C28] hover:text-black active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2 motion-reduce:transition-none"
           >
-            {isSubmitting ? (
-              <span className="motion-safe:animate-pulse">Sending…</span>
-            ) : (
-              <span className="flex items-center justify-center gap-2">
-                Send Message
-                <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 motion-reduce:transform-none" />
-              </span>
-            )}
-          </Button>
+            {isSubmitting ? "Sending…" : "Submit"}
+          </button>
         </div>
       </form>
 
       {status === "success" && (
         <div
           role="status"
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white/95 p-6 text-center"
+          className="mt-6 rounded-2xl border border-black/[0.1] bg-[#f4f3ef] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
-          <div className="w-12 h-12 bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
-            <CheckCircle2 className="w-6 h-6" />
+          <div className="flex items-start gap-3">
+            <CheckCircle2
+              className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="font-editorial text-xl text-black">
+                Message received.
+              </p>
+              <p className="font-body text-xs text-black/60">
+                Thank you for writing—expect a reply shortly.
+              </p>
+            </div>
           </div>
-          <h4 className="font-editorial text-2xl text-black mb-2">
-            Message received
-          </h4>
-          <p className="font-body text-black/60 max-w-[260px] mb-6 text-sm">
-            Thanks for reaching out. I’ll respond shortly.
-          </p>
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="border border-black/20 px-4 py-2 text-xs font-medium text-black/80 hover:border-black hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
+            className="rounded-full border border-black/20 px-4 py-1.5 font-body text-xs text-black hover:bg-black hover:text-white transition-colors self-start sm:self-center"
           >
-            Send another message
+            Send another
           </button>
         </div>
       )}
@@ -241,10 +207,10 @@ export function ContactForm() {
       {status === "error" && (
         <p
           role="alert"
-          className="mt-5 flex items-center justify-center gap-2 text-center text-sm text-red-700 font-medium bg-red-50 border border-red-200 py-3 px-4"
+          className="mt-5 flex items-center gap-2 text-sm text-red-700 font-medium border-b border-red-300 pb-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Failed to send. Please try again or email me directly.</span>
+          <span>Failed to send. Please email shauryatiwari120@gmail.com directly.</span>
         </p>
       )}
     </div>
