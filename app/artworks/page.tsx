@@ -40,18 +40,37 @@ const CLOUDINARY_DEMO_PUBLIC_ID_RE = /^(sample|cld-sample(-\d+)?)$/i;
 
 function hasCloudinaryCredentials(): boolean {
   return Boolean(
-    process.env.CLOUDINARY_CLOUD_NAME &&
-      process.env.CLOUDINARY_API_KEY &&
-      process.env.CLOUDINARY_API_SECRET
+    process.env.CLOUDINARY_URL ||
+      (process.env.CLOUDINARY_CLOUD_NAME &&
+        process.env.CLOUDINARY_API_KEY &&
+        process.env.CLOUDINARY_API_SECRET)
   );
 }
 
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true,
-});
+function ensureCloudinaryConfigured(): boolean {
+  if (!hasCloudinaryCredentials()) {
+    console.warn(
+      "[Artworks] Cloudinary credentials not found locally. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET (or CLOUDINARY_URL) to .env.local."
+    );
+    return false;
+  }
+
+  // Only pass defined env vars so lodash/extend never overwrites values parsed from CLOUDINARY_URL.
+  cloudinary.config({
+    ...(process.env.CLOUDINARY_CLOUD_NAME
+      ? { cloud_name: process.env.CLOUDINARY_CLOUD_NAME }
+      : {}),
+    ...(process.env.CLOUDINARY_API_KEY
+      ? { api_key: process.env.CLOUDINARY_API_KEY }
+      : {}),
+    ...(process.env.CLOUDINARY_API_SECRET
+      ? { api_secret: process.env.CLOUDINARY_API_SECRET }
+      : {}),
+    secure: true,
+  });
+
+  return true;
+}
 
 function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImage {
   const rawUrl = typeof r.secure_url === "string" ? r.secure_url : "";
@@ -96,7 +115,7 @@ function mapResource(r: Record<string, unknown>, folder: string): CloudinaryImag
 }
 
 async function fetchFolder(folder: string): Promise<CloudinaryImage[]> {
-  if (!hasCloudinaryCredentials()) return [];
+  if (!ensureCloudinaryConfigured()) return [];
 
   const images: CloudinaryImage[] = [];
   let nextCursor: string | undefined;
@@ -149,7 +168,7 @@ async function FolderData({ folder, index }: { folder: string; index: number }) 
 // appends any newly discovered folders (like "Digital") to the end.
 // ──────────────────────────────────────────────────────────────────────────────
 async function fetchFolderList(): Promise<string[]> {
-  if (!hasCloudinaryCredentials()) return [...BASE_ARTWORK_FOLDERS];
+  if (!ensureCloudinaryConfigured()) return [...BASE_ARTWORK_FOLDERS];
 
   const fetchedSet = new Set<string>();
   let nextCursor: string | undefined;
@@ -210,7 +229,7 @@ async function fetchSupplementalAssets(): Promise<{
   rootImages: CloudinaryImage[];
   discoveredFolders: string[];
 }> {
-  if (!hasCloudinaryCredentials()) {
+  if (!ensureCloudinaryConfigured()) {
     return { rootImages: [], discoveredFolders: [] };
   }
 

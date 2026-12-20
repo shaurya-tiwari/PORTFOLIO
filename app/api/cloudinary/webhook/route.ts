@@ -87,8 +87,12 @@ export async function POST(req: NextRequest) {
   const signatureAlgorithm = signature.length === 64 ? "sha256" : "sha1";
 
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
+    ...(process.env.CLOUDINARY_CLOUD_NAME
+      ? { cloud_name: process.env.CLOUDINARY_CLOUD_NAME }
+      : {}),
+    ...(process.env.CLOUDINARY_API_KEY
+      ? { api_key: process.env.CLOUDINARY_API_KEY }
+      : {}),
     api_secret: apiSecret,
     signature_algorithm: signatureAlgorithm,
     secure: true,

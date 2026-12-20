@@ -248,6 +248,15 @@ export default function BentoGallery({ images }: { images: CloudinaryImage[] }) 
         }
 
         /* ── Card ────────────────────────────────────────── */
+        .masonry-card:focus-visible,
+        .lb-close:focus-visible,
+        .lb-nav:focus-visible {
+          outline: 2px solid #f78a06;
+          outline-offset: 2px;
+        }
+        .masonry-card:active {
+          transform: scale(0.99);
+        }
         .masonry-card {
           position: relative;
           display: block;

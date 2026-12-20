@@ -1,31 +1,42 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, useScroll, useSpring } from "framer-motion"
+import { useEffect, useRef } from "react";
+import { gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
 
 export function ScrollProgress() {
-  const [isVisible, setIsVisible] = useState(false)
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 })
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
-    }
+    registerGsap();
+    const bar = barRef.current;
+    if (!bar) return;
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    const ctx = gsap.context(() => {
+      gsap.set(bar, { scaleX: 0, autoAlpha: 0 });
+
+      gsap.to(bar, {
+        scaleX: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: prefersReducedMotion() ? true : 0.2,
+          onUpdate: (self) => {
+            gsap.set(bar, { autoAlpha: self.scroll() > 80 ? 1 : 0 });
+          },
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] bg-[#FB9C28] origin-left z-50 pointer-events-none shadow-[0_0_8px_rgba(251,156,40,0.5)]"
-      style={{ scaleX, opacity: isVisible ? 1 : 0 }}
-      transition={{ opacity: { duration: 0.3 } }}
+    <div
+      ref={barRef}
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#FB9C28] origin-left z-50 pointer-events-none"
     />
-  )
+  );
 }

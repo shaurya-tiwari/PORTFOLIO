@@ -2,13 +2,37 @@ import type { Metadata } from 'next';
 import "@/styles/globals.css";
 import { PreloaderWrapper } from '@/components/shared/preloader-wrapper';
 import { LoadingProvider } from '@/scripts/hooks/loading-context';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Plus_Jakarta_Sans,
+  Newsreader,
+  Hanken_Grotesk,
+  JetBrains_Mono,
+} from 'next/font/google';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '600', '700'],
   display: 'swap',
   variable: '--font-plus-jakarta',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-editorial',
+});
+
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans-body',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-mono-code',
 });
 
 const BASE_URL = 'https://www.shauryatiwari.me';
@@ -166,7 +190,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html
+      lang="en"
+      className={`${plusJakarta.variable} ${newsreader.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         {/* ✅ Favicons */}
         <link rel="icon" href="/favicon.ico" />

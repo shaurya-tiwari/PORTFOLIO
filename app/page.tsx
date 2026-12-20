@@ -1,62 +1,77 @@
 "use client";
-// Note: page.tsx remains "use client" because it uses framer-motion `motion`
-// directly in the About section. Full RSC migration would require wrapping
-// each animated block in a dedicated client boundary component.
 
-import dynamic from "next/dynamic"
-import Link from "next/link"
-import { motion } from "framer-motion"
-import { Github, Linkedin } from "lucide-react"
+import { useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-import { ProjectsShowcase } from "@/components/ProjectsShowcase"
-import { SkillsSection } from "@/sections/skills"
-import { Hero } from "@/sections/hero"
-import { Navbar } from "@/sections/navbar"
-import { Cursor } from "@/components/shared/cursor"
-import { ScrollProgress } from "@/components/shared/scroll-progress"
-import { Highlighter } from "@/components/ui/highlighter"
-import { SideTabs } from "@/components/shared/side-tabs"
+import { ProjectsShowcase, type ShowcaseProject } from "@/components/ProjectsShowcase";
+import { SkillsSection } from "@/sections/skills";
+import { Hero } from "@/sections/hero";
+import { Navbar } from "@/sections/navbar";
+import { Cursor } from "@/components/shared/cursor";
+import { ScrollProgress } from "@/components/shared/scroll-progress";
+import { Highlighter } from "@/components/ui/highlighter";
+import { SideTabs } from "@/components/shared/side-tabs";
+import {
+  ChapterRail,
+  GsapHeading,
+} from "@/components/shared/gsap-primitives";
+import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
 
-const Experience = dynamic(() => import("@/sections/experience").then(mod => mod.Experience), { ssr: true })
-const ContactForm = dynamic(() => import("@/sections/contact-form").then(mod => mod.ContactForm), { ssr: true })
+const Experience = dynamic(
+  () => import("@/sections/experience").then((mod) => mod.Experience),
+  { ssr: true }
+);
+const ContactForm = dynamic(
+  () => import("@/sections/contact-form").then((mod) => mod.ContactForm),
+  { ssr: true }
+);
 
-const PROJECTS = [
+const PROJECTS: ShowcaseProject[] = [
   {
-    title: "Detective AI Camera",
-    description: "SentinelAI is a real-time smart surveillance system designed to monitor CCTV / camera feeds and automatically alert security personnel when anomalies occur.",
-    tags: ["Python", "AI", "Computer Vision"],
+    title: "DetectiveAI — Real-Time Intelligent Surveillance System",
+    description:
+      "Built a real-time computer vision pipeline using YOLOv8, DeepSORT, and OpenCV to detect firearms, sharp objects, crowd surges, and unattended baggage, paired with a Python temporal rules engine and a Streamlit dashboard powered by fine-tuned Hugging Face models.",
+    tags: ["Python", "YOLOv8", "DeepSORT", "OpenCV", "Streamlit", "Hugging Face"],
     image: "/detective-ai-ss.png",
     demoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
     repoUrl: "https://github.com/shaurya-tiwari/DetectiveAI-camera",
-    presentationUrl: "https://notebook.google.com/notebook/65c1456f-7f1d-4b82-a7c2-515cd2d4f277/artifact/b2c1c3d7-7504-42f2-8506-0999f7576980?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
+    presentationUrl:
+      "https://notebook.google.com/notebook/65c1456f-7f1d-4b82-a7c2-515cd2d4f277/artifact/b2c1c3d7-7504-42f2-8506-0999f7576980?utm_source=nlm_web_share&utm_medium=google_oo&utm_campaign=art_share_1&utm_content=&utm_smc=nlm_web_share_google_oo_art_share_1_",
   },
   {
-    title: "Stickman Race",
-    description: "A real-time 2D online multiplayer game built with Socket.io and React.",
-    tags: ["React.js", "Socket.io", "Node.js"],
+    title: "Stickman Online Multiplayer Race Game",
+    description:
+      "Built a real-time multiplayer browser game supporting 500+ concurrent users at sub-100ms latency using React, Node.js, and Socket.io. Deployed with Docker and Render through a GitHub Actions CI/CD pipeline.",
+    tags: ["React", "Node.js", "Socket.io", "Docker", "GitHub Actions", "Render"],
     image: "/project1.webp",
     demoUrl: "https://online-multiplayer-game-socket-io.onrender.com/",
     repoUrl: "https://github.com/shaurya-tiwari/ONLINE-MULTIPLAYER-GAME-socket.io-",
   },
   {
-    title: "RideShield — AI-Powered Parametric Income Protection",
-    description: "AI-powered parametric insurance platform protecting gig delivery workers' income in real time. Monitors disruption signals, runs fraud/anomaly detection, and auto-generates zero-touch claims with instant payouts.",
-    tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Machine Learning", "Docker"],
-    image: "/ridesheild.webp",
-    demoUrl: "https://ride-shield-hazel.vercel.app/",
-    repoUrl: "https://github.com/shaurya-tiwari/RideShield-AI-Powered-Parametric-Income-Protection",
-  },
-  {
-    title: "AI Resume Analyzer",
-    description: "Job Description Based Resume Evaluation. Analyzes resumes against job descriptions to evaluate skill match and technical relevance.",
-    tags: ["Python", "Spacy", "Perplexity API", "Streamlit", "PDFplumber"],
+    title: "AI Resume ATS Optimiser — RAG-Based Resume Personalisation",
+    description:
+      "Built a RAG pipeline using FAISS, Hugging Face embeddings, and LangChain for semantic resume-to-job-description matching, plus a custom python-docx engine that edits text in place while preserving document formatting.",
+    tags: ["Python", "RAG", "FAISS", "LangChain", "Hugging Face", "python-docx"],
     image: "/pr1.webp",
     demoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
     repoUrl: "https://github.com/shaurya-tiwari/resume_analyzer",
   },
   {
+    title: "RideShield — AI-Powered Parametric Income Protection",
+    description:
+      "AI-powered parametric insurance platform protecting gig delivery workers' income in real time. Monitors disruption signals, runs fraud/anomaly detection, and auto-generates zero-touch claims with instant payouts.",
+    tags: ["Python", "FastAPI", "React.js", "PostgreSQL", "Machine Learning", "Docker"],
+    image: "/ridesheild.webp",
+    demoUrl: "https://ride-shield-hazel.vercel.app/",
+    repoUrl:
+      "https://github.com/shaurya-tiwari/RideShield-AI-Powered-Parametric-Income-Protection",
+  },
+  {
     title: "YouTube Analytics",
-    description: "Fetches and displays YouTube videos based on user searches with deep YouTube API data integration.",
+    description:
+      "Fetches and displays YouTube videos based on user searches with deep YouTube API data integration.",
     tags: ["React.js", "Tailwind CSS", "YouTube API"],
     image: "/tube.webp",
     demoUrl: "https://you-tube-api-rose.vercel.app/",
@@ -64,275 +79,459 @@ const PROJECTS = [
   },
 ];
 
-
+const EDUCATION = [
+  {
+    degree: "B.Tech in Computer Science (AI/ML)",
+    school: "GL Bajaj Institute of Technology and Management",
+    period: "2025 – 2028",
+    detail: "Expected graduation: 2028",
+  },
+  {
+    degree: "Diploma in Computer Science and Engineering",
+    school: "Accurate Institute of Management",
+    period: "2022 – 2025",
+    detail: "CGPA: 8.0",
+  },
+];
 
 export default function Portfolio() {
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    registerGsap();
+    const root = pageRef.current;
+    if (!root || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      // ── About section layer-by-layer reveal ─────────────────────────────
+      const aboutTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 82%",
+          once: true,
+        },
+      });
+
+      aboutTl
+        .fromTo(
+          ".about-headline",
+          { yPercent: 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.78, ease: GSAP_EASE.editorial }
+        )
+        .fromTo(
+          ".about-fact",
+          { y: 12, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: GSAP_EASE.settle,
+          },
+          "-=0.4"
+        )
+        .fromTo(
+          ".about-copy",
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.58,
+            stagger: 0.08,
+            ease: GSAP_EASE.editorial,
+          },
+          "-=0.5"
+        );
+
+      // ── Education cards reveal ──────────────────────────────────────────
+      gsap.fromTo(
+        ".edu-item",
+        { y: 18, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: GSAP_EASE.editorial,
+          scrollTrigger: {
+            trigger: ".edu-grid",
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
+
+      // ── Contact links stagger ───────────────────────────────────────────
+      gsap.fromTo(
+        ".contact-row",
+        { x: -12, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.48,
+          stagger: 0.07,
+          ease: GSAP_EASE.settle,
+          scrollTrigger: {
+            trigger: ".contact-list",
+            start: "top 88%",
+            once: true,
+          },
+        }
+      );
+
+      // ── Footer editorial wordmark reveal ────────────────────────────────
+      gsap.fromTo(
+        ".footer-wordmark",
+        { yPercent: 100, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.78,
+          ease: GSAP_EASE.editorial,
+          scrollTrigger: {
+            trigger: ".footer-root",
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="bg-white text-black" style={{ overflowX: "clip", position: "relative" }}>
+    <div
+      ref={pageRef}
+      className="bg-white text-[#121212] font-body"
+      style={{ overflowX: "clip", position: "relative" }}
+    >
       <Cursor />
       <ScrollProgress />
       <SideTabs />
       <Navbar />
 
-      {/* ── Hero — DO NOT MODIFY ───────────────────────────────────────── */}
+      {/* ── Hero — Design Preserved, Enhanced with GSAP Load + Scroll ─── */}
       <Hero />
 
-      {/* ── About ─────────────────────────────────────────────────────── */}
+      {/* ── About — Editorial Monograph Opening ───────────────────────── */}
       <section
         id="about"
-        className="relative bg-white overflow-hidden"
-        style={{ paddingTop: "clamp(2.5rem,5vw,5rem)", paddingBottom: "clamp(2.5rem,5vw,5rem)" }}
+        className="relative bg-white border-t border-black/[0.08] overflow-x-clip py-20 md:py-28 scroll-mt-12"
       >
-        {/* Concentric rings */}
-        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          {[140, 280, 420, 560, 700, 840].map((r) => (
-            <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="black" strokeWidth="0.5" style={{ opacity: 0.035 }} />
-          ))}
-        </svg>
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <ChapterRail
+            index="01"
+            label="Profile"
+            meta="Noida, UP · GMT +5:30"
+          />
 
-        {/* ── Social Links — Top Right ── */}
-        <div className="absolute top-4 md:top-8 right-4 md:right-8 z-50 flex flex-row gap-3 md:gap-4">
-          <Link
-            href="https://www.linkedin.com/in/shauryatiwari120/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
-            aria-label="LinkedIn Profile"
-          >
-            <Linkedin className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
-          </Link>
-          <Link
-            href="https://github.com/shaurya-tiwari"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2.5 md:p-3 bg-white/80 backdrop-blur rounded-full shadow-[0_4px_15px_rgba(0,0,0,0.08)] md:shadow-[0_4px_20px_rgba(0,0,0,0.08)] text-black hover:text-[#f78a06] hover:-translate-y-1 transition-all duration-300 group"
-            aria-label="GitHub Profile"
-          >
-            <Github className="w-[18px] h-[18px] md:w-[20px] md:h-[20px] group-hover:scale-110 transition-transform duration-300" strokeWidth={1.5} />
-          </Link>
-        </div>
-
-        <div
-          className="relative z-10 w-full"
-          style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
-        >
-          {/* Centered display heading */}
-          <motion.div
-            initial={{ opacity: 0, y: -14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="text-center"
-            style={{ marginBottom: "clamp(1.8rem, 4vw, 4rem)" }}
-          >
-            <h2 className="font-pastamore leading-tight flex flex-wrap items-baseline justify-center" style={{ letterSpacing: "-0.01em", columnGap: "clamp(0.6rem, 1.8vw, 1.8rem)" }}>
-              <span
-                className="text-black text-[6rem] sm:text-8xl md:text-[10rem] lg:text-[12.5rem]"
-              >
-                hello,
-              </span>
-              <span
-                className="text-[#FB9C28] text-[5rem] sm:text-6xl md:text-8xl lg:text-[9rem]"
-              >
-                this is shaurya.
-              </span>
-            </h2>
-          </motion.div>
-
-          {/* Hairline */}
-          <div className="w-full h-px bg-black/[0.07]" style={{ marginBottom: "clamp(1.2rem,3vw,3rem)" }} />
-
-          {/* 4-column meta bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 140px), 1fr))",
-              gap: "clamp(1rem,2.5vw,2.5rem)",
-              marginBottom: "clamp(1.2rem,3vw,3rem)",
-              paddingBottom: "clamp(1rem,2.2vw,2.2rem)",
-              borderBottom: "1px solid rgba(0,0,0,0.06)",
-            }}
-          >
-            {[
-              { label: "Location", value: "Noida, Uttar Pradesh", sub: "GMT +5:30", accent: false },
-              { label: "Email", value: "shauryatiwari120@gmail.com", sub: null, accent: false },
-              { label: "Status", value: "Open to Internship", sub: "& Part-time roles", accent: true },
-              { label: "Role", value: "Software Engineer", sub: "AI / ML · Full-Stack", accent: false },
-            ].map(({ label, value, sub, accent }) => (
-              <div key={label}>
-                <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-1">{label}</p>
-                <p className={`text-xs sm:text-sm md:text-base ${accent ? "font-medium text-[#FB9C28]" : "text-black/70"}`}>{value}</p>
-                {sub && <p className="text-black/40 text-[10px] sm:text-xs md:text-sm">{sub}</p>}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left — Editorial Headline & Hairline Facts */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden pb-1">
+                <h2 className="about-headline font-editorial font-normal tracking-[-0.03em] leading-[1.06] text-black text-[2.4rem] sm:text-5xl md:text-[3.3rem]">
+                  Shaurya Tiwari,{" "}
+                  <span className="italic text-[#d97706]">
+                    building AI systems &amp; production web software.
+                  </span>
+                </h2>
               </div>
-            ))}
-          </motion.div>
 
-          {/* Bio + Interests */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.18 }}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-              gap: "clamp(1.5rem,4vw,4rem)",
-              alignItems: "start",
-            }}
-          >
-            <div>
-              <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-3">Biography</p>
-              {[
-                "I operate across the entire technology stack, balancing heavy data computation with pixel-perfect frontend design. I specialize in building complex AI systems — from model training, LLM fine-tuning, and Deep Learning to deploying intelligent RAG architectures using modern MLOps.",
-                "I pair this AI expertise with robust full-stack engineering using Next.js, Node.js, and DevOps workflows to build scalable, zero-downtime applications. Engineering, for me, is as much an art as a science.",
-                "When I'm not writing code or deploying containers, I'm exploring the latest research in Deep Learning and building scalable open-source tools. I believe true innovation lives at the intersection of structured logic and creative problem-solving.",
-              ].map((p, i) => (
-                <p key={i} className={`text-black/60 leading-relaxed text-xs sm:text-sm md:text-base ${i < 2 ? "mb-3" : ""}`}>{p}</p>
-              ))}
+              <dl className="mt-10 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-code text-xs text-black/45">Location</dt>
+                  <dd className="font-body text-sm text-black/85 text-right">
+                    Noida, UP · GMT +5:30
+                  </dd>
+                </div>
+                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-code text-xs text-black/45">Phone</dt>
+                  <dd>
+                    <a
+                      href="tel:+917065649910"
+                      className="font-code text-xs sm:text-sm text-black/85 hover:text-[#d97706] transition-colors focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
+                    >
+                      +91 7065649910
+                    </a>
+                  </dd>
+                </div>
+                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-code text-xs text-black/45">Email</dt>
+                  <dd className="min-w-0">
+                    <a
+                      href="mailto:shauryatiwari120@gmail.com"
+                      className="font-body text-sm text-black/85 hover:text-[#d97706] transition-colors break-all focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
+                    >
+                      shauryatiwari120@gmail.com
+                    </a>
+                  </dd>
+                </div>
+                <div className="about-fact py-3.5 flex items-baseline justify-between gap-4">
+                  <dt className="font-code text-xs text-black/45">Availability</dt>
+                  <dd className="inline-flex items-center gap-2 font-body text-sm font-medium text-black">
+                    <span aria-hidden="true" className="w-2 h-2 bg-[#FB9C28]" />
+                    <span>Open to AI/ML &amp; Full-Stack roles</span>
+                  </dd>
+                </div>
+              </dl>
             </div>
-            <div>
-              <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[9px] sm:text-[10px] md:text-xs mb-3">Interests</p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "clamp(0.3rem,0.7vw,0.6rem)" }}>
-                {["Gen AI", "ML", "UI/UX", "Backend", "DevOps", "Problem Solving", "DSA", "System Design"].map((t) => (
-                  <span key={t} className="border border-black/10 text-black/50 font-mono uppercase tracking-widest text-[8px] sm:text-[9px] md:text-xs px-2 py-1">{t}</span>
+
+            {/* Right — Resume Summary & Academic Record */}
+            <div className="lg:col-span-7">
+              <p className="about-copy font-code text-xs text-black/45 mb-4">
+                Summary
+              </p>
+              <p className="about-copy font-body text-base sm:text-lg md:text-[19px] text-black/85 leading-[1.72] max-w-[62ch] mb-5">
+                B.Tech Computer Science (AI/ML) student and Freelance Full-Stack Developer building toward an{" "}
+                <Highlighter color="neon" delay={100} layer={0}>
+                  end-to-end AI/ML
+                </Highlighter>{" "}
+                and{" "}
+                <Highlighter color="orange" delay={100} layer={1}>
+                  Generative AI
+                </Highlighter>{" "}
+                engineering career.
+              </p>
+              <p className="about-copy font-body text-base sm:text-lg md:text-[19px] text-black/65 leading-[1.72] max-w-[62ch] mb-8">
+                Built and deployed web applications with CI/CD (GitHub Actions, Docker) and shipped computer vision and LLM-based projects. Beyond engineering, I draw portraits and publish essays.
+              </p>
+
+              <div className="about-copy flex flex-wrap items-center gap-6 pb-10 border-b border-black/[0.1]">
+                {[
+                  { label: "GitHub", href: "https://github.com/shaurya-tiwari", external: true },
+                  { label: "LinkedIn", href: "https://www.linkedin.com/in/shauryatiwari120/", external: true },
+                  { label: "Artworks", href: "/artworks", external: false },
+                  { label: "Articles", href: "/articles", external: false },
+                ].map(({ label, href, external }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="group inline-flex items-center gap-1.5 text-sm font-medium text-black border-b border-black/25 pb-0.5 hover:border-[#FB9C28] hover:text-[#d97706] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
+                  >
+                    <span>{label}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                    />
+                  </Link>
                 ))}
               </div>
+
+              {/* Education */}
+              <div className="pt-8">
+                <p className="font-code text-xs text-black/45 mb-5">Education</p>
+                <div className="edu-grid grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  {EDUCATION.map((edu) => (
+                    <div
+                      key={edu.degree}
+                      className="edu-item group pt-4 border-t border-black/[0.14] hover:border-[#FB9C28] transition-colors duration-200"
+                    >
+                      <span className="font-code text-xs text-[#d97706] block mb-2 tabular-nums">
+                        {edu.period}
+                      </span>
+                      <h3 className="font-editorial text-xl tracking-[-0.01em] text-black leading-snug mb-1.5">
+                        {edu.degree}
+                      </h3>
+                      <p className="font-body text-sm text-black/65 mb-1">
+                        {edu.school}
+                      </p>
+                      <p className="font-code text-xs text-black/45">
+                        {edu.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
+      {/* ── Selected Work — Interactive Split Studio Stage ────────────── */}
+      <section
+        id="projects"
+        className="relative bg-[#f7f6f3] border-y border-black/[0.08] overflow-x-clip py-20 md:py-28 scroll-mt-12"
+      >
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <ChapterRail
+            index="02"
+            label="Selected Work"
+            meta="05 Featured Builds"
+          />
 
-      {/* ── Skills + Projects + Experience stacked over About ─────────── */}
-      <div className="relative">
-
-        {/* Skills */}
-        <div>
-          <SkillsSection />
-        </div>
-
-        {/* Projects */}
-        <section
-          id="projects"
-          className="relative bg-white overflow-hidden"
-          style={{
-            paddingTop: "clamp(3rem,6vw,6rem)",
-            paddingBottom: "clamp(3rem,6vw,6rem)",
-          }}
-        >
-          <div
-            className="relative z-10 w-full"
-            style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
-          >
-            {/* Heading — stays at top */}
-            <div className="text-center border-b border-black/[0.07]" style={{ paddingBottom: "clamp(1rem,2.5vw,2.5rem)", marginBottom: "clamp(1.5rem,3.5vw,3.5rem)" }}>
-              <h2 className="font-pastamore leading-none text-black" style={{ fontSize: "clamp(5rem, 14vw, 12rem)" }}>
-                Projects<span style={{ color: "#FB9C28" }}>.</span>
-              </h2>
-            </div>
-
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <GsapHeading
+              title="Selected"
+              italicWord="Work"
+              subtitle="Computer vision pipelines, real-time multiplayer systems, and RAG-based tools."
+            />
+            <span className="font-code text-xs text-black/45">
+              Select a project to inspect
+            </span>
           </div>
 
-          {/* ── Projects Showcase ── */}
-          <div className="w-full">
-            <ProjectsShowcase projects={PROJECTS} defaultIndex={0} />
-          </div>
-        </section>
-
-        {/* Experience */}
-        <div style={{ boxShadow: "0 -20px 50px rgba(0,0,0,0.10)" }}>
-          <Experience />
+          <ProjectsShowcase projects={PROJECTS} defaultIndex={0} />
         </div>
-      </div>
+      </section>
 
-      {/* ── Contact ──────────────────────────────────────────────────── */}
+      {/* ── Experience & Certifications ───────────────────────────────── */}
+      <Experience />
+
+      {/* ── Technical Specification Sheet ─────────────────────────────── */}
+      <SkillsSection />
+
+      {/* ── Contact — Architectural Split ─────────────────────────────── */}
       <section
         id="contact"
-        className="relative bg-white overflow-hidden"
-        style={{ paddingTop: "clamp(3rem,6vw,6rem)", paddingBottom: "clamp(3rem,6vw,6rem)" }}
+        className="relative bg-white overflow-x-clip py-20 md:py-28 scroll-mt-12"
       >
-        <svg aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full">
-          {[120, 240, 360, 480].map((r) => (
-            <circle key={r} cx="50%" cy="50%" r={r} fill="none" stroke="black" strokeWidth="0.6" style={{ opacity: 0.035 }} />
-          ))}
-        </svg>
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <ChapterRail
+            index="05"
+            label="Contact"
+            meta="Available for 2026–2027"
+          />
 
-        <div
-          className="relative z-10 w-full"
-          style={{ paddingLeft: "clamp(1.5rem,5vw,5rem)", paddingRight: "clamp(1.5rem,5vw,5rem)" }}
-        >
-          {/* Centered heading */}
-          <div className="text-center border-b border-black/[0.07] pb-6 sm:pb-8 mb-8 sm:mb-12">
-            <h2 className="font-pastamore leading-none text-black text-[5.5rem] sm:text-7xl md:text-[10rem] lg:text-[12rem]">
-              Contact<span style={{ color: "#FB9C28" }}>.</span>
-            </h2>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-5">
+              <GsapHeading
+                title="Let’s"
+                italicWord="connect"
+                className="mb-6"
+              />
 
-          {/* Two-column: stacks on mobile */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-              gap: "clamp(2rem,4vw,4rem)",
-              alignItems: "start",
-            }}
-          >
-            {/* Left — copy + links */}
-            <div>
-              <p className="text-black/55 leading-relaxed text-sm md:text-base lg:text-lg mb-6 sm:mb-10">
-                Looking for a Software Engineer × AI/ML Engineer for internships or technical collaboration?{" "}
-                <Highlighter color="sky" delay={600}>Let&apos;s connect</Highlighter>.
+              <p className="font-body text-black/65 leading-relaxed text-base md:text-lg mb-8 max-w-md">
+                Open to AI/ML engineering internships, full-stack roles, and technical collaborations.{" "}
+                <Highlighter color="sky" delay={140} layer={0}>
+                  Reach out directly
+                </Highlighter>
+                .
               </p>
-              <div className="flex flex-col gap-4 sm:gap-6">
+
+              <div className="contact-list divide-y divide-black/[0.08] border-y border-black/[0.08]">
                 {[
-                  { label: "EMAIL", href: "mailto:shauryatiwari120@gmail.com", text: "shauryatiwari120@gmail.com" },
-                  { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/", text: "shauryatiwari120" },
-                ].map(({ label, href, text }) => (
-                  <div key={label}>
-                    <p className="font-mono uppercase text-black/30 tracking-[0.3em] text-[10px] sm:text-xs mb-1">{label}</p>
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-black hover:text-[#FB9C28] transition-colors font-medium break-all text-sm sm:text-base md:text-lg">{text}</a>
-                  </div>
+                  {
+                    label: "Email",
+                    href: "mailto:shauryatiwari120@gmail.com",
+                    text: "shauryatiwari120@gmail.com",
+                    external: false,
+                  },
+                  {
+                    label: "Phone",
+                    href: "tel:+917065649910",
+                    text: "+91 7065649910",
+                    external: false,
+                  },
+                  {
+                    label: "LinkedIn",
+                    href: "https://www.linkedin.com/in/shauryatiwari120/",
+                    text: "linkedin.com/in/shauryatiwari120",
+                    external: true,
+                  },
+                  {
+                    label: "GitHub",
+                    href: "https://github.com/shaurya-tiwari",
+                    text: "github.com/shaurya-tiwari",
+                    external: true,
+                  },
+                ].map(({ label, href, text, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="contact-row group flex items-center justify-between gap-4 py-4 text-black hover:text-[#d97706] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
+                  >
+                    <div className="min-w-0">
+                      <span className="block font-code text-[11px] text-black/45 mb-0.5">
+                        {label}
+                      </span>
+                      <span className="block font-body text-sm sm:text-base font-medium truncate">
+                        {text}
+                      </span>
+                    </div>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="w-4 h-4 shrink-0 text-black/35 group-hover:text-[#FB9C28] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 motion-reduce:transform-none"
+                    />
+                  </a>
                 ))}
               </div>
             </div>
 
-            {/* Right — form */}
-            <ContactForm />
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── Footer ───────────────────────────────────────────────────── */}
-      <footer className="bg-black text-white px-6 py-6 md:px-20 md:py-14">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))",
-            gap: "clamp(1rem,2vw,2rem)",
-            alignItems: "center",
-          }}
-        >
-          <span className="font-black uppercase tracking-tight text-white text-base sm:text-xl md:text-2xl">SHAURYA TIWARI</span>
-          <div className="flex flex-wrap gap-4 sm:gap-7">
-            {[
-              { label: "GITHUB", href: "https://github.com/shaurya-tiwari" },
-              { label: "LINKEDIN", href: "https://www.linkedin.com/in/shauryatiwari120/" },
-              { label: "TWITTER", href: "https://x.com/Shauryatiwari77" },
-              { label: "INSTAGRAM", href: "https://www.instagram.com/thisisshaurya_" },
-            ].map(({ label, href }) => (
-              <Link key={label} href={href} target="_blank" className="font-mono uppercase text-white/40 hover:text-white transition-colors tracking-widest text-[9px] sm:text-[10px] md:text-xs">{label}</Link>
-            ))}
+      <footer className="footer-root bg-[#111111] text-white border-t border-white/[0.1] py-14 md:py-20 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-6 md:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-white/[0.1]">
+            <div>
+              <div className="overflow-hidden">
+                <p className="footer-wordmark font-editorial text-4xl sm:text-5xl md:text-6xl tracking-[-0.03em] text-white leading-none">
+                  Shaurya <span className="italic text-[#FB9C28]">Tiwari</span>
+                </p>
+              </div>
+              <p className="mt-3 font-code text-xs text-white/50">
+                AI/ML &amp; Full-Stack Engineer · Noida, IN
+              </p>
+            </div>
+
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-6"
+            >
+              {[
+                { label: "About", href: "#about" },
+                { label: "Work", href: "#projects" },
+                { label: "Experience", href: "#experience" },
+                { label: "Stack", href: "#skills" },
+                { label: "Artworks", href: "/artworks" },
+                { label: "Articles", href: "/articles" },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="font-body text-xs sm:text-sm text-white/65 hover:text-[#FB9C28] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
-          <p className="font-mono text-white/30 tracking-widest text-left sm:text-right text-[9px] sm:text-[10px] md:text-xs mt-4 sm:mt-0">© {new Date().getFullYear()} — NOIDA, IN</p>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p className="font-code text-xs text-white/45">
+              © {new Date().getFullYear()} Shaurya Tiwari
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              {[
+                { label: "GitHub", href: "https://github.com/shaurya-tiwari" },
+                { label: "LinkedIn", href: "https://www.linkedin.com/in/shauryatiwari120/" },
+                { label: "Twitter", href: "https://x.com/Shauryatiwari77" },
+                { label: "Instagram", href: "https://www.instagram.com/thisisshaurya_" },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-code text-xs text-white/55 hover:text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </footer>
     </div>
-  )
+  );
 }
-
-
-

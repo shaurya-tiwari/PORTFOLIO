@@ -13,16 +13,14 @@ export const Preloader = ({ children }: { children: React.ReactNode }) => {
             setProgress((prev) => {
                 if (prev >= 100) {
                     clearInterval(interval);
-                    // 1. Kick off the exit animation
-                    setTimeout(() => setIsLoading(false), 500);
-                    // 2. Signal that reveal is total after animation ends (1.2s exit + buffer)
-                    setTimeout(() => setIsEntryComplete(true), 2000);
+                    setTimeout(() => setIsLoading(false), 180);
+                    setTimeout(() => setIsEntryComplete(true), 1000);
                     return 100;
                 }
-                const increment = prev < 70 ? Math.random() * 10 : Math.random() * 2;
+                const increment = prev < 70 ? Math.random() * 14 + 5 : Math.random() * 8 + 3;
                 return Math.min(100, prev + increment);
             });
-        }, 80);
+        }, 55);
 
         return () => clearInterval(interval);
     }, [setIsLoading, setIsEntryComplete]);
@@ -37,9 +35,9 @@ export const Preloader = ({ children }: { children: React.ReactNode }) => {
                         exit={{
                             y: "-100vh",
                             transition: {
-                                duration: 1,
+                                duration: 0.8,
                                 ease: [0.76, 0, 0.24, 1],
-                                delay: 0.2
+                                delay: 0.08
                             }
                         }}
                         className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
@@ -74,6 +72,7 @@ export const Preloader = ({ children }: { children: React.ReactNode }) => {
 
                         {/* Shutter Reveal SVG */}
                         <svg
+                            aria-hidden="true"
                             className="absolute top-0 left-0 w-full h-[calc(100vh+600px)] pointer-events-none overflow-visible"
                             viewBox="0 0 100 100"
                             preserveAspectRatio="none"

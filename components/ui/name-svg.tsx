@@ -23,6 +23,8 @@ export function NameSVG({ className }: { className?: string }) {
       {/* ── Orange name — always fully painted, mask punches out counter-strokes ── */}
       <svg
         viewBox="0 0 2048 1365"
+        role="img"
+        aria-label="Shaurya"
         style={{ display: "block", width: "100%", height: "auto" }}
         preserveAspectRatio="xMidYMid meet"
       >
