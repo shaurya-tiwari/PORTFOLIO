@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import Image from "next/image";
+import Image, { type ImageLoaderProps } from "next/image";
 import { motion } from "framer-motion";
 import type { CloudinaryImage } from "@/lib/cloudinary-types";
 
@@ -18,6 +18,25 @@ function capitalize(str: string): string {
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+function cloudinaryLoader({ src, width, quality }: ImageLoaderProps): string {
+  if (!src.includes("res.cloudinary.com")) {
+    return src;
+  }
+
+  const q = quality ?? 75;
+  const clampedWidth = Math.min(Math.max(width, 1), 1600);
+  const transform = `f_webp,q_${q},c_limit,w_${clampedWidth}`;
+
+  if (src.includes("/upload/f_webp,q_auto,c_limit,w_1600/")) {
+    return src.replace(
+      "/upload/f_webp,q_auto,c_limit,w_1600/",
+      `/upload/${transform}/`
+    );
+  }
+
+  return src.replace("/upload/", `/upload/${transform}/`);
+}
+
 // ──────────────────────────────────────────────────────────────────────────────
 // Lightbox Component (unchanged logic, updated CSS class names)
 // ──────────────────────────────────────────────────────────────────────────────
@@ -31,19 +50,15 @@ function Lightbox({
   onClose: () => void;
 }) {
   const [current, setCurrent] = useState(index);
-  const [loaded, setLoaded] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   const prev = useCallback(() => {
-    setLoaded(false);
     setCurrent((c) => (c - 1 + images.length) % images.length);
   }, [images.length]);
 
   const next = useCallback(() => {
-    setLoaded(false);
     setCurrent((c) => (c + 1) % images.length);
   }, [images.length]);
-
-  useEffect(() => { setLoaded(false); }, [current]);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -59,7 +74,10 @@ function Lightbox({
     };
   }, [onClose, prev, next]);
 
-  const img = images[current];
+  const safeIndex = images.length > 0 ? current % images.length : 0;
+  const img = images[safeIndex];
+  if (!img) return null;
+  const loaded = loadedSrc === img.secure_url;
 
   return (
     <div
@@ -69,7 +87,7 @@ function Lightbox({
       aria-modal="true"
     >
       <button className="lb-close" onClick={onClose}>✕</button>
-      <div className="lb-counter">{current + 1} / {images.length}</div>
+      <div className="lb-counter">{safeIndex + 1} / {images.length}</div>
       <button className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); prev(); }}>‹</button>
       
       <div className="lb-img-wrap" onClick={(e) => e.stopPropagation()}>
@@ -77,13 +95,15 @@ function Lightbox({
           <div className="lb-spinner"><div className="lb-spinner-ring" /></div>
         )}
         <Image
-          key={img.public_id}
+          key={img.secure_url}
+          loader={cloudinaryLoader}
           src={img.secure_url}
           alt={img.display_name}
           width={img.width}
           height={img.height}
           className={`lb-img ${loaded ? "lb-img--loaded" : ""}`}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setLoadedSrc(img.secure_url)}
+          onError={() => setLoadedSrc(img.secure_url)}
           priority
           quality={90}
           sizes="(max-width: 768px) 100vw, 90vw"
@@ -127,6 +147,8 @@ function MasonryCard({
         aria-label={`Open ${image.display_name}`}
       >
         <Image
+          key={image.secure_url}
+          loader={cloudinaryLoader}
           src={image.secure_url}
           alt={image.display_name}
           width={image.width}

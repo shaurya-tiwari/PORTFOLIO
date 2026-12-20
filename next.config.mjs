@@ -5,6 +5,7 @@ const nextConfig = {
   trailingSlash: false,
 
   images: {
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

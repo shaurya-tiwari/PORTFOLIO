@@ -32,9 +32,22 @@ export const BASE_ARTWORK_FOLDERS = [
   "paintings",
 ] as const;
 
+export const ROOT_ARTWORKS_FOLDER = "more artworks";
+
 export function toDisplayName(folder: string): string {
   return folder
-    .split(" ")
+    .replace(/[/_-]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
+}
+
+export function toSectionId(folder: string): string {
+  return `section-${folder
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")}`;
 }

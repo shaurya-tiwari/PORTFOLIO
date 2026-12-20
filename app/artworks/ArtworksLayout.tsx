@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Cursor } from "@/components/shared/cursor";
-import { toDisplayName } from "@/lib/cloudinary-types";
+import { toDisplayName, toSectionId } from "@/lib/cloudinary-types";
 import type { ReactNode } from "react";
 
 
@@ -72,7 +72,7 @@ export default function ArtworksLayout({ children, folders }: { children: ReactN
             {folders.map((folder) => (
               <a
                 key={folder}
-                href={`#section-${folder.replace(/\s+/g, "-")}`}
+                href={`#${toSectionId(folder)}`}
                 className="inline-flex items-center gap-1.5 font-mono uppercase tracking-widest text-black/40 hover:text-[#f78a06] transition-colors"
                 style={{ fontSize: "clamp(0.5rem, 0.8vw, 0.65rem)" }}
               >
