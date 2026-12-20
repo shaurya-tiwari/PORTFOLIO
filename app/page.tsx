@@ -454,10 +454,10 @@ export default function Portfolio() {
       {/* ── Section 3: Projects ─────────────────────────────────────────── */}
       <section
         id="projects"
-        className="relative bg-[#e9eae3] border-y border-black/[0.08] overflow-x-clip py-14 md:py-20 scroll-mt-12"
+        className="relative bg-[#e9eae3] border-y border-black/[0.08] overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
-          <GsapHeading title="Projects" className="mb-8 md:mb-10" />
+        <div className="mx-auto max-w-7xl px-2.5 sm:px-6 md:px-12">
+          <GsapHeading title="Projects" className="mb-5 sm:mb-8 md:mb-10 px-1.5 sm:px-0" />
 
           <ProjectsShowcase projects={PROJECTS} defaultIndex={0} />
         </div>
@@ -469,19 +469,19 @@ export default function Portfolio() {
       {/* ── Section 5: Reference 3 Swiss Monumental "Contact me" ─────────── */}
       <section
         id="contact"
-        className="relative bg-white border-t border-black/[0.08] overflow-x-clip pt-16 md:pt-28 pb-12 scroll-mt-12"
+        className="relative bg-white border-t border-black/[0.08] overflow-x-clip pt-10 sm:pt-16 md:pt-28 pb-8 sm:pb-12 scroll-mt-12"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
           {/* Monumental Display Headline */}
-          <div className="overflow-hidden pb-3 mb-10 md:mb-14 border-b border-black/[0.08]">
-            <h2 className="contact-giant-title font-body font-bold tracking-[-0.045em] leading-[0.94] text-black text-[3.1rem] sm:text-[5rem] md:text-[6.2rem] lg:text-[7.5rem]">
+          <div className="overflow-hidden pb-2.5 sm:pb-3 mb-6 sm:mb-10 md:mb-14 border-b border-black/[0.08]">
+            <h2 className="contact-giant-title font-body font-bold tracking-[-0.045em] leading-[0.94] text-black text-[2.45rem] sm:text-[5rem] md:text-[6.2rem] lg:text-[7.5rem]">
               Contact me
             </h2>
           </div>
 
-          {/* Swiss 2-Column Split */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start pb-14 md:pb-24">
-            <div className="lg:col-span-4 space-y-6 pt-1">
+          {/* Swiss 2-Column Split (left meta PC-only so mobile goes straight into form cleanly) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-16 items-start pb-8 sm:pb-14 md:pb-24">
+            <div className="hidden lg:block lg:col-span-4 space-y-6 pt-1">
               <div className="contact-meta-item">
                 <p className="font-body text-xs text-black/45 mb-1">
                   Studio Base
@@ -509,19 +509,19 @@ export default function Portfolio() {
           </div>
 
           {/* Direct Email & Handles Strip */}
-          <div className="py-8 border-t border-black/[0.12] flex flex-col md:flex-row md:items-baseline justify-between gap-5">
+          <div className="py-5 sm:py-8 border-t border-black/[0.12] flex flex-col md:flex-row md:items-baseline justify-between gap-4 sm:gap-5">
             <a
               href="mailto:shauryatiwari120@gmail.com"
-              className="group inline-flex items-baseline gap-2 font-body font-bold tracking-[-0.03em] text-xl sm:text-3xl md:text-4xl text-black hover:text-[#d97706] transition-colors break-all"
+              className="group inline-flex items-baseline gap-2 font-body font-bold tracking-[-0.03em] text-lg sm:text-3xl md:text-4xl text-black hover:text-[#d97706] transition-colors break-all"
             >
               <span>shauryatiwari120@gmail.com</span>
               <ArrowUpRight
                 aria-hidden="true"
-                className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
 
-            <div className="flex flex-wrap items-center gap-6 font-body font-semibold text-sm text-black">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-body font-semibold text-xs sm:text-sm text-black">
               <Link
                 href="https://github.com/shaurya-tiwari"
                 target="_blank"
@@ -558,7 +558,7 @@ export default function Portfolio() {
           </div>
 
           {/* Closing Colophon Row */}
-          <footer className="pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-black/45">
+          <footer className="pt-4 sm:pt-6 border-t border-black/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs text-black/45">
             <div className="flex flex-wrap items-center gap-6">
               <span>© {new Date().getFullYear()} Shaurya Tiwari</span>
               <Link href="/artworks" className="hover:text-black transition-colors">

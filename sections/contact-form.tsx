@@ -78,7 +78,7 @@ export function ContactForm() {
 
   return (
     <div ref={formWrapRef} className="relative">
-      <form onSubmit={handleSubmit} className="space-y-8">
+      <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-8">
         <input
           type="text"
           name="_honeypot"
@@ -94,11 +94,11 @@ export function ContactForm() {
         />
 
         {/* Reference 3 Swiss underline fields */}
-        <div className="cf-line grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-1">
+        <div className="cf-line grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+          <div className="space-y-0.5 sm:space-y-1">
             <label
               htmlFor="contact-name"
-              className="block font-body text-xs font-medium text-black"
+              className="block font-body text-[11px] sm:text-xs font-medium text-black"
             >
               Name
             </label>
@@ -108,14 +108,14 @@ export function ContactForm() {
               placeholder="Your name"
               autoComplete="name"
               required
-              className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
+              className="h-9 sm:h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-0.5 sm:space-y-1">
             <label
               htmlFor="contact-email"
-              className="block font-body text-xs font-medium text-black"
+              className="block font-body text-[11px] sm:text-xs font-medium text-black"
             >
               Email
             </label>
@@ -126,15 +126,15 @@ export function ContactForm() {
               placeholder="you@domain.com"
               autoComplete="email"
               required
-              className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
+              className="h-9 sm:h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
             />
           </div>
         </div>
 
-        <div className="cf-line space-y-1">
+        <div className="cf-line space-y-0.5 sm:space-y-1">
           <label
             htmlFor="contact-subject"
-            className="block font-body text-xs font-medium text-black"
+            className="block font-body text-[11px] sm:text-xs font-medium text-black"
           >
             Subject
           </label>
@@ -143,14 +143,14 @@ export function ContactForm() {
             name="subject"
             placeholder="What's this about?"
             required
-            className="h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
+            className="h-9 sm:h-11 rounded-none border-0 border-b border-black/25 bg-transparent px-0 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
           />
         </div>
 
-        <div className="cf-line space-y-1">
+        <div className="cf-line space-y-0.5 sm:space-y-1">
           <label
             htmlFor="contact-message"
-            className="block font-body text-xs font-medium text-black"
+            className="block font-body text-[11px] sm:text-xs font-medium text-black"
           >
             Message
           </label>
@@ -158,17 +158,17 @@ export function ContactForm() {
             id="contact-message"
             name="message"
             placeholder="Brief note on what you have in mind…"
-            rows={3}
+            rows={2}
             required
-            className="resize-y min-h-[88px] rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2.5 text-sm sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
+            className="resize-y min-h-[64px] sm:min-h-[88px] rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2 sm:py-2.5 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
           />
         </div>
 
-        <div className="cf-line pt-2">
+        <div className="cf-line pt-1 sm:pt-2">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center rounded-full bg-[#111111] px-8 py-3 font-body text-xs sm:text-sm font-medium text-white hover:bg-[#FB9C28] hover:text-black active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2 motion-reduce:transition-none"
+            className="inline-flex items-center justify-center rounded-full bg-[#111111] px-6 py-2.5 sm:px-8 sm:py-3 font-body text-xs sm:text-sm font-medium text-white hover:bg-[#FB9C28] hover:text-black active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2 motion-reduce:transition-none"
           >
             {isSubmitting ? "Sending…" : "Submit"}
           </button>

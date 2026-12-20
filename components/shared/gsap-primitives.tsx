@@ -162,13 +162,13 @@ export function GsapHeading({
   return (
     <div
       ref={ref}
-      className={`pb-3.5 border-b ${
+      className={`pb-2.5 sm:pb-3.5 border-b ${
         dark ? "border-white/[0.12]" : "border-black/[0.08]"
       } ${className}`}
     >
       <div className="overflow-hidden">
         <h2
-          className={`gh-line font-body font-bold tracking-[-0.04em] leading-[1.02] text-3xl sm:text-4xl md:text-[2.75rem] ${
+          className={`gh-line font-body font-bold tracking-[-0.04em] leading-[1.02] text-[1.6rem] sm:text-4xl md:text-[2.75rem] ${
             dark ? "text-white" : "text-black"
           }`}
         >

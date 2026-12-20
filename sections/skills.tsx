@@ -73,26 +73,26 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      className="relative w-full bg-white border-t border-black/[0.08] overflow-x-clip py-14 md:py-20 scroll-mt-12"
+      className="relative w-full bg-white border-t border-black/[0.08] overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <GsapHeading title="Tech Stack & Skills" className="mb-8 md:mb-10" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+        <GsapHeading title="Tech Stack & Skills" className="mb-5 sm:mb-8 md:mb-10" />
 
-        <div className="cap-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7 sm:gap-y-9">
+        <div className="cap-grid grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-10 gap-y-4 sm:gap-y-9">
           {CAPABILITIES.map((cap) => (
             <div
               key={cap.index}
-              className="cap-row group pt-4 border-t border-black/[0.14] hover:border-[#FB9C28] transition-colors duration-200"
+              className="cap-row group pt-2.5 sm:pt-4 border-t border-black/[0.14] hover:border-[#FB9C28] transition-colors duration-200"
             >
-              <div className="flex items-baseline justify-between gap-2 mb-2">
-                <h3 className="font-editorial text-xl sm:text-2xl text-black tracking-[-0.015em]">
+              <div className="flex items-baseline justify-between gap-1.5 mb-1 sm:mb-2">
+                <h3 className="font-editorial text-[14px] sm:text-xl md:text-2xl text-black tracking-[-0.015em] leading-snug">
                   {cap.title}
                 </h3>
-                <span className="font-code text-xs text-black/40 group-hover:text-[#d97706] transition-colors tabular-nums">
+                <span className="font-code text-[10px] sm:text-xs text-black/40 group-hover:text-[#d97706] transition-colors tabular-nums shrink-0">
                   {cap.index}
                 </span>
               </div>
-              <p className="font-body text-[13px] sm:text-sm text-black/65 leading-[1.7]">
+              <p className="font-body text-[11px] sm:text-[13px] md:text-sm text-black/65 leading-[1.48] sm:leading-[1.7]">
                 {cap.items.join(" · ")}
               </p>
             </div>
