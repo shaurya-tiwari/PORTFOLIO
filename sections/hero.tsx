@@ -159,7 +159,10 @@ export function Hero() {
   useEffect(() => {
     if (!isEntryComplete) return
     registerGsap()
-    ScrollTrigger.refresh()
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
+    })
+    return () => cancelAnimationFrame(rafId)
   }, [isEntryComplete])
 
   // ── Quadtree Particle Canvas with GSAP Scroll Scatter ─────────────────────
@@ -540,7 +543,7 @@ export function Hero() {
     const setCanvasDimensions = () => {
       const nextWidth = canvas.clientWidth
       const nextHeight = canvas.clientHeight
-      if (!nextWidth || !nextHeight) return
+      if (!nextWidth || !nextHeight || nextWidth < 2 || nextHeight < 2) return
       if (
         Math.abs(nextWidth - width) < 2 &&
         Math.abs(nextHeight - height) < 2 &&
@@ -580,6 +583,7 @@ export function Hero() {
     }
 
     const pointerMoveHandler = (e: PointerEvent) => {
+      if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return
       if (rectDirty) syncCanvasRect()
       targetX = e.clientX - canvasLeft
       targetY = e.clientY - canvasTop

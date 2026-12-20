@@ -36,13 +36,11 @@ export function ProjectsShowcase({
 
   const active = projects[activeIndex] ?? projects[0];
 
-  // Scroll entrance + subtle desktop depth parallax
+  // Scroll entrance + subtle floating workspace depth on desktop
   useEffect(() => {
     registerGsap();
     const frame = frameRef.current;
     if (!frame || prefersReducedMotion()) return;
-
-    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -61,24 +59,25 @@ export function ProjectsShowcase({
           },
         }
       );
-
-      mm.add("(min-width: 1024px)", () => {
-        gsap.fromTo(
-          frame,
-          { y: 14 },
-          {
-            y: -14,
-            ease: "none",
-            scrollTrigger: {
-              trigger: frame,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.75,
-            },
-          }
-        );
-      });
     }, frame);
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      gsap.fromTo(
+        frame,
+        { y: 14 },
+        {
+          y: -14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: frame,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.75,
+          },
+        }
+      );
+    });
 
     return () => {
       mm.revert();

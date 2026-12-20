@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,6 +9,8 @@ import { ProjectsShowcase, type ShowcaseProject } from "@/components/ProjectsSho
 import { SkillsSection } from "@/sections/skills";
 import { Hero } from "@/sections/hero";
 import { Navbar } from "@/sections/navbar";
+import { Experience } from "@/sections/experience";
+import { ContactForm } from "@/sections/contact-form";
 import { Cursor } from "@/components/shared/cursor";
 import { ScrollProgress } from "@/components/shared/scroll-progress";
 import { Highlighter } from "@/components/ui/highlighter";
@@ -19,15 +20,6 @@ import {
   ParallaxLayer,
 } from "@/components/shared/gsap-primitives";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
-
-const Experience = dynamic(
-  () => import("@/sections/experience").then((mod) => mod.Experience),
-  { ssr: true }
-);
-const ContactForm = dynamic(
-  () => import("@/sections/contact-form").then((mod) => mod.ContactForm),
-  { ssr: true }
-);
 
 const PROJECTS: ShowcaseProject[] = [
   {
@@ -117,11 +109,15 @@ export default function Portfolio() {
   const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    try {
+      sessionStorage.removeItem("__chunk_reload");
+    } catch {
+      // Ignore private browsing storage restrictions
+    }
+
     registerGsap();
     const root = pageRef.current;
     if (!root || prefersReducedMotion()) return;
-
-    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       // ── Section 1: Reference 2 Layered About Entrance ─────────────────────
@@ -158,39 +154,6 @@ export default function Portfolio() {
           "-=0.65"
         );
 
-      mm.add("(min-width: 1024px)", () => {
-        gsap.fromTo(
-          ".about-bg-script",
-          { y: 16 },
-          {
-            y: -26,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          ".about-glass-sheet",
-          { rotate: 2.3, y: 26 },
-          {
-            rotate: 0.4,
-            y: -22,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#about",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.65,
-            },
-          }
-        );
-      });
-
       // ── Ref 3 Monumental "Contact me" Headline Reveal ─────────────────────
       gsap.fromTo(
         ".contact-giant-title",
@@ -225,6 +188,45 @@ export default function Portfolio() {
         }
       );
     }, root);
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      const bgScript = root.querySelector(".about-bg-script");
+      const glassSheet = root.querySelector(".about-glass-sheet");
+      if (bgScript) {
+        gsap.fromTo(
+          bgScript,
+          { y: 16 },
+          {
+            y: -26,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+      if (glassSheet) {
+        gsap.fromTo(
+          glassSheet,
+          { rotate: 2.3, y: 26 },
+          {
+            rotate: 0.4,
+            y: -22,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#about",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
+      }
+    });
 
     return () => {
       mm.revert();
