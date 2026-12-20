@@ -1,8 +1,7 @@
 "use client"
 
-import { useCallback, useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import Image from "next/image"
-import { ArrowDown } from "lucide-react"
 import { NameSVG } from "@/components/ui/name-svg"
 import { SpatialHashGrid } from "@/lib/spatial-grid"
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap, ScrollTrigger } from "@/lib/gsap"
@@ -10,8 +9,7 @@ import { useLoading } from "@/scripts/hooks/loading-context"
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Hero — interactive particle canvas with O(N) SpatialHashGrid partitioning.
-// Layout preserved intact; enhanced with GSAP layer-by-layer load choreography,
-// subtle highlighter ribbon wipes, and ScrollTrigger depth + particle scatter.
+// Layout preserved intact; blends smoothly into #about warm paper canvas.
 // ──────────────────────────────────────────────────────────────────────────────
 
 export function Hero() {
@@ -22,10 +20,6 @@ export function Hero() {
   const photoLayerRef = useRef<HTMLDivElement>(null)
   const particleLayerRef = useRef<HTMLDivElement>(null)
   const shadowLayerRef = useRef<HTMLDivElement>(null)
-  const accentWashRef = useRef<HTMLDivElement>(null)
-  const accentLineRef = useRef<HTMLDivElement>(null)
-  const cueRef = useRef<HTMLDivElement>(null)
-  const cueArrowRef = useRef<HTMLSpanElement>(null)
 
   // Driven by GSAP ScrollTrigger scrub (0 at Hero top -> 1 as Hero leaves view)
   const scatterStateRef = useRef({ progress: 0 })
@@ -33,15 +27,6 @@ export function Hero() {
   const isVisible = useRef(false)
   const animationFrameId = useRef<number>(0)
   const { isLoading, isEntryComplete } = useLoading()
-
-  const scrollToAbout = useCallback(() => {
-    const aboutEl = document.getElementById("about")
-    if (!aboutEl) return
-    aboutEl.scrollIntoView({
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-      block: "start",
-    })
-  }, [])
 
   // ── GSAP Layer-by-Layer Load Choreography ─────────────────────────────────
   useEffect(() => {
@@ -56,9 +41,6 @@ export function Hero() {
           photoLayerRef.current,
           particleLayerRef.current,
           shadowLayerRef.current,
-          accentWashRef.current,
-          accentLineRef.current,
-          cueRef.current,
         ].filter(Boolean),
         { clearProps: "clipPath,transform", opacity: 1 }
       )
@@ -68,27 +50,7 @@ export function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.12 })
 
-      // Layer 1: subtle warm highlighter wash sweeps across the lower band
-      if (accentWashRef.current) {
-        tl.fromTo(
-          accentWashRef.current,
-          { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 0.85, ease: GSAP_EASE.sweep },
-          0
-        )
-      }
-
-      // Layer 2: sharp orange editorial baseline rule follows directly behind
-      if (accentLineRef.current) {
-        tl.fromTo(
-          accentLineRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.72, ease: GSAP_EASE.editorial },
-          0.14
-        )
-      }
-
-      // Layer 3: NameSVG rises cleanly behind a vertical reveal mask
+      // Layer 1: NameSVG rises cleanly behind a vertical reveal mask
       if (nameLayerRef.current) {
         tl.fromTo(
           nameLayerRef.current,
@@ -100,21 +62,21 @@ export function Hero() {
             duration: 0.9,
             ease: GSAP_EASE.editorial,
           },
-          0.18
+          0.1
         )
       }
 
-      // Layer 4: Ground shadow blooms outward
+      // Layer 2: Ground shadow blooms outward
       if (shadowLayerRef.current) {
         tl.fromTo(
           shadowLayerRef.current,
           { scaleX: 0.35, opacity: 0 },
           { scaleX: 1, opacity: 1, duration: 0.75, ease: GSAP_EASE.settle },
-          0.32
+          0.24
         )
       }
 
-      // Layer 5: Portrait image settles smoothly into depth plane
+      // Layer 3: Portrait image settles smoothly into depth plane
       if (photoLayerRef.current) {
         tl.fromTo(
           photoLayerRef.current,
@@ -126,17 +88,17 @@ export function Hero() {
             duration: 0.95,
             ease: GSAP_EASE.editorial,
           },
-          0.26
+          0.18
         )
       }
 
-      // Layer 6: Interactive particle field fades in cleanly without scaling the canvas box
+      // Layer 4: Interactive particle field fades in cleanly without scaling the canvas box
       if (particleLayerRef.current) {
         tl.fromTo(
           particleLayerRef.current,
           { opacity: 0 },
           { opacity: 1, duration: 0.8, ease: GSAP_EASE.settle },
-          0.46
+          0.38
         )
       }
     }, container)
@@ -175,7 +137,7 @@ export function Hero() {
           0
         )
       }
-      // Scrub shared scalar read by the canvas loop so every circle scatters cleanly & reversibly
+      // Scrub shared scalar read by the canvas loop so every particle scatters cleanly & reversibly
       scrubTl.to(
         scatterStateRef.current,
         { progress: 1, ease: "none" },
@@ -188,61 +150,16 @@ export function Hero() {
           0
         )
       }
-      if (accentWashRef.current) {
-        scrubTl.to(
-          accentWashRef.current,
-          { scaleX: 1.08, opacity: 0, ease: "none" },
-          0
-        )
-      }
-      if (accentLineRef.current) {
-        scrubTl.to(
-          accentLineRef.current,
-          { opacity: 0, ease: "none" },
-          0
-        )
-      }
-      if (cueRef.current) {
-        scrubTl.to(
-          cueRef.current,
-          { opacity: 0, y: 12, ease: "none" },
-          0
-        )
-      }
     }, container)
 
     return () => ctx.revert()
   }, [])
 
-  // ── Scroll Cue Entrance + Ambient Bounce (after entry completes) ──────────
+  // ── Refresh ScrollTrigger once preloader finishes ─────────────────────────
   useEffect(() => {
-    registerGsap()
     if (!isEntryComplete) return
-
+    registerGsap()
     ScrollTrigger.refresh()
-
-    if (prefersReducedMotion()) return
-
-    const ctx = gsap.context(() => {
-      if (cueRef.current) {
-        gsap.fromTo(
-          cueRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.55, ease: GSAP_EASE.editorial }
-        )
-      }
-      if (cueArrowRef.current) {
-        gsap.to(cueArrowRef.current, {
-          y: 4,
-          duration: 0.9,
-          repeat: -1,
-          yoyo: true,
-          ease: GSAP_EASE.soft,
-        })
-      }
-    }, containerRef)
-
-    return () => ctx.revert()
   }, [isEntryComplete])
 
   // ── Quadtree Particle Canvas with GSAP Scroll Scatter ─────────────────────
@@ -638,8 +555,9 @@ export function Hero() {
         rectDirty = true
         return
       }
-      // Cap DPR at 2 so 3x Retina mobile screens don't allocate huge off-screen textures
-      devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+      // Cap DPR tightly on mobile (1.5x max) to avoid giant offscreen GPU buffers on mobile back nav
+      const isSmallScreen = window.innerWidth < 768
+      devicePixelRatio = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2)
       width = nextWidth
       height = nextHeight
       canvas.width = width * devicePixelRatio
@@ -864,6 +782,9 @@ export function Hero() {
       window.removeEventListener("scroll", markRectDirty)
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       observer.unobserve(container)
+      // Explicitly release canvas GPU backing buffer on route change so mobile back nav won't OOM
+      canvas.width = 0
+      canvas.height = 0
     }
   }, [])
 
@@ -885,19 +806,6 @@ export function Hero() {
             max-w-[1100px]"
           style={{ overflow: "visible" }}
         >
-          {/* ── Subtle layered highlighter sweep behind hero baseline ── */}
-          <div
-            ref={accentWashRef}
-            aria-hidden="true"
-            className="hidden md:block pointer-events-none absolute left-[-6%] right-[-6%] bottom-[12%] h-[18%] origin-left"
-            style={{
-              zIndex: 0,
-              background:
-                "linear-gradient(90deg, rgba(251, 156, 40, 0.08) 0%, rgba(251, 204, 64, 0.06) 58%, rgba(251, 156, 40, 0) 100%)",
-              transform: "scaleX(0)",
-            }}
-          />
-
           {/* ── Original particle band reference (defines exact initial spawn rect) ── */}
           <div
             ref={spawnBandRef}
@@ -906,10 +814,10 @@ export function Hero() {
             style={{ zIndex: 1 }}
           />
 
-          {/* ── Expanded unclipped canvas so circles can scatter across the full Hero viewport ── */}
+          {/* ── Expanded unclipped canvas so particles scatter freely (capped on mobile to save GPU RAM) ── */}
           <div
             ref={particleLayerRef}
-            className="absolute pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[115%] md:w-[170%] h-[210%] md:h-[220%]"
+            className="absolute pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78%] md:w-[170%] h-[160%] md:h-[220%]"
             style={{ zIndex: 1 }}
           >
             <canvas
@@ -968,37 +876,15 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Crisp baseline editorial rule animated via GSAP ── */}
+      {/* ── Seamless atmospheric transition into #about (#f4f3ef warm paper) ── */}
       <div
-        ref={accentLineRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-[#FB9C28]/45 origin-left z-10"
-        style={{ transform: "scaleX(0)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 md:h-52 bg-gradient-to-b from-transparent via-[#f4f3ef]/45 to-[#f4f3ef] z-[1]"
       />
-
-      {/* ── Subtle bottom scroll cue (fades immediately on scroll) ── */}
-      {isEntryComplete && (
-        <div
-          ref={cueRef}
-          className="absolute bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-20 will-change-transform"
-        >
-          <button
-            type="button"
-            onClick={scrollToAbout}
-            aria-label="Scroll to about section"
-            className="group inline-flex flex-col items-center gap-1.5 px-3 py-1 font-code text-[10px] uppercase tracking-[0.25em] text-black/45 transition-colors duration-200 hover:text-black focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4 motion-reduce:transition-none"
-          >
-            <span>Scroll</span>
-            <span
-              ref={cueArrowRef}
-              aria-hidden="true"
-              className="inline-flex text-[#FB9C28]"
-            >
-              <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.6} />
-            </span>
-          </button>
-        </div>
-      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 md:h-14 bg-gradient-to-b from-transparent to-[#f4f3ef] z-[4]"
+      />
     </div>
   )
 }

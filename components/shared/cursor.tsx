@@ -14,15 +14,9 @@ export function Cursor() {
   const smoothY = useSpring(mouseY, { damping: 20, stiffness: 300, mass: 0.5 });
 
   useEffect(() => {
-    // Only enable custom cursor for devices with mouse/fine pointer
+    // Only enable custom cursor and listeners for devices with mouse/fine pointer
     const mediaQuery = window.matchMedia("(pointer: fine)");
     setIsPointerFine(mediaQuery.matches);
-
-    const handleMediaChange = (e: MediaQueryListEvent) => {
-      setIsPointerFine(e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleMediaChange);
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
@@ -34,13 +28,27 @@ export function Cursor() {
       setIsVisible(false);
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.body.addEventListener("mouseleave", handleMouseLeave);
+    const syncListeners = (matches: boolean) => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      document.body.removeEventListener("mouseleave", handleMouseLeave);
+      if (matches) {
+        window.addEventListener("mousemove", handleMouseMove, { passive: true });
+        document.body.addEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+
+    syncListeners(mediaQuery.matches);
+
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      setIsPointerFine(e.matches);
+      syncListeners(e.matches);
+    };
+
+    mediaQuery.addEventListener("change", handleMediaChange);
 
     return () => {
       mediaQuery.removeEventListener("change", handleMediaChange);
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.body.removeEventListener("mouseleave", handleMouseLeave);
+      syncListeners(false);
     };
   }, [mouseX, mouseY]);
 

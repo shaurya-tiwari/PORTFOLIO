@@ -20,10 +20,10 @@ export default function ArtworksLayout({ children, folders }: { children: ReactN
     >
       <Cursor />
 
-      {/* Concentric ring decoration */}
+      {/* Concentric ring decoration (viewport-fixed so mobile doesn't rasterize 8000px SVG tiles) */}
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 w-full h-full"
+        className="pointer-events-none fixed inset-0 w-screen h-screen"
         xmlns="http://www.w3.org/2000/svg"
       >
         {[140, 280, 420, 560, 700, 840].map((r) => (

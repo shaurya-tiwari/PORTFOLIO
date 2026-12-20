@@ -249,7 +249,11 @@ export default function Portfolio() {
       {/* ── Section 1: Reference 2 Layered Studio + Center Character + Overlapping Glass "About" ── */}
       <section
         id="about"
-        className="relative bg-[#f4f3ef] border-t border-black/[0.08] overflow-x-clip py-7 sm:py-10 md:py-16 scroll-mt-12"
+        style={{
+          background:
+            "linear-gradient(180deg, #f4f3ef 0%, #f4f3ef 68%, #ffffff 100%)",
+        }}
+        className="relative overflow-x-clip py-7 sm:py-10 md:py-16 scroll-mt-12"
       >
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
           {/* Layer Grid: Desktop Left Copy (hidden on mobile) + Center Character (z-15) + Right Frosted Glass "About" (z-20) */}
@@ -454,7 +458,11 @@ export default function Portfolio() {
       {/* ── Section 3: Projects ─────────────────────────────────────────── */}
       <section
         id="projects"
-        className="relative bg-[#e9eae3] border-y border-black/[0.08] overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
+        style={{
+          background:
+            "linear-gradient(180deg, #e9eae3 0%, #e9eae3 76%, #ffffff 100%)",
+        }}
+        className="relative overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
       >
         <div className="mx-auto max-w-7xl px-2.5 sm:px-6 md:px-12">
           <GsapHeading title="Projects" className="mb-5 sm:mb-8 md:mb-10 px-1.5 sm:px-0" />
@@ -463,13 +471,13 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* ── Section 4: Experience + Compact Artworks & Writing ───────────── */}
+      {/* ── Section 4: Experience Timeline & Certifications ────────────────── */}
       <Experience />
 
       {/* ── Section 5: Reference 3 Swiss Monumental "Contact me" ─────────── */}
       <section
         id="contact"
-        className="relative bg-white border-t border-black/[0.08] overflow-x-clip pt-10 sm:pt-16 md:pt-28 pb-8 sm:pb-12 scroll-mt-12"
+        className="relative bg-white overflow-x-clip pt-10 sm:pt-16 md:pt-28 pb-8 sm:pb-12 scroll-mt-12"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
           {/* Monumental Display Headline */}

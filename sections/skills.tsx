@@ -73,7 +73,11 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      className="relative w-full bg-white border-t border-black/[0.08] overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
+      style={{
+        background:
+          "linear-gradient(180deg, #ffffff 0%, #ffffff 68%, #e9eae3 100%)",
+      }}
+      className="relative w-full overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
         <GsapHeading title="Tech Stack & Skills" className="mb-5 sm:mb-8 md:mb-10" />

@@ -4,17 +4,15 @@ import { memo, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
-import {
-  GsapHeading,
-  ParallaxLayer,
-} from "@/components/shared/gsap-primitives";
+import { GsapHeading } from "@/components/shared/gsap-primitives";
 import { Highlighter } from "@/components/ui/highlighter";
 
-const PRACTICE = [
+const EXPERIENCE_TIMELINE = [
   {
-    index: "01.",
+    index: "01",
     period: "Jul 2026 — Present",
-    partner: "Freelance",
+    active: true,
+    company: "Freelance",
     role: "Full-Stack Developer",
     domain: "hayateyecare.in",
     href: "https://hayateyecare.in",
@@ -34,14 +32,14 @@ const PRACTICE = [
         —combining Next.js, Cloudinary delivery, SEO, and automated CI/CD deploys.
       </>
     ),
-    offset: -14,
   },
   {
-    index: "02.",
-    period: "Oct – Dec 2026",
-    partner: "ROI Gains",
+    index: "02",
+    period: "Oct — Dec 2026",
+    active: false,
+    company: "ROI Gains",
     role: "Web Operations & AI Automation",
-    domain: "Noida · Ed-Tech Platform",
+    domain: "Noida · Ed-Tech",
     href: null,
     summary: (
       <>
@@ -52,7 +50,51 @@ const PRACTICE = [
         on live platform stability, backend bug resolution, and operational AI workflows.
       </>
     ),
-    offset: 16,
+  },
+];
+
+const CERTIFICATIONS = [
+  {
+    index: "01",
+    title: "Internship Completion Certificate",
+    issuer: "ROI Gains",
+    year: "Dec 2026",
+    href: "https://drive.google.com/file/d/1pqE0OoqtMtJb9wLN8Q8XU_woQrd3wvfJ/view?usp=sharing",
+  },
+  {
+    index: "02",
+    title: "AI/ML & Generative AI (Bedrock, RAG Pipelines, GenAI Fundamentals)",
+    issuer: "AWS",
+    year: "2025",
+    href: "https://drive.google.com/file/d/1iDbqKgR4bRpb_NWmz9XFzUXPGL38miTt/view?usp=sharing",
+  },
+  {
+    index: "03",
+    title: "Introduction to Generative AI",
+    issuer: "Google",
+    year: "2026",
+    href: "https://www.skills.google/public_profiles/ae4b4640-de5b-472f-b02d-5bfc38da8499/badges/27908157?utm_medium=social&utm_source=linkedin&utm_campaign=ql-social-share",
+  },
+  {
+    index: "04",
+    title: "Foundations of Prompt Engineering",
+    issuer: "AWS",
+    year: "2026",
+    href: "https://drive.google.com/file/d/1HqY5UJUvrajwy6_ZwbiodobYcbmkyKl5/view?usp=sharing",
+  },
+  {
+    index: "05",
+    title: "AI for Business Professionals",
+    issuer: "HP Foundation",
+    year: "2025",
+    href: null,
+  },
+  {
+    index: "06",
+    title: "Databases for Developers: Foundations (Insert, Update and Delete Review)",
+    issuer: "Oracle",
+    year: "Verified",
+    href: "https://drive.google.com/file/d/1u9zJsBhAHM3dtpPFXOBGqmdkPQpcX9jk/view?usp=sharing",
   },
 ];
 
@@ -65,17 +107,33 @@ export const Experience = memo(() => {
     if (!section || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
+      // Smooth ink stroke growth down the artistic timeline spine
       gsap.fromTo(
-        section.querySelectorAll(".practice-item"),
+        ".timeline-ink-progress",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".timeline-track",
+            start: "top 80%",
+            end: "bottom 70%",
+            scrub: 0.65,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        section.querySelectorAll(".timeline-entry"),
         { y: 20, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.1,
+          duration: 0.72,
+          stagger: 0.14,
           ease: GSAP_EASE.editorial,
           scrollTrigger: {
-            trigger: ".practice-grid",
+            trigger: ".timeline-track",
             start: "top 86%",
             once: true,
           },
@@ -83,16 +141,16 @@ export const Experience = memo(() => {
       );
 
       gsap.fromTo(
-        section.querySelectorAll(".studio-portal"),
-        { y: 22, opacity: 0 },
+        section.querySelectorAll(".cert-row"),
+        { y: 14, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.12,
+          duration: 0.55,
+          stagger: 0.06,
           ease: GSAP_EASE.editorial,
           scrollTrigger: {
-            trigger: ".portal-grid",
+            trigger: ".cert-list",
             start: "top 86%",
             once: true,
           },
@@ -107,141 +165,183 @@ export const Experience = memo(() => {
     <section
       ref={sectionRef}
       id="experience"
-      className="relative w-full bg-white overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
+      style={{
+        background:
+          "linear-gradient(180deg, #ffffff 0%, #ffffff 48%, #f7f6f2 76%, #ffffff 100%)",
+      }}
+      className="relative w-full overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
-        {/* ── Experience Section ── */}
-        <div className="pb-8 sm:pb-12 md:pb-20 border-b border-black/[0.08]">
-          <GsapHeading title="Experience" className="mb-5 sm:mb-8 md:mb-10" />
+        {/* ── Experience: Artistic Box-Free Vertical Ink Timeline ── */}
+        <div className="relative pb-10 sm:pb-14 md:pb-20">
+          <GsapHeading title="Experience" className="mb-6 sm:mb-10" />
 
-          <div className="practice-grid grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5 items-stretch">
-            {PRACTICE.map((item) => (
-              <ParallaxLayer key={item.index} offset={item.offset}>
-                <article className="practice-item h-full flex flex-col justify-between rounded-2xl sm:rounded-[20px] border border-black/[0.08] bg-[#f7f6f3] p-4 sm:p-7 transition-colors duration-300 hover:border-black/25">
-                  <div>
-                    <div className="flex items-baseline justify-between gap-2 mb-2.5 sm:mb-4 pb-2 sm:pb-3 border-b border-black/[0.08]">
-                      <span className="font-code text-[11px] sm:text-xs text-black/45 tabular-nums">
-                        {item.index}
-                      </span>
-                      <span className="font-code text-[11px] sm:text-xs text-black/50">
-                        {item.period}
-                      </span>
+          {/* Subtle artist contour ornament quietly behind upper-right whitespace */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 280 280"
+            className="pointer-events-none hidden md:block absolute right-0 top-14 w-[210px] opacity-[0.13]"
+            fill="none"
+          >
+            <circle cx="150" cy="140" r="105" stroke="#111111" strokeWidth="0.85" strokeDasharray="3 6" />
+            <circle cx="150" cy="140" r="64" stroke="#FB9C28" strokeWidth="1" />
+            <path
+              d="M28 210 C82 145 128 84 228 52"
+              stroke="#111111"
+              strokeWidth="0.95"
+            />
+          </svg>
+
+          <div className="timeline-track relative pl-6 sm:pl-10">
+            {/* Static base hairline spine */}
+            <div
+              aria-hidden="true"
+              className="absolute left-[8px] sm:left-[10px] -translate-x-1/2 top-3 bottom-3 w-px bg-black/[0.12]"
+            />
+            {/* GSAP animated warm ink progress overlay */}
+            <div
+              aria-hidden="true"
+              className="timeline-ink-progress origin-top absolute left-[8px] sm:left-[10px] -translate-x-1/2 top-3 bottom-3 w-[1.5px] bg-gradient-to-b from-[#FB9C28] via-black/45 to-black/15"
+            />
+
+            <div className="divide-y divide-black/[0.08]">
+              {EXPERIENCE_TIMELINE.map((item, idx) => (
+                <article
+                  key={item.index}
+                  className={`timeline-entry relative ${
+                    idx === 0 ? "pb-6 sm:pb-9 pt-1" : "pt-6 sm:pt-9 pb-2"
+                  }`}
+                >
+                  {/* Custom Geometric Node centered on the spine */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[16px] sm:-left-[30px] -translate-x-1/2 top-2 sm:top-2.5 flex items-center justify-center rounded-full bg-white ${
+                      item.active
+                        ? "w-[15px] h-[15px] sm:w-[19px] sm:h-[19px] border border-[#FB9C28]"
+                        : "w-[13px] h-[13px] sm:w-[17px] sm:h-[17px] border border-black/45"
+                    }`}
+                  >
+                    <span
+                      className={`rounded-full ${
+                        item.active
+                          ? "w-1.5 h-1.5 sm:w-2 sm:h-2 bg-[#FB9C28]"
+                          : "w-1 h-1 sm:w-1.5 sm:h-1.5 bg-black/70"
+                      }`}
+                    />
+                  </span>
+
+                  <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 md:gap-8 items-start">
+                    {/* Left Spine Metadata: Period + Role + Domain */}
+                    <div className="md:col-span-4 space-y-1">
+                      <div className="flex items-center gap-2 font-code text-[10.5px] sm:text-xs text-black/50 tabular-nums">
+                        <span className="text-[#d97706] font-semibold">{item.index}</span>
+                        <span>·</span>
+                        <span>{item.period}</span>
+                      </div>
+                      <p className="font-body text-xs sm:text-[13px] font-medium text-black/65">
+                        {item.role}
+                      </p>
+                      <p className="font-code text-[10.5px] sm:text-[11px] text-black/45 pt-0.5">
+                        {item.domain}
+                      </p>
                     </div>
 
-                    <h3 className="font-editorial text-lg sm:text-2xl tracking-[-0.02em] text-black leading-snug mb-0.5 sm:mb-1">
-                      {item.partner}
-                    </h3>
-                    <p className="font-body text-[11px] sm:text-xs text-black/45 mb-2 sm:mb-3">
-                      {item.role}
-                    </p>
+                    {/* Right Open Editorial Content (zero background boxes) */}
+                    <div className="md:col-span-8">
+                      <h3 className="font-editorial text-xl sm:text-3xl tracking-[-0.02em] text-black leading-[1.1] mb-2">
+                        {item.company}
+                      </h3>
 
-                    <p className="font-body text-xs sm:text-sm text-black/70 leading-[1.55] sm:leading-[1.65] mb-3.5 sm:mb-5">
-                      {item.summary}
-                    </p>
-                  </div>
+                      <p className="font-body text-xs sm:text-[14.5px] text-black/72 leading-[1.6] sm:leading-[1.7] max-w-[56ch]">
+                        {item.summary}
+                      </p>
 
-                  <div className="pt-2.5 sm:pt-3 border-t border-black/[0.08] flex items-center justify-between text-[11px] sm:text-xs">
-                    {item.href ? (
-                      <>
-                        <Link
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-code text-black/75 underline decoration-black/25 underline-offset-4 hover:text-[#d97706] hover:decoration-[#d97706] transition-colors"
-                        >
-                          {item.domain}
-                        </Link>
-                        <Link
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-black/20 px-2.5 py-0.5 sm:px-3 sm:py-1 font-body font-medium text-black hover:bg-black hover:text-white transition-colors duration-200"
-                        >
-                          <span>Visit live</span>
-                          <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                        </Link>
-                      </>
-                    ) : (
-                      <span className="font-code text-black/55">{item.domain}</span>
-                    )}
+                      {item.href && (
+                        <div className="mt-3">
+                          <Link
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/link inline-flex items-center gap-1.5 font-code text-[11px] sm:text-xs text-black underline decoration-black/25 underline-offset-4 hover:text-[#d97706] hover:decoration-[#d97706] transition-colors"
+                          >
+                            <span>{item.domain}</span>
+                            <ArrowUpRight
+                              className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </article>
-              </ParallaxLayer>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* ── Beyond Code: Compact Artworks & Articles Cards ── */}
+        {/* ── Certifications: Clean Box-Free Verified Credentials List ── */}
         <div className="pt-8 sm:pt-12 md:pt-20">
-          <GsapHeading title="Artworks & Writing" className="mb-5 sm:mb-8 md:mb-10" />
+          <GsapHeading title="Certifications" className="mb-5 sm:mb-8 md:mb-10" />
 
-          <div className="portal-grid grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-5 items-stretch">
-            {/* Artworks — Light Tinted Editorial Card */}
-            <ParallaxLayer offset={-12} className="md:col-span-7">
-              <Link
-                href="/artworks"
-                className="studio-portal group relative flex flex-col justify-between h-full rounded-2xl sm:rounded-[20px] border border-black/[0.09] bg-gradient-to-br from-[#eef4ea] via-[#f5f6f0] to-[#ebeae4] text-black p-4 sm:p-8 overflow-hidden transition-all duration-300 hover:border-black/25 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
-              >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 420 220"
-                  className="pointer-events-none hidden sm:block absolute right-[-10px] top-4 w-[240px] md:w-[290px] opacity-30 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-45"
-                  fill="none"
+          <div className="cert-list border-t border-black/[0.12] divide-y divide-black/[0.08]">
+            {CERTIFICATIONS.map((cert) => {
+              const inner = (
+                <>
+                  <span className="font-code text-[10.5px] sm:text-xs text-black/40 group-hover:text-[#d97706] transition-colors tabular-nums">
+                    {cert.index}
+                  </span>
+
+                  <div className="min-w-0 pr-2">
+                    <h3 className="font-body text-xs sm:text-[15px] font-medium text-black leading-snug group-hover:text-black">
+                      {cert.title}
+                    </h3>
+                    <p className="sm:hidden font-code text-[10px] text-black/50 mt-0.5">
+                      {cert.issuer} · {cert.year}
+                    </p>
+                  </div>
+
+                  <span className="hidden sm:block font-code text-xs text-black/55">
+                    {cert.issuer} · {cert.year}
+                  </span>
+
+                  <div className="flex items-center justify-end">
+                    {cert.href ? (
+                      <span className="inline-flex items-center gap-1 font-code text-[10.5px] sm:text-xs text-black underline decoration-black/25 underline-offset-4 group-hover:text-[#d97706] group-hover:decoration-[#d97706] transition-colors">
+                        <span className="hidden sm:inline">Certificate</span>
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    ) : (
+                      <span className="font-code text-[10.5px] sm:text-xs text-black/35">
+                        {cert.year}
+                      </span>
+                    )}
+                  </div>
+                </>
+              );
+
+              return cert.href ? (
+                <Link
+                  key={cert.index}
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5 rounded-lg hover:bg-[#f7f6f3]/75 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
                 >
-                  <circle cx="250" cy="110" r="88" stroke="#111111" strokeWidth="0.9" strokeDasharray="3 5" />
-                  <circle cx="250" cy="110" r="56" stroke="#FB9C28" strokeWidth="1" />
-                  <path
-                    d="M110 185 C155 140 190 70 245 48 C295 28 335 72 318 122 C304 164 252 178 214 146"
-                    stroke="#111111"
-                    strokeWidth="1.2"
-                  />
-                </svg>
-
-                <div className="relative z-10 flex items-center justify-between text-[11px] sm:text-xs font-code text-black/45 mb-3 sm:mb-8">
-                  <span>/artworks</span>
+                  {inner}
+                </Link>
+              ) : (
+                <div
+                  key={cert.index}
+                  className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5"
+                >
+                  {inner}
                 </div>
-
-                <div className="relative z-10">
-                  <h3 className="font-editorial text-lg sm:text-3xl tracking-[-0.025em] leading-[1.1] text-black mb-1.5 sm:mb-2 max-w-md">
-                    Charcoal portraits &amp; ink studies.
-                  </h3>
-                  <p className="font-body text-[11.5px] sm:text-sm text-black/65 max-w-md mb-3.5 sm:mb-5 leading-relaxed">
-                    Portrait drawings and mythology studies in graphite and ink.
-                  </p>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#19301e] px-3.5 py-1.5 sm:px-4 font-body text-[11px] sm:text-xs font-medium text-white group-hover:bg-[#FB9C28] group-hover:text-black transition-colors duration-200">
-                    <span>Open gallery</span>
-                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            </ParallaxLayer>
-
-            {/* Articles — Compact Matte Paper Card */}
-            <ParallaxLayer offset={14} className="md:col-span-5">
-              <Link
-                href="/articles"
-                className="studio-portal group flex flex-col justify-between h-full rounded-2xl sm:rounded-[20px] border border-black/[0.09] bg-[#f4f3ef] text-black p-4 sm:p-8 transition-all duration-300 hover:border-black/30 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4"
-              >
-                <div className="text-[11px] sm:text-xs font-code text-black/45 mb-3 sm:mb-8">
-                  /articles
-                </div>
-
-                <div>
-                  <h3 className="font-editorial text-lg sm:text-2xl tracking-[-0.02em] text-black leading-snug mb-1.5 sm:mb-2">
-                    How Your Brain Actually Finds Clarity.
-                  </h3>
-                  <p className="font-body text-[11.5px] sm:text-sm text-black/60 leading-relaxed mb-3.5 sm:mb-5">
-                    Essays on cognitive psychology, focus, and craft.
-                  </p>
-
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141619] px-3.5 py-1.5 sm:px-4 font-body text-[11px] sm:text-xs font-medium text-white group-hover:bg-[#FB9C28] group-hover:text-black transition-colors duration-200">
-                    <span>Read essays</span>
-                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            </ParallaxLayer>
+              );
+            })}
           </div>
         </div>
       </div>
