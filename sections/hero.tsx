@@ -374,16 +374,19 @@ export function Hero() {
         this.alpha = Math.max(0, 1 - clampedScatter * 0.92)
         this.size = this.baseSize * (1 - clampedScatter * 0.35)
 
+        const hoverRadius = isMobileViewport ? 85 : 105
         let closestPt: { x: number; y: number } | null = null
-        let minDist = isMobileViewport ? 85 : 105
+        let minDist = hoverRadius
+        let pushDx = 0
+        let pushDy = 0
 
-        // Normal mouse hover repulsion stays active at rest and resumes once returned
+        // Measure repulsion from stable home anchor so stationary cursors never cause boundary jitter
         if (scatterProgress < 0.15) {
-          const maxDistSq = minDist * minDist
+          const maxDistSq = hoverRadius * hoverRadius
           for (let i = 0; i < repellers.length; i++) {
             const pt = repellers[i]
-            const dx = pt.x - this.x
-            const dy = pt.y - this.y
+            const dx = pt.x - homeX
+            const dy = pt.y - homeY
             const distSq = dx * dx + dy * dy
 
             if (distSq < maxDistSq) {
@@ -391,44 +394,35 @@ export function Hero() {
               if (dist < minDist) {
                 minDist = dist
                 closestPt = pt
+                pushDx = dx
+                pushDy = dy
               }
             }
           }
         }
 
+        let desiredX = homeX
+        let desiredY = homeY
+
         if (closestPt && minDist > 0.01) {
-          const dx = closestPt.x - this.x
-          const dy = closestPt.y - this.y
-          const force = (105 - minDist) / 105
-          const directionX = (dx / minDist) * force * this.density
-          const directionY = (dy / minDist) * force * this.density
-          this.x -= directionX
-          this.y -= directionY
-          this.isActive = true
-        } else {
-          // Track ambient drift directly so steady motion does not stay falsely orange
-          this.x += driftDeltaX
-          this.y += driftDeltaY
-
-          const dx = this.x - homeX
-          const dy = this.y - homeY
-          const damping = scatterProgress > 0.01 ? 8 : 10
-
-          if (Math.abs(dx) > 0.05) {
-            this.x -= dx / damping
-          } else {
-            this.x = homeX
-          }
-
-          if (Math.abs(dy) > 0.05) {
-            this.y -= dy / damping
-          } else {
-            this.y = homeY
-          }
-
-          this.isActive =
-            scatterProgress > 0.02 || Math.abs(dx) > 2.0 || Math.abs(dy) > 2.0
+          const falloff = (hoverRadius - minDist) / hoverRadius
+          const maxPush = (isMobileViewport ? 32 : 46) + this.density * 0.55
+          const push = falloff * falloff * maxPush
+          desiredX -= (pushDx / minDist) * push
+          desiredY -= (pushDy / minDist) * push
         }
+
+        const followSpeed = closestPt ? 0.22 : scatterProgress > 0.01 ? 0.14 : 0.11
+        this.x += (desiredX - this.x) * followSpeed + driftDeltaX
+        this.y += (desiredY - this.y) * followSpeed + driftDeltaY
+
+        if (!closestPt && Math.abs(desiredX - this.x) <= 0.05) this.x = desiredX
+        if (!closestPt && Math.abs(desiredY - this.y) <= 0.05) this.y = desiredY
+
+        this.isActive =
+          scatterProgress > 0.02 ||
+          Math.abs(this.x - homeX) > 2.0 ||
+          Math.abs(this.y - homeY) > 2.0
 
         // Cache world-space corner/rim positions for both draw() and vertex mesh lines
         const s = this.size
@@ -579,18 +573,42 @@ export function Hero() {
     let mouseY = -1000
     let targetX = -1000
     let targetY = -1000
+    let pointerActive = false
 
     const markRectDirty = () => {
       rectDirty = true
     }
 
-    const mouseMoveHandler = (e: MouseEvent) => {
+    const pointerMoveHandler = (e: PointerEvent) => {
       if (rectDirty) syncCanvasRect()
       targetX = e.clientX - canvasLeft
       targetY = e.clientY - canvasTop
+      if (!pointerActive) {
+        mouseX = targetX
+        mouseY = targetY
+        pointerActive = true
+      }
     }
 
-    window.addEventListener("mousemove", mouseMoveHandler, { passive: true })
+    const pointerEndHandler = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") {
+        pointerActive = false
+      }
+    }
+
+    const pointerCancelHandler = () => {
+      pointerActive = false
+    }
+
+    const mouseLeaveHandler = () => {
+      pointerActive = false
+    }
+
+    window.addEventListener("pointerdown", pointerMoveHandler, { passive: true })
+    window.addEventListener("pointermove", pointerMoveHandler, { passive: true })
+    window.addEventListener("pointerup", pointerEndHandler, { passive: true })
+    window.addEventListener("pointercancel", pointerCancelHandler, { passive: true })
+    document.addEventListener("mouseleave", mouseLeaveHandler)
     window.addEventListener("scroll", markRectDirty, { passive: true })
 
     const interactionPoints: { x: number; y: number }[] = []
@@ -614,13 +632,15 @@ export function Hero() {
 
       ctx.clearRect(0, 0, width, height)
 
-      mouseX += (targetX - mouseX) * 0.1
-      mouseY += (targetY - mouseY) * 0.1
+      if (pointerActive) {
+        mouseX += (targetX - mouseX) * 0.18
+        mouseY += (targetY - mouseY) * 0.18
+      }
 
       const scatterProgress = scatterStateRef.current.progress
 
       interactionPoints.length = 0
-      if (mouseX > -500 && scatterProgress < 0.15) {
+      if (pointerActive && scatterProgress < 0.15) {
         interactionPoints.push({ x: mouseX, y: mouseY })
       }
 
@@ -778,7 +798,11 @@ export function Hero() {
       isDestroyed = true
       stopLoop()
       resizeObserver.disconnect()
-      window.removeEventListener("mousemove", mouseMoveHandler)
+      window.removeEventListener("pointerdown", pointerMoveHandler)
+      window.removeEventListener("pointermove", pointerMoveHandler)
+      window.removeEventListener("pointerup", pointerEndHandler)
+      window.removeEventListener("pointercancel", pointerCancelHandler)
+      document.removeEventListener("mouseleave", mouseLeaveHandler)
       window.removeEventListener("scroll", markRectDirty)
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       observer.unobserve(container)
@@ -814,10 +838,10 @@ export function Hero() {
             style={{ zIndex: 1 }}
           />
 
-          {/* ── Expanded unclipped canvas so particles scatter freely (capped on mobile to save GPU RAM) ── */}
+          {/* ── Expanded unclipped canvas covering full mobile spawnBand + scatter headroom ── */}
           <div
             ref={particleLayerRef}
-            className="absolute pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78%] md:w-[170%] h-[160%] md:h-[220%]"
+            className="absolute pointer-events-none left-[56%] md:left-1/2 top-[56%] md:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[82%] md:w-[170%] h-[215%] md:h-[220%]"
             style={{ zIndex: 1 }}
           >
             <canvas
