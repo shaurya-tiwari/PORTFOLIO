@@ -169,6 +169,7 @@ function MasonryCard({
           height={image.height}
           sizes="(max-width: 640px) 190px, (max-width: 1024px) 340px, 420px"
           className="masonry-img"
+          loading="lazy"
           decoding="async"
           quality={75}
         />

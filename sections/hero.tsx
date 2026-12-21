@@ -1270,6 +1270,15 @@ export function Hero() {
     }
     document.addEventListener("visibilitychange", handleVisibilityChange)
 
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (!e.persisted || isDestroyed) return
+      setCanvasDimensions()
+      startLoop()
+      registerGsap()
+      requestAnimationFrame(() => ScrollTrigger.refresh())
+    }
+    window.addEventListener("pageshow", handlePageShow)
+
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible.current = entries[0].isIntersecting
@@ -1288,6 +1297,7 @@ export function Hero() {
       isDestroyed = true
       stopLoop()
       resizeObserver.disconnect()
+      window.removeEventListener("pageshow", handlePageShow)
       window.removeEventListener("pointerdown", pointerMoveHandler)
       window.removeEventListener("pointermove", pointerMoveHandler)
       window.removeEventListener("pointerup", pointerEndHandler)

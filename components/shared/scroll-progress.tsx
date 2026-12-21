@@ -23,11 +23,13 @@ export function ScrollProgress() {
           end: "bottom bottom",
           scrub: prefersReducedMotion() ? true : 0.2,
           onUpdate: (self) => {
-            gsap.set(bar, { autoAlpha: self.scroll() > 80 ? 1 : 0 });
+            if (barRef.current) {
+              gsap.set(barRef.current, { autoAlpha: self.scroll() > 80 ? 1 : 0 });
+            }
           },
         },
       });
-    });
+    }, bar);
 
     return () => ctx.revert();
   }, []);

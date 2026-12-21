@@ -1,14 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { Preloader } from "@/components/shared/preloader";
 
-// Dynamically import the Preloader so it ONLY renders on the client.
-// Google's crawler will skip this entirely and see the real content behind it.
-const Preloader = dynamic(
-  () => import("@/components/shared/preloader").then((mod) => mod.Preloader),
-  { ssr: false }
-);
-
+// Render page children directly so SSR HTML and priority assets load at byte 0
+// without blocking the entire app behind a dynamic { ssr: false } boundary.
 export const PreloaderWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <Preloader>{children}</Preloader>;
+  return (
+    <>
+      <Preloader />
+      {children}
+    </>
+  );
 };

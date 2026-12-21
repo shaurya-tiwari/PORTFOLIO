@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 
 const CHUNK_ERR_RE =
-  /chunk|loading chunk|failed to fetch dynamically imported module|importing a module script failed/i;
+  /chunk|loading chunk|failed to fetch|load failed|networkerror|rsc|dynamically imported module|importing a module script failed/i;
 
 export default function AppError({
   error,
@@ -17,7 +17,7 @@ export default function AppError({
     console.error("[Portfolio Error]", error);
 
     const msg = error?.message ?? "";
-    if (CHUNK_ERR_RE.test(msg)) {
+    if (error?.name === "ChunkLoadError" || CHUNK_ERR_RE.test(msg)) {
       try {
         if (!sessionStorage.getItem("__chunk_reload")) {
           sessionStorage.setItem("__chunk_reload", "1");
