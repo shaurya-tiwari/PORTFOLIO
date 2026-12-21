@@ -17,7 +17,9 @@ export function Hero() {
   const spawnBandRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const nameLayerRef = useRef<HTMLDivElement>(null)
+  const nameGyroRef = useRef<HTMLDivElement>(null)
   const photoLayerRef = useRef<HTMLDivElement>(null)
+  const photoGyroRef = useRef<HTMLDivElement>(null)
   const particleLayerRef = useRef<HTMLDivElement>(null)
   const shadowLayerRef = useRef<HTMLDivElement>(null)
 
@@ -258,6 +260,14 @@ export function Hero() {
     )
     const edgeCounts = new Int32Array(EDGE_STYLES.length)
 
+    // Pre-allocated click/tap shockwave pulse ring buffer (zero GC allocations)
+    const MAX_WAVES = 4
+    const WAVE_DURATION_MS = 680
+    const waveX = new Float32Array(MAX_WAVES)
+    const waveY = new Float32Array(MAX_WAVES)
+    const waveBorn = new Float64Array(MAX_WAVES)
+    let waveSlot = 0
+
     let pCount = 0
     const spatialGrid = new SpatialHashGrid()
     const neighborBuf = new Int32Array(MAX_PARTICLES)
@@ -464,6 +474,21 @@ export function Hero() {
     let isTouchInteraction = false
     let touchHoldUntil = 0
     let lastFrameTime = 0
+    let downClientX = -1000
+    let downClientY = -1000
+    let downTime = 0
+    let latchedTri = -1
+    let snapX = 0
+    let snapY = 0
+    let snapUntil = 0
+
+    // Mobile gyroscope low-pass state (normalized -1..1 relative to initial resting tilt)
+    let gyroX = 0
+    let gyroY = 0
+    let targetGyroX = 0
+    let targetGyroY = 0
+    let baseBeta: number | null = null
+    let baseGamma: number | null = null
 
     const markRectDirty = () => {
       rectDirty = true
@@ -482,6 +507,11 @@ export function Hero() {
     const pointerMoveHandler = (e: PointerEvent) => {
       if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return
       if (e.type === "pointerdown" || rectDirty) syncCanvasRect()
+      if (e.type === "pointerdown") {
+        downClientX = e.clientX
+        downClientY = e.clientY
+        downTime = performance.now()
+      }
       lastClientX = e.clientX
       lastClientY = e.clientY
       const localX = e.clientX - canvasLeft
@@ -491,6 +521,7 @@ export function Hero() {
         pointerActive = false
         touchHoldUntil = 0
         isTouchInteraction = false
+        latchedTri = -1
         return
       }
       isTouchInteraction = isTouch
@@ -507,6 +538,22 @@ export function Hero() {
     }
 
     const pointerEndHandler = (e: PointerEvent) => {
+      const targetEl = e.target as HTMLElement | null
+      const hitInteractive = Boolean(targetEl?.closest("a, button, input, textarea"))
+      if (!hitInteractive && downTime > 0 && performance.now() - downTime < 420) {
+        if (rectDirty) syncCanvasRect()
+        const lx = e.clientX - canvasLeft
+        const ly = e.clientY - canvasTop
+        const moved = Math.hypot(e.clientX - downClientX, e.clientY - downClientY)
+        if (moved < 14 && isInsideVisibleHero(e.clientX, e.clientY, lx, ly)) {
+          waveX[waveSlot] = lx
+          waveY[waveSlot] = ly
+          waveBorn[waveSlot] = performance.now()
+          waveSlot = (waveSlot + 1) & (MAX_WAVES - 1)
+        }
+      }
+      downTime = 0
+
       if (e.pointerType !== "mouse" && pointerActive) {
         touchHoldUntil = performance.now() + 550
       }
@@ -516,12 +563,28 @@ export function Hero() {
       pointerActive = false
       touchHoldUntil = 0
       isTouchInteraction = false
+      latchedTri = -1
     }
 
     const mouseLeaveHandler = () => {
       pointerActive = false
       touchHoldUntil = 0
       isTouchInteraction = false
+      latchedTri = -1
+    }
+
+    const deviceOrientationHandler = (e: DeviceOrientationEvent) => {
+      if (reduceMotion || window.innerWidth >= 768) return
+      if (e.gamma === null || e.beta === null) return
+      if (baseBeta === null || baseGamma === null) {
+        baseBeta = e.beta
+        baseGamma = e.gamma
+        return
+      }
+      const dGamma = e.gamma - baseGamma
+      const dBeta = e.beta - baseBeta
+      targetGyroX = Math.max(-1, Math.min(1, dGamma / 22))
+      targetGyroY = Math.max(-1, Math.min(1, dBeta / 22))
     }
 
     window.addEventListener("pointerdown", pointerMoveHandler, { passive: true })
@@ -532,6 +595,11 @@ export function Hero() {
     document.addEventListener("mouseleave", mouseLeaveHandler)
     window.addEventListener("scroll", markRectDirty, { passive: true })
     window.addEventListener("resize", markRectDirty, { passive: true })
+    if (typeof DeviceOrientationEvent !== "undefined") {
+      window.addEventListener("deviceorientation", deviceOrientationHandler, {
+        passive: true,
+      })
+    }
 
     let isDestroyed = false
     let isRunning = false
@@ -633,6 +701,23 @@ export function Hero() {
       const baseMaxPush = isMobileViewport ? 110 : 135
       const allowRepel = cursorLive
 
+      // Smooth 3-plane mobile gyroscope parallax across NameSVG, particles, and portrait
+      gyroX += (targetGyroX - gyroX) * 0.08 * dt
+      gyroY += (targetGyroY - gyroY) * 0.08 * dt
+      if (Math.abs(gyroX) > 0.002 || Math.abs(gyroY) > 0.002) {
+        if (nameGyroRef.current) {
+          // Account for mobile 90deg clockwise rotation so parallax aligns with physical tilt
+          nameGyroRef.current.style.transform = `translate3d(${(gyroY * 4.5).toFixed(1)}px, ${(-gyroX * 5.5).toFixed(1)}px, 0)`
+        }
+        if (photoGyroRef.current) {
+          photoGyroRef.current.style.transform = `translate3d(${(-gyroX * 6.5).toFixed(1)}px, ${(-gyroY * 5.0).toFixed(1)}px, 0)`
+        }
+      }
+
+      const maxWaveR = isMobileViewport ? 185 : 275
+      const waveBand = 34
+      const waveStrength = isMobileViewport ? 36 : 48
+
       // Pass 1: Physics integration + C_3 rotational symmetry + SpatialHashGrid insertion
       for (let i = 0; i < len; i++) {
         let flags = pFlags[i]
@@ -730,6 +815,7 @@ export function Hero() {
         let desiredX = homeX
         let desiredY = homeY
         let hasRepel = false
+        let waveHit = false
 
         if (allowRepel) {
           const rdx = mouseX - homeX
@@ -743,6 +829,28 @@ export function Hero() {
             desiredX -= rdx * push
             desiredY -= rdy * push
             hasRepel = true
+          }
+        }
+
+        // Radial shockwave pulse deflection during click/tap ripple
+        for (let w = 0; w < MAX_WAVES; w++) {
+          const born = waveBorn[w]
+          if (born <= 0) continue
+          const age = now - born
+          if (age < 0 || age >= WAVE_DURATION_MS) continue
+          const wR = 10 + (age / WAVE_DURATION_MS) * maxWaveR
+          const wdx = homeX - waveX[w]
+          const wdy = homeY - waveY[w]
+          const dist = Math.hypot(wdx, wdy)
+          const delta = Math.abs(dist - wR)
+          if (delta < waveBand && dist > 0.01) {
+            const n = delta / waveBand
+            const gain = (1 - n * n) * (1 - age / WAVE_DURATION_MS)
+            const kick = (gain * waveStrength) / dist
+            desiredX += wdx * kick
+            desiredY += wdy * kick
+            hasRepel = true
+            waveHit = true
           }
         }
 
@@ -783,6 +891,7 @@ export function Hero() {
         }
 
         if (
+          waveHit ||
           scatterProgress > 0.02 ||
           Math.abs(nx - homeX) > 2.0 ||
           Math.abs(ny - homeY) > 2.0
@@ -812,6 +921,9 @@ export function Hero() {
 
         spatialGrid.insert(i, nx, ny)
       }
+
+      ctx.save()
+      ctx.translate(-gyroX * 3.5, -gyroY * 2.5)
 
       // Pass 2: Draw shapes batched Light -> Dark -> Darker
       if (scatterProgress <= 0.01) {
@@ -983,66 +1095,129 @@ export function Hero() {
         ctx.stroke()
       }
 
-      // Pass 5: Orange cursor dot + dot-product exact nearest-triangle corner tether
+      // Subtle expanding shockwave hairline rings
+      for (let w = 0; w < MAX_WAVES; w++) {
+        const born = waveBorn[w]
+        if (born <= 0) continue
+        const age = now - born
+        if (age < 0 || age >= WAVE_DURATION_MS) continue
+        const p = age / WAVE_DURATION_MS
+        const wR = 10 + p * maxWaveR
+        const alpha = (1 - p) * (1 - p) * 0.42
+        ctx.beginPath()
+        ctx.strokeStyle = `rgba(251, 156, 40, ${alpha})`
+        ctx.lineWidth = 0.85
+        ctx.arc(waveX[w], waveY[w], wR, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+
+      // Pass 5: Orange cursor dot + magnetic elastic snap/pluck tether (zero-alloc scalar registers)
+      let candVertX = 0
+      let candVertY = 0
+      const pickClosestVertex = (j: number) => {
+        const cx = pX[j]
+        const cy = pY[j]
+        const dmX = mouseX - cx
+        const dmY = mouseY - cy
+        const x0 = pWx0[j]
+        const y0 = pWy0[j]
+        const x1 = pWx1[j]
+        const y1 = pWy1[j]
+        const x2 = pWx2[j]
+        const y2 = pWy2[j]
+        const d0 = (x0 - cx) * dmX + (y0 - cy) * dmY
+        const d1 = (x1 - cx) * dmX + (y1 - cy) * dmY
+        const d2 = (x2 - cx) * dmX + (y2 - cy) * dmY
+        if (d1 >= d0 && d1 >= d2) {
+          candVertX = x1
+          candVertY = y1
+        } else if (d2 >= d0 && d2 >= d1) {
+          candVertX = x2
+          candVertY = y2
+        } else {
+          candVertX = x0
+          candVertY = y0
+        }
+      }
+
       if (cursorLive) {
         const dotFade = 1 - scatterProgress / 0.15
-        const tetherRadius = isMobileViewport ? 175 : 240
-        let nearestDistSq = tetherRadius * tetherRadius
+        const grabRadius = isMobileViewport ? 155 : 210
+        const breakRadius = isMobileViewport ? 210 : 280
         let nearVx = 0
         let nearVy = 0
+        let currentDist = breakRadius
         let foundTri = false
 
-        const mCount = spatialGrid.queryNeighbors(mouseX, mouseY, neighborBuf, 3)
-        for (let k = 0; k < mCount; k++) {
-          const j = neighborBuf[k]
-          if ((pFlags[j] & FLAG_CIRCLE) !== 0 || pAlpha[j] <= 0.05) continue
-
-          // Dot-product lemma: closest corner on equal-radius C_3 circle maximizes (w_k - c) . (m - c)
-          const cx = pX[j]
-          const cy = pY[j]
-          const dmX = mouseX - cx
-          const dmY = mouseY - cy
-
-          const x0 = pWx0[j]
-          const y0 = pWy0[j]
-          const x1 = pWx1[j]
-          const y1 = pWy1[j]
-          const x2 = pWx2[j]
-          const y2 = pWy2[j]
-
-          const d0 = (x0 - cx) * dmX + (y0 - cy) * dmY
-          const d1 = (x1 - cx) * dmX + (y1 - cy) * dmY
-          const d2 = (x2 - cx) * dmX + (y2 - cy) * dmY
-
-          let candX = x0
-          let candY = y0
-          if (d1 >= d0 && d1 >= d2) {
-            candX = x1
-            candY = y1
-          } else if (d2 >= d0 && d2 >= d1) {
-            candX = x2
-            candY = y2
-          }
-
-          const dx = candX - mouseX
-          const dy = candY - mouseY
-          const dSq = dx * dx + dy * dy
-          if (dSq < nearestDistSq) {
-            nearestDistSq = dSq
-            nearVx = candX
-            nearVy = candY
+        // Magnetic latch until breakRadius, then elastic snap release with orange spark ring
+        if (
+          latchedTri >= 0 &&
+          latchedTri < len &&
+          (pFlags[latchedTri] & FLAG_CIRCLE) === 0 &&
+          pAlpha[latchedTri] > 0.05
+        ) {
+          pickClosestVertex(latchedTri)
+          const d = Math.hypot(candVertX - mouseX, candVertY - mouseY)
+          if (d <= breakRadius) {
+            nearVx = candVertX
+            nearVy = candVertY
+            currentDist = d
             foundTri = true
+          } else {
+            snapX = candVertX
+            snapY = candVertY
+            snapUntil = now + 220
+            pVx[latchedTri] += (pX[latchedTri] - mouseX) * 0.008
+            pVy[latchedTri] += (pY[latchedTri] - mouseY) * 0.008
+            latchedTri = -1
           }
+        } else {
+          latchedTri = -1
+        }
+
+        if (!foundTri) {
+          let bestDistSq = grabRadius * grabRadius
+          const mCount = spatialGrid.queryNeighbors(mouseX, mouseY, neighborBuf, 3)
+          for (let k = 0; k < mCount; k++) {
+            const j = neighborBuf[k]
+            if ((pFlags[j] & FLAG_CIRCLE) !== 0 || pAlpha[j] <= 0.05) continue
+            pickClosestVertex(j)
+            const dx = candVertX - mouseX
+            const dy = candVertY - mouseY
+            const dSq = dx * dx + dy * dy
+            if (dSq < bestDistSq) {
+              bestDistSq = dSq
+              nearVx = candVertX
+              nearVy = candVertY
+              latchedTri = j
+              foundTri = true
+            }
+          }
+          if (foundTri) currentDist = Math.sqrt(bestDistSq)
         }
 
         if (foundTri) {
-          const dist = Math.sqrt(nearestDistSq)
-          const tetherAlpha = Math.min(1, (1 - dist / tetherRadius) * 2.2) * dotFade
+          const tension = Math.max(
+            0,
+            (currentDist - grabRadius * 0.55) / (breakRadius - grabRadius * 0.55)
+          )
+          const tetherAlpha = Math.max(0.28, 1 - tension * 0.45) * dotFade
+          const midX = (mouseX + nearVx) * 0.5
+          const midY = (mouseY + nearVy) * 0.5
+          const ldx = nearVx - mouseX
+          const ldy = nearVy - mouseY
+          const invL = currentDist > 0.01 ? 1 / currentDist : 0
+          const bow = tension * 14
           ctx.beginPath()
-          ctx.strokeStyle = `rgba(251, 156, 40, ${0.82 * tetherAlpha})`
-          ctx.lineWidth = 0.85
+          ctx.strokeStyle = `rgba(251, 156, 40, ${0.86 * tetherAlpha})`
+          ctx.lineWidth = 0.85 + tension * 0.45
           ctx.moveTo(mouseX, mouseY)
-          ctx.lineTo(nearVx, nearVy)
+          ctx.quadraticCurveTo(
+            midX - ldy * invL * bow,
+            midY + ldx * invL * bow,
+            nearVx,
+            nearVy
+          )
           ctx.stroke()
         }
 
@@ -1056,7 +1231,20 @@ export function Hero() {
         ctx.fillStyle = `rgba(251, 156, 40, ${0.95 * dotFade})`
         ctx.arc(mouseX, mouseY, 2.8, 0, Math.PI * 2)
         ctx.fill()
+      } else {
+        latchedTri = -1
       }
+
+      if (now < snapUntil) {
+        const sf = (snapUntil - now) / 220
+        ctx.beginPath()
+        ctx.strokeStyle = `rgba(251, 156, 40, ${0.75 * sf})`
+        ctx.lineWidth = 1
+        ctx.arc(snapX, snapY, 2.5 + (1 - sf) * 6.5, 0, Math.PI * 2)
+        ctx.stroke()
+      }
+
+      ctx.restore()
 
       if (!isDestroyed && isVisible.current && !document.hidden) {
         animationFrameId.current = requestAnimationFrame(animate)
@@ -1108,6 +1296,9 @@ export function Hero() {
       document.removeEventListener("mouseleave", mouseLeaveHandler)
       window.removeEventListener("scroll", markRectDirty)
       window.removeEventListener("resize", markRectDirty)
+      if (typeof DeviceOrientationEvent !== "undefined") {
+        window.removeEventListener("deviceorientation", deviceOrientationHandler)
+      }
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       observer.unobserve(container)
       // Explicitly release canvas GPU backing buffer on route change so mobile back nav won't OOM
@@ -1166,7 +1357,9 @@ export function Hero() {
               ref={nameLayerRef}
               className="w-[80%] md:w-full flex items-center justify-center will-change-transform"
             >
-              <NameSVG className="w-full" />
+              <div ref={nameGyroRef} className="w-full will-change-transform">
+                <NameSVG className="w-full" />
+              </div>
             </div>
           </div>
 
@@ -1192,14 +1385,16 @@ export function Hero() {
             className="relative w-full will-change-transform"
             style={{ zIndex: 3 }}
           >
-            <Image
-              src="/heroshauryaimage.png"
-              alt="Shaurya Tiwari"
-              width={1536}
-              height={1024}
-              className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0 scale-[1.08] md:scale-100 origin-bottom"
-              priority
-            />
+            <div ref={photoGyroRef} className="w-full will-change-transform">
+              <Image
+                src="/heroshauryaimage.png"
+                alt="Shaurya Tiwari"
+                width={1536}
+                height={1024}
+                className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0 scale-[1.08] md:scale-100 origin-bottom"
+                priority
+              />
+            </div>
           </div>
         </div>
       </div>
