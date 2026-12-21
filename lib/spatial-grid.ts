@@ -47,19 +47,24 @@ export class SpatialHashGrid {
   }
 
   /**
-   * Fills `out` with neighboring particle indices from the 3x3 surrounding cells
-   * and returns the count (zero allocations, bounded by `out.length`).
+   * Fills `out` with neighboring particle indices from `(2 * cellRadius + 1)^2`
+   * surrounding cells and returns the count (zero allocations, bounded by `out.length`).
    */
-  queryNeighbors(x: number, y: number, out: Int32Array): number {
+  queryNeighbors(
+    x: number,
+    y: number,
+    out: Int32Array,
+    cellRadius = 1
+  ): number {
     let count = 0;
     const cap = out.length;
     const cx = this.clampCol(x);
     const cy = this.clampRow(y);
 
-    const minX = cx > 0 ? cx - 1 : 0;
-    const maxX = cx < this.cols - 1 ? cx + 1 : this.cols - 1;
-    const minY = cy > 0 ? cy - 1 : 0;
-    const maxY = cy < this.rows - 1 ? cy + 1 : this.rows - 1;
+    const minX = cx > cellRadius ? cx - cellRadius : 0;
+    const maxX = cx + cellRadius < this.cols ? cx + cellRadius : this.cols - 1;
+    const minY = cy > cellRadius ? cy - cellRadius : 0;
+    const maxY = cy + cellRadius < this.rows ? cy + cellRadius : this.rows - 1;
 
     for (let ny = minY; ny <= maxY; ny++) {
       const rowOffset = ny * this.cols;

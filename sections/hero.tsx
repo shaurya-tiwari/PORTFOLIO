@@ -165,7 +165,7 @@ export function Hero() {
     return () => cancelAnimationFrame(rafId)
   }, [isEntryComplete])
 
-  // ── Quadtree Particle Canvas with GSAP Scroll Scatter ─────────────────────
+  // ── Cache-Aligned SoA + Closed-Form Mathematical Particle Engine ─────────
   useEffect(() => {
     const canvas = canvasRef.current
     const spawnBand = spawnBandRef.current
@@ -179,319 +179,111 @@ export function Hero() {
     let width = 0
     let height = 0
     let isMobileViewport = false
-    let roamRadius = 22
     const bandBounds = { left: 0, top: 0, right: 0, bottom: 0 }
+    const containerBounds = { left: 0, top: 0, right: 0, bottom: 0 }
     const reduceMotion = prefersReducedMotion()
 
-    const TRIANGLE_TEMPLATES: readonly [
-      readonly [number, number],
-      readonly [number, number],
-      readonly [number, number],
-    ][] = [
-      // Equilateral (all 3 sides equal)
-      [[0, -1], [0.866, 0.5], [-0.866, 0.5]],
-      // Isosceles (two equal long legs, narrower base)
-      [[0, -1.31], [0.58, 0.66], [-0.58, 0.66]],
-      // Scalene (distinct 3-4-5 proportions)
-      [[-0.4, -1.07], [-0.4, 0.53], [0.8, 0.53]],
-    ]
+    // Exact equilateral symmetry constants: cos(120°) = -0.5, sin(120°) = sqrt(3)/2
+    const SQRT3_HALF = 0.8660254
+    const MAX_PARTICLES = 160
+    const MAX_BUCKET_EDGES = 384
 
-    class Particle {
-      id: number
-      x: number
-      y: number
-      size: number
-      baseSize: number
-      originX: number
-      originY: number
-      baseX: number
-      baseY: number
-      vx: number
-      vy: number
-      angle: number
-      rotSpeed: number
-      density: number
-      isActive: boolean
-      isCircle: boolean
-      isDark: boolean
-      scatterX: number
-      scatterY: number
-      scatterBias: number
-      alpha: number
-      // Normalized template points (centroid at 0,0)
-      t0x: number
-      t0y: number
-      t1x: number
-      t1y: number
-      t2x: number
-      t2y: number
-      // World-space corner / rim coordinates updated once per frame (zero allocations)
-      wx0: number
-      wy0: number
-      wx1: number
-      wy1: number
-      wx2: number
-      wy2: number
+    // Bitflags stored packed in Uint8Array (0 heap objects)
+    const FLAG_CIRCLE = 1
+    const FLAG_WHEEL = 2
+    const FLAG_CROSSER = 4
+    const FLAG_ACTIVE = 8
 
-      constructor(
-        id: number,
-        originX: number,
-        originY: number,
-        x: number,
-        y: number,
-        scatterScale: number,
-        sizeScale: number
-      ) {
-        this.id = id
-        this.x = x
-        this.y = y
-        this.originX = originX
-        this.originY = originY
-        this.baseX = x
-        this.baseY = y
+    // Contrast tiers: Dark (70% high) with low Light (16%) & Darker (14%)
+    const LAYER_STYLES = [
+      { rgb: "155, 155, 155", alpha: 0.44, width: 0.45 },
+      { rgb: "68, 68, 68", alpha: 0.78, width: 0.68 },
+      { rgb: "10, 10, 10", alpha: 0.96, width: 1.05 },
+    ] as const
 
-        // ~20% circles, ~80% triangles across all 3 triangle types; ~30% dark accents
-        this.isCircle = Math.random() < 0.2
-        this.isDark = Math.random() < 0.3
+    // Quantized GPU batch styles for connecting lines (4 dark levels + 2 orange levels)
+    const EDGE_STYLES = [
+      { stroke: "rgba(28, 28, 28, 0.11)", width: 0.45 },
+      { stroke: "rgba(28, 28, 28, 0.21)", width: 0.45 },
+      { stroke: "rgba(28, 28, 28, 0.30)", width: 0.45 },
+      { stroke: "rgba(28, 28, 28, 0.39)", width: 0.45 },
+      { stroke: "rgba(251, 156, 40, 0.38)", width: 0.62 },
+      { stroke: "rgba(251, 156, 40, 0.74)", width: 0.62 },
+    ] as const
 
-        // Small size only for circles; weighted small/medium/large mix for triangles
-        let rawSize: number
-        if (this.isCircle) {
-          rawSize = 2.2 + Math.random() * 2.0
-        } else {
-          const sizeRoll = Math.random()
-          if (sizeRoll < 0.48) {
-            rawSize = 3.0 + Math.random() * 2.5
-          } else if (sizeRoll < 0.84) {
-            rawSize = 6.5 + Math.random() * 4.0
-          } else {
-            rawSize = 12.5 + Math.random() * 5.0
-          }
-        }
-        this.baseSize = rawSize * sizeScale
-        this.size = this.baseSize
-        this.density = Math.random() * 28 + 4
-        this.isActive = false
-        this.alpha = 1
+    // Precomputed log damping constants for exact frame-rate invariance across 60Hz-120Hz displays
+    const LN_FOLLOW_RETURN = Math.log(1 - 0.09)
+    const LN_FOLLOW_SCATTER = Math.log(1 - 0.14)
+    const LN_FOLLOW_DESKTOP = Math.log(1 - 0.2)
+    const LN_FOLLOW_MOBILE = Math.log(1 - 0.28)
+    const LN_PTR_MOUSE = Math.log(1 - 0.24)
+    const LN_PTR_TOUCH = Math.log(1 - 0.38)
 
-        if (this.isCircle) {
-          // 3 evenly spaced perimeter anchors on circle rim (radius ~0.76x baseSize)
-          this.t0x = 0
-          this.t0y = -0.76
-          this.t1x = 0.658
-          this.t1y = 0.38
-          this.t2x = -0.658
-          this.t2y = 0.38
-        } else {
-          const tpl =
-            TRIANGLE_TEMPLATES[
-              Math.floor(Math.random() * TRIANGLE_TEMPLATES.length)
-            ]
-          this.t0x = tpl[0][0]
-          this.t0y = tpl[0][1]
-          this.t1x = tpl[1][0]
-          this.t1y = tpl[1][1]
-          this.t2x = tpl[2][0]
-          this.t2y = tpl[2][1]
-        }
+    // Structure-of-Arrays (SoA) contiguous typed memory (~16 KB total, fits L1 cache)
+    const pX = new Float32Array(MAX_PARTICLES)
+    const pY = new Float32Array(MAX_PARTICLES)
+    const pBaseX = new Float32Array(MAX_PARTICLES)
+    const pBaseY = new Float32Array(MAX_PARTICLES)
+    const pVx = new Float32Array(MAX_PARTICLES)
+    const pVy = new Float32Array(MAX_PARTICLES)
+    const pInvTargetSpeedSq = new Float32Array(MAX_PARTICLES)
+    // Normalized S^1 harmonic oscillator (c, s) + unitary rotation step (sc, ss) -> zero trig/frame
+    const pOscC = new Float32Array(MAX_PARTICLES)
+    const pOscS = new Float32Array(MAX_PARTICLES)
+    const pOscStepC = new Float32Array(MAX_PARTICLES)
+    const pOscStepS = new Float32Array(MAX_PARTICLES)
+    const pAngle = new Float32Array(MAX_PARTICLES)
+    const pRotSpeed = new Float32Array(MAX_PARTICLES)
+    const pBaseSize = new Float32Array(MAX_PARTICLES)
+    const pSize = new Float32Array(MAX_PARTICLES)
+    const pAlpha = new Float32Array(MAX_PARTICLES)
+    const pDensity = new Float32Array(MAX_PARTICLES)
+    const pScatterX = new Float32Array(MAX_PARTICLES)
+    const pScatterY = new Float32Array(MAX_PARTICLES)
+    const pScatterBias = new Float32Array(MAX_PARTICLES)
+    const pWx0 = new Float32Array(MAX_PARTICLES)
+    const pWy0 = new Float32Array(MAX_PARTICLES)
+    const pWx1 = new Float32Array(MAX_PARTICLES)
+    const pWy1 = new Float32Array(MAX_PARTICLES)
+    const pWx2 = new Float32Array(MAX_PARTICLES)
+    const pWy2 = new Float32Array(MAX_PARTICLES)
+    const pLayer = new Uint8Array(MAX_PARTICLES)
+    const pFlags = new Uint8Array(MAX_PARTICLES)
+    const heroBigMask = new Uint8Array(MAX_PARTICLES)
 
-        this.angle = Math.random() * Math.PI * 2
-        this.rotSpeed = (Math.random() - 0.5) * 0.011
+    // Pre-allocated typed GPU line batch buffers (6 buckets x (ax, ay, bx, by))
+    const edgeBuckets: Float32Array[] = Array.from(
+      { length: EDGE_STYLES.length },
+      () => new Float32Array(MAX_BUCKET_EDGES * 4)
+    )
+    const edgeCounts = new Int32Array(EDGE_STYLES.length)
 
-        const driftAngle = Math.random() * Math.PI * 2
-        const driftSpeed = (0.16 + Math.random() * 0.3) * sizeScale
-        this.vx = Math.cos(driftAngle) * driftSpeed
-        this.vy = Math.sin(driftAngle) * driftSpeed
-
-        // Unique random flight direction with an upward drift matching NameSVG's upward scroll travel
-        const flightAngle = Math.random() * Math.PI * 2
-        const distance = (140 + Math.random() * 280) * scatterScale
-        this.scatterX = Math.cos(flightAngle) * distance
-        this.scatterY =
-          Math.sin(flightAngle) * distance -
-          (60 + Math.random() * 140) * scatterScale
-        this.scatterBias = 0.7 + Math.random() * 0.65
-
-        this.wx0 = x
-        this.wy0 = y
-        this.wx1 = x
-        this.wy1 = y
-        this.wx2 = x
-        this.wy2 = y
-      }
-
-      update(repellers: { x: number; y: number }[], scatterProgress: number) {
-        // Gentle local random movement strictly confined to this particle's cell (prevents clustering)
-        let driftDeltaX = 0
-        let driftDeltaY = 0
-        if (!reduceMotion) {
-          const prevBaseX = this.baseX
-          const prevBaseY = this.baseY
-          const maxSpeedSq = isMobileViewport ? 0.12 : 0.2
-          const speedSq = this.vx * this.vx + this.vy * this.vy
-          if (speedSq > maxSpeedSq) {
-            const scale = Math.sqrt(maxSpeedSq / speedSq)
-            this.vx *= scale
-            this.vy *= scale
-          }
-          this.baseX += this.vx
-          this.baseY += this.vy
-          this.angle += this.rotSpeed
-
-          const pad = this.baseSize + 2
-          const bandMinX = Math.min(bandBounds.left + pad, (bandBounds.left + bandBounds.right) * 0.5)
-          const bandMaxX = Math.max(bandBounds.right - pad, (bandBounds.left + bandBounds.right) * 0.5)
-          const bandMinY = Math.min(bandBounds.top + pad, (bandBounds.top + bandBounds.bottom) * 0.5)
-          const bandMaxY = Math.max(bandBounds.bottom - pad, (bandBounds.top + bandBounds.bottom) * 0.5)
-
-          const minX = Math.max(bandMinX, this.originX - roamRadius)
-          const maxX = Math.min(bandMaxX, this.originX + roamRadius)
-          const minY = Math.max(bandMinY, this.originY - roamRadius)
-          const maxY = Math.min(bandMaxY, this.originY + roamRadius)
-
-          if (this.baseX <= minX) {
-            this.baseX = minX
-            this.vx = Math.abs(this.vx)
-          } else if (this.baseX >= maxX) {
-            this.baseX = maxX
-            this.vx = -Math.abs(this.vx)
-          }
-
-          if (this.baseY <= minY) {
-            this.baseY = minY
-            this.vy = Math.abs(this.vy)
-          } else if (this.baseY >= maxY) {
-            this.baseY = maxY
-            this.vy = -Math.abs(this.vy)
-          }
-
-          driftDeltaX = this.baseX - prevBaseX
-          driftDeltaY = this.baseY - prevBaseY
-        }
-
-        const clampedScatter = Math.min(1, scatterProgress * this.scatterBias)
-        const homeX = this.baseX + this.scatterX * clampedScatter
-        const homeY = this.baseY + this.scatterY * clampedScatter
-
-        // Smooth fade and gentle shrink as particles disperse far away
-        this.alpha = Math.max(0, 1 - clampedScatter * 0.92)
-        this.size = this.baseSize * (1 - clampedScatter * 0.35)
-
-        const hoverRadius = isMobileViewport ? 85 : 105
-        let closestPt: { x: number; y: number } | null = null
-        let minDist = hoverRadius
-        let pushDx = 0
-        let pushDy = 0
-
-        // Measure repulsion from stable home anchor so stationary cursors never cause boundary jitter
-        if (scatterProgress < 0.15) {
-          const maxDistSq = hoverRadius * hoverRadius
-          for (let i = 0; i < repellers.length; i++) {
-            const pt = repellers[i]
-            const dx = pt.x - homeX
-            const dy = pt.y - homeY
-            const distSq = dx * dx + dy * dy
-
-            if (distSq < maxDistSq) {
-              const dist = Math.sqrt(distSq)
-              if (dist < minDist) {
-                minDist = dist
-                closestPt = pt
-                pushDx = dx
-                pushDy = dy
-              }
-            }
-          }
-        }
-
-        let desiredX = homeX
-        let desiredY = homeY
-
-        if (closestPt && minDist > 0.01) {
-          const falloff = (hoverRadius - minDist) / hoverRadius
-          const maxPush = (isMobileViewport ? 32 : 46) + this.density * 0.55
-          const push = falloff * falloff * maxPush
-          desiredX -= (pushDx / minDist) * push
-          desiredY -= (pushDy / minDist) * push
-        }
-
-        const followSpeed = closestPt ? 0.22 : scatterProgress > 0.01 ? 0.14 : 0.11
-        this.x += (desiredX - this.x) * followSpeed + driftDeltaX
-        this.y += (desiredY - this.y) * followSpeed + driftDeltaY
-
-        if (!closestPt && Math.abs(desiredX - this.x) <= 0.05) this.x = desiredX
-        if (!closestPt && Math.abs(desiredY - this.y) <= 0.05) this.y = desiredY
-
-        this.isActive =
-          scatterProgress > 0.02 ||
-          Math.abs(this.x - homeX) > 2.0 ||
-          Math.abs(this.y - homeY) > 2.0
-
-        // Cache world-space corner/rim positions for both draw() and vertex mesh lines
-        const s = this.size
-        const cos = Math.cos(this.angle)
-        const sin = Math.sin(this.angle)
-        this.wx0 = this.x + (this.t0x * cos - this.t0y * sin) * s
-        this.wy0 = this.y + (this.t0x * sin + this.t0y * cos) * s
-        this.wx1 = this.x + (this.t1x * cos - this.t1y * sin) * s
-        this.wy1 = this.y + (this.t1x * sin + this.t1y * cos) * s
-        this.wx2 = this.x + (this.t2x * cos - this.t2y * sin) * s
-        this.wy2 = this.y + (this.t2x * sin + this.t2y * cos) * s
-      }
-
-      tracePath(targetCtx: CanvasRenderingContext2D) {
-        if (this.isCircle) {
-          const r = this.size * 0.76
-          targetCtx.moveTo(this.x + r, this.y)
-          targetCtx.arc(this.x, this.y, r, 0, Math.PI * 2)
-        } else {
-          targetCtx.moveTo(this.wx0, this.wy0)
-          targetCtx.lineTo(this.wx1, this.wy1)
-          targetCtx.lineTo(this.wx2, this.wy2)
-          targetCtx.closePath()
-        }
-      }
-
-      draw(targetCtx: CanvasRenderingContext2D) {
-        if (this.alpha <= 0.02) return
-
-        targetCtx.beginPath()
-        this.tracePath(targetCtx)
-
-        if (this.isDark) {
-          targetCtx.strokeStyle = `rgba(18, 18, 18, ${0.92 * this.alpha})`
-          targetCtx.lineWidth = this.baseSize > 9 ? 1.15 : 0.9
-        } else {
-          targetCtx.strokeStyle = `rgba(105, 105, 105, ${0.65 * this.alpha})`
-          targetCtx.lineWidth = this.baseSize > 9 ? 0.65 : 0.5
-        }
-        targetCtx.stroke()
-      }
-    }
-
-    const particlesArray: Particle[] = []
+    let pCount = 0
     const spatialGrid = new SpatialHashGrid()
-    const neighborBuf = new Int32Array(256)
+    const neighborBuf = new Int32Array(MAX_PARTICLES)
     let rectDirty = true
     let canvasLeft = 0
     let canvasTop = 0
 
     const syncCanvasRect = () => {
       const rect = canvas.getBoundingClientRect()
+      const contRect = container.getBoundingClientRect()
       canvasLeft = rect.left
       canvasTop = rect.top
+      containerBounds.left = contRect.left
+      containerBounds.top = contRect.top
+      containerBounds.right = contRect.right
+      containerBounds.bottom = contRect.bottom
       rectDirty = false
     }
 
     const init = () => {
-      particlesArray.length = 0
+      pCount = 0
       const canvasRect = canvas.getBoundingClientRect()
       const bandRect = spawnBand.getBoundingClientRect()
       if (!canvasRect.width || !bandRect.width) return
 
-      canvasLeft = canvasRect.left
-      canvasTop = canvasRect.top
-      rectDirty = false
+      syncCanvasRect()
 
       const bandLeft = bandRect.left - canvasRect.left
       const bandTop = bandRect.top - canvasRect.top
@@ -504,56 +296,146 @@ export function Hero() {
       bandBounds.bottom = bandTop + bandHeight
 
       isMobileViewport = window.innerWidth < 768
-      const currentGridSize = isMobileViewport ? 32 : 50
-      roamRadius = currentGridSize * 0.44
       const scatterScale = isMobileViewport ? 0.65 : 1
-      const sizeScale = isMobileViewport ? 0.72 : 1
+      const sizeScale = isMobileViewport ? 0.76 : 1
 
-      const numX = Math.max(1, Math.floor(bandWidth / currentGridSize))
-      const numY = Math.max(1, Math.floor(bandHeight / currentGridSize))
-      // Symmetrically center grid inside the band so margins match on both sides
-      const startX = bandLeft + (bandWidth - (numX - 1) * currentGridSize) * 0.5
-      const startY = bandTop + (bandHeight - (numY - 1) * currentGridSize) * 0.5
+      const targetMax = isMobileViewport ? 72 : 136
+      const margin = isMobileViewport ? 8 : 14
+      const usableW = Math.max(24, bandWidth - margin * 2)
+      const usableH = Math.max(24, bandHeight - margin * 2)
+
+      const aspect = usableW / usableH
+      const numY = Math.max(2, Math.round(Math.sqrt(targetMax / aspect)))
+      const numX = Math.max(
+        2,
+        Math.min(Math.floor(targetMax / numY), Math.round(numY * aspect))
+      )
+      const stepX = usableW / numX
+      const stepY = usableH / numY
+
+      // Evenly mark ~6 hero large triangles on desktop (~4 on mobile) without extra heap Sets
+      heroBigMask.fill(0)
+      const bigTarget = isMobileViewport ? 4 : 6
+      for (let k = 0; k < bigTarget; k++) {
+        const idx =
+          numX >= numY
+            ? ((k * 3 + 1) % numY) * numX +
+              Math.min(numX - 1, Math.floor(((k + 0.5) * numX) / bigTarget))
+            : Math.min(numY - 1, Math.floor(((k + 0.5) * numY) / bigTarget)) * numX +
+              ((k * 2) % numX)
+        if (idx < MAX_PARTICLES) heroBigMask[idx] = 1
+      }
 
       let idCounter = 0
-      for (let y = 0; y < numY; y++) {
-        for (let x = 0; x < numX; x++) {
-          const originX = startX + x * currentGridSize
-          const originY = startY + y * currentGridSize
-          const jitterX = (Math.random() - 0.5) * roamRadius
-          const jitterY = (Math.random() - 0.5) * roamRadius
-          particlesArray.push(
-            new Particle(
-              idCounter++,
-              originX,
-              originY,
-              originX + jitterX,
-              originY + jitterY,
-              scatterScale,
-              sizeScale
-            )
-          )
+      for (let gy = 0; gy < numY && idCounter < MAX_PARTICLES; gy++) {
+        for (let gx = 0; gx < numX && idCounter < MAX_PARTICLES; gx++) {
+          const i = idCounter++
+          const isHeroBig = heroBigMask[i] === 1
+          const px = bandLeft + margin + (gx + 0.15 + Math.random() * 0.7) * stepX
+          const py = bandTop + margin + (gy + 0.15 + Math.random() * 0.7) * stepY
+
+          const isCircle = !isHeroBig && Math.random() < 0.25
+          const isWheel = !isCircle && Math.random() < 0.45
+          const isCrosser = !isCircle && i % 4 === 0
+
+          let flags = 0
+          if (isCircle) flags |= FLAG_CIRCLE
+          if (isWheel) flags |= FLAG_WHEEL
+          if (isCrosser) flags |= FLAG_CROSSER
+          pFlags[i] = flags
+
+          const layerRoll = Math.random()
+          const layer = layerRoll < 0.16 ? 0 : layerRoll < 0.86 ? 1 : 2
+          pLayer[i] = layer
+
+          let rawSize: number
+          if (isHeroBig) {
+            rawSize = 30.0 + Math.random() * 10.0
+          } else if (isCircle) {
+            rawSize = 2.0 + Math.random() * 2.0
+          } else {
+            const sizeRoll = Math.random()
+            if (sizeRoll < 0.56) {
+              rawSize = 2.9 + Math.random() * 2.4
+            } else if (sizeRoll < 0.85) {
+              rawSize = 6.8 + Math.random() * 4.2
+            } else {
+              rawSize = 13.5 + Math.random() * 5.5
+            }
+          }
+
+          const baseSize = rawSize * sizeScale
+          pBaseSize[i] = baseSize
+          pSize[i] = baseSize
+          pAlpha[i] = 1
+          pDensity[i] = Math.random() * 26 + 6
+
+          pX[i] = px
+          pY[i] = py
+          pBaseX[i] = px
+          pBaseY[i] = py
+
+          pAngle[i] = Math.random() * Math.PI * 2
+          pRotSpeed[i] = (Math.random() - 0.5) * 0.005
+
+          const layerSpeed = layer === 0 ? 0.78 : layer === 1 ? 1.0 : 1.18
+          let targetSpeed: number
+          if (isCrosser) {
+            targetSpeed = (0.58 + Math.random() * 0.34) * sizeScale
+            const dir = Math.floor(i / 4) % 2 === 0 ? 1 : -1
+            pVx[i] = dir * targetSpeed
+            pVy[i] = (Math.random() - 0.5) * 0.08 * sizeScale
+          } else {
+            targetSpeed = (0.24 + Math.random() * 0.3) * layerSpeed * sizeScale
+            const driftAngle = Math.random() * Math.PI * 2
+            pVx[i] = Math.cos(driftAngle) * targetSpeed
+            pVy[i] = Math.sin(driftAngle) * targetSpeed
+          }
+          pInvTargetSpeedSq[i] = 1 / (targetSpeed * targetSpeed)
+
+          const initPhase = Math.random() * Math.PI * 2
+          const stepPhase = 0.016 + Math.random() * 0.018
+          pOscC[i] = Math.cos(initPhase)
+          pOscS[i] = Math.sin(initPhase)
+          pOscStepC[i] = Math.cos(stepPhase)
+          pOscStepS[i] = Math.sin(stepPhase)
+
+          const flightAngle = Math.random() * Math.PI * 2
+          const distance = (150 + Math.random() * 290) * scatterScale
+          pScatterX[i] = Math.cos(flightAngle) * distance
+          pScatterY[i] =
+            Math.sin(flightAngle) * distance -
+            (70 + Math.random() * 140) * scatterScale
+          pScatterBias[i] = 0.7 + Math.random() * 0.65
+
+          pWx0[i] = px
+          pWy0[i] = py
+          pWx1[i] = px
+          pWy1[i] = py
+          pWx2[i] = px
+          pWy2[i] = py
         }
       }
 
-      const cellSize = isMobileViewport ? 48 : 68
-      spatialGrid.configure(width, height, cellSize, particlesArray.length)
+      pCount = idCounter
+      const cellSize = isMobileViewport ? 60 : 84
+      spatialGrid.configure(width, height, cellSize, pCount)
     }
 
     const setCanvasDimensions = () => {
       const nextWidth = canvas.clientWidth
       const nextHeight = canvas.clientHeight
       if (!nextWidth || !nextHeight || nextWidth < 2 || nextHeight < 2) return
+      const isSmallScreen = window.innerWidth < 768
       if (
         Math.abs(nextWidth - width) < 2 &&
-        Math.abs(nextHeight - height) < 2 &&
-        particlesArray.length > 0
+        Math.abs(nextHeight - height) < (isSmallScreen ? 60 : 2) &&
+        pCount > 0
       ) {
         rectDirty = true
         return
       }
-      // Cap DPR tightly on mobile (1.5x max) to avoid giant offscreen GPU buffers on mobile back nav
-      const isSmallScreen = window.innerWidth < 768
+      // Cap DPR tightly on mobile (1.5x max) to keep GPU canvas buffers lightweight
       devicePixelRatio = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2)
       width = nextWidth
       height = nextHeight
@@ -576,46 +458,81 @@ export function Hero() {
     let mouseY = -1000
     let targetX = -1000
     let targetY = -1000
+    let lastClientX = -1000
+    let lastClientY = -1000
     let pointerActive = false
+    let isTouchInteraction = false
+    let touchHoldUntil = 0
+    let lastFrameTime = 0
 
     const markRectDirty = () => {
       rectDirty = true
     }
 
+    const isInsideVisibleHero = (cx: number, cy: number, lx: number, ly: number) =>
+      cx >= containerBounds.left &&
+      cx <= containerBounds.right &&
+      cy >= containerBounds.top &&
+      cy <= containerBounds.bottom &&
+      lx >= 0 &&
+      lx <= width &&
+      ly >= 0 &&
+      ly <= height
+
     const pointerMoveHandler = (e: PointerEvent) => {
       if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return
-      if (rectDirty) syncCanvasRect()
-      targetX = e.clientX - canvasLeft
-      targetY = e.clientY - canvasTop
-      if (!pointerActive) {
-        mouseX = targetX
-        mouseY = targetY
+      if (e.type === "pointerdown" || rectDirty) syncCanvasRect()
+      lastClientX = e.clientX
+      lastClientY = e.clientY
+      const localX = e.clientX - canvasLeft
+      const localY = e.clientY - canvasTop
+      const isTouch = e.pointerType !== "mouse"
+      if (!isInsideVisibleHero(e.clientX, e.clientY, localX, localY)) {
+        pointerActive = false
+        touchHoldUntil = 0
+        isTouchInteraction = false
+        return
+      }
+      isTouchInteraction = isTouch
+      touchHoldUntil = 0
+      targetX = localX
+      targetY = localY
+      if (!pointerActive || isTouch) {
+        if (!pointerActive) {
+          mouseX = targetX
+          mouseY = targetY
+        }
         pointerActive = true
       }
     }
 
     const pointerEndHandler = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") {
-        pointerActive = false
+      if (e.pointerType !== "mouse" && pointerActive) {
+        touchHoldUntil = performance.now() + 550
       }
     }
 
     const pointerCancelHandler = () => {
       pointerActive = false
+      touchHoldUntil = 0
+      isTouchInteraction = false
     }
 
     const mouseLeaveHandler = () => {
       pointerActive = false
+      touchHoldUntil = 0
+      isTouchInteraction = false
     }
 
     window.addEventListener("pointerdown", pointerMoveHandler, { passive: true })
     window.addEventListener("pointermove", pointerMoveHandler, { passive: true })
     window.addEventListener("pointerup", pointerEndHandler, { passive: true })
     window.addEventListener("pointercancel", pointerCancelHandler, { passive: true })
+    window.addEventListener("blur", pointerCancelHandler)
     document.addEventListener("mouseleave", mouseLeaveHandler)
     window.addEventListener("scroll", markRectDirty, { passive: true })
+    window.addEventListener("resize", markRectDirty, { passive: true })
 
-    const interactionPoints: { x: number; y: number }[] = []
     let isDestroyed = false
     let isRunning = false
 
@@ -627,138 +544,518 @@ export function Hero() {
       isRunning = false
     }
 
-    const animate = () => {
+    const traceShapePath = (i: number) => {
+      const x = pX[i]
+      const y = pY[i]
+      if (pFlags[i] & FLAG_CIRCLE) {
+        const r = pSize[i] * 0.76
+        ctx.moveTo(x + r, y)
+        ctx.arc(x, y, r, 0, Math.PI * 2)
+      } else {
+        ctx.moveTo(pWx0[i], pWy0[i])
+        ctx.lineTo(pWx1[i], pWy1[i])
+        ctx.lineTo(pWx2[i], pWy2[i])
+        ctx.closePath()
+      }
+    }
+
+    const animate = (now: number) => {
       if (isDestroyed || !isVisible.current || document.hidden) {
         isRunning = false
         animationFrameId.current = 0
         return
       }
 
+      // Normalize delta-time against 60 FPS so motion matches cleanly on 60Hz-120Hz displays
+      const dt =
+        lastFrameTime > 0
+          ? Math.min(2.2, Math.max(0.35, (now - lastFrameTime) / 16.6667))
+          : 1
+      lastFrameTime = now
+
       ctx.clearRect(0, 0, width, height)
 
-      if (pointerActive) {
-        mouseX += (targetX - mouseX) * 0.18
-        mouseY += (targetY - mouseY) * 0.18
-      }
-
       const scatterProgress = scatterStateRef.current.progress
-
-      interactionPoints.length = 0
-      if (pointerActive && scatterProgress < 0.15) {
-        interactionPoints.push({ x: mouseX, y: mouseY })
+      if (
+        isTouchInteraction &&
+        ((touchHoldUntil > 0 && now >= touchHoldUntil) || scatterProgress > 0.04)
+      ) {
+        pointerActive = false
+        touchHoldUntil = 0
+        isTouchInteraction = false
       }
 
-      const len = particlesArray.length
+      // Precompute exponential damping factors once per frame
+      const followReturn = 1 - Math.exp(LN_FOLLOW_RETURN * dt)
+      const followScatter = 1 - Math.exp(LN_FOLLOW_SCATTER * dt)
+      const followRepel =
+        1 - Math.exp((isMobileViewport ? LN_FOLLOW_MOBILE : LN_FOLLOW_DESKTOP) * dt)
+      const ptrLerp =
+        1 - Math.exp((isTouchInteraction ? LN_PTR_TOUCH : LN_PTR_MOUSE) * dt)
+
+      if (pointerActive) {
+        if (rectDirty) {
+          syncCanvasRect()
+          targetX = lastClientX - canvasLeft
+          targetY = lastClientY - canvasTop
+          if (!isInsideVisibleHero(lastClientX, lastClientY, targetX, targetY)) {
+            pointerActive = false
+            touchHoldUntil = 0
+            isTouchInteraction = false
+          }
+        }
+        if (pointerActive) {
+          mouseX += (targetX - mouseX) * ptrLerp
+          mouseY += (targetY - mouseY) * ptrLerp
+        }
+      }
+
+      const cursorLive =
+        pointerActive &&
+        scatterProgress < 0.15 &&
+        mouseX >= 0 &&
+        mouseX <= width &&
+        mouseY >= 0 &&
+        mouseY <= height
+
+      const len = pCount
       spatialGrid.clear()
 
+      const bandW = bandBounds.right - bandBounds.left
+      const bandH = bandBounds.bottom - bandBounds.top
+      const bandMaxPad = Math.min(bandW * 0.25, bandH * 0.25)
+      const midX = (bandBounds.left + bandBounds.right) * 0.5
+      const midY = (bandBounds.top + bandBounds.bottom) * 0.5
+
+      const hoverRadius = isMobileViewport ? 145 : 165
+      const hoverRadiusSq = hoverRadius * hoverRadius
+      const invHoverRadius = 1 / hoverRadius
+      const baseMaxPush = isMobileViewport ? 110 : 135
+      const allowRepel = cursorLive
+
+      // Pass 1: Physics integration + C_3 rotational symmetry + SpatialHashGrid insertion
       for (let i = 0; i < len; i++) {
-        const p = particlesArray[i]
-        p.update(interactionPoints, scatterProgress)
-        spatialGrid.insert(i, p.x, p.y)
-      }
+        let flags = pFlags[i]
+        const isCircle = (flags & FLAG_CIRCLE) !== 0
+        const isWheel = (flags & FLAG_WHEEL) !== 0
+        const isCrosser = (flags & FLAG_CROSSER) !== 0
 
-      // At rest, batch all light shapes into 1 draw call and all dark shapes into 1 draw call
-      if (scatterProgress <= 0.01) {
-        ctx.beginPath()
-        for (let i = 0; i < len; i++) {
-          const p = particlesArray[i]
-          if (!p.isDark) p.tracePath(ctx)
-        }
-        ctx.strokeStyle = "rgba(105, 105, 105, 0.65)"
-        ctx.lineWidth = 0.55
-        ctx.stroke()
+        let bx = pBaseX[i]
+        let by = pBaseY[i]
+        let driftDeltaX = 0
+        let driftDeltaY = 0
 
-        ctx.beginPath()
-        for (let i = 0; i < len; i++) {
-          const p = particlesArray[i]
-          if (p.isDark) p.tracePath(ctx)
-        }
-        ctx.strokeStyle = "rgba(18, 18, 18, 0.92)"
-        ctx.lineWidth = 0.95
-        ctx.stroke()
-      } else {
-        for (let i = 0; i < len; i++) {
-          particlesArray[i].draw(ctx)
-        }
-      }
+        if (!reduceMotion && width > 0 && height > 0) {
+          const prevBaseX = bx
+          const prevBaseY = by
+          let vx = pVx[i]
+          let vy = pVy[i]
 
-      const maxVtxDist = isMobileViewport ? 38 : 56
-      const maxVtxDistSq = maxVtxDist * maxVtxDist
-      const closeGlowDist = isMobileViewport ? 5 : 7
-      const minCenterSep = isMobileViewport ? 18 : 26
-      const minCenterSepSq = minCenterSep * minCenterSep
+          // Advance S^1 unitary phasor without per-frame Math.sin/cos calls
+          if (!isCrosser) {
+            const oc = pOscC[i]
+            const os = pOscS[i]
+            let nc = oc * pOscStepC[i] - os * pOscStepS[i]
+            let ns = oc * pOscStepS[i] + os * pOscStepC[i]
+            const invNorm = 1.5 - 0.5 * (nc * nc + ns * ns)
+            nc *= invNorm
+            ns *= invNorm
+            pOscC[i] = nc
+            pOscS[i] = ns
 
-      for (let i = 0; i < len; i++) {
-        const p = particlesArray[i]
-        if (p.alpha <= 0.02) continue
-
-        const nCount = spatialGrid.queryNeighbors(p.x, p.y, neighborBuf)
-
-        for (let j = 0; j < nCount; j++) {
-          const n = particlesArray[neighborBuf[j]]
-          // Draw each pair once and only for visible particles
-          if (n.id <= p.id || n.alpha <= 0.02) continue
-
-          // Soft anti-clumping push at rest so adjacent shapes remain evenly spaced
-          if (!reduceMotion && scatterProgress < 0.05) {
-            const cdx = p.baseX - n.baseX
-            const cdy = p.baseY - n.baseY
-            const cDistSq = cdx * cdx + cdy * cdy
-            if (cDistSq > 0.01 && cDistSq < minCenterSepSq) {
-              const push = 0.08 / Math.sqrt(cDistSq)
-              p.vx += cdx * push * 0.15
-              p.vy += cdy * push * 0.15
-              n.vx -= cdx * push * 0.15
-              n.vy -= cdy * push * 0.15
-            }
+            const turn = ns * 0.012 * dt
+            const cosT = 1 - 0.5 * turn * turn
+            const nvx = vx * cosT - vy * turn
+            const nvy = vx * turn + vy * cosT
+            vx = nvx
+            vy = nvy
           }
 
-          // Find closest facing corner pair across the 3x3 vertices (zero allocations)
-          let bestDistSq = maxVtxDistSq
-          let ax = 0
-          let ay = 0
-          let bx = 0
-          let by = 0
+          // Newton inverse-sqrt speed relaxation (zero Math.sqrt)
+          const vSq = vx * vx + vy * vy
+          if (vSq > 0.0001) {
+            const rel = Math.min(4, Math.max(-0.8, vSq * pInvTargetSpeedSq[i] - 1))
+            const damp = 1 - 0.04 * dt * rel
+            vx *= damp
+            vy *= damp
+          }
 
-          let dx = p.wx0 - n.wx0
-          let dy = p.wy0 - n.wy0
-          let dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx0; ay = p.wy0; bx = n.wx0; by = n.wy0 }
-          dx = p.wx0 - n.wx1; dy = p.wy0 - n.wy1; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx0; ay = p.wy0; bx = n.wx1; by = n.wy1 }
-          dx = p.wx0 - n.wx2; dy = p.wy0 - n.wy2; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx0; ay = p.wy0; bx = n.wx2; by = n.wy2 }
+          bx += vx * dt
+          by += vy * dt
 
-          dx = p.wx1 - n.wx0; dy = p.wy1 - n.wy0; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx1; ay = p.wy1; bx = n.wx0; by = n.wy0 }
-          dx = p.wx1 - n.wx1; dy = p.wy1 - n.wy1; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx1; ay = p.wy1; bx = n.wx1; by = n.wy1 }
-          dx = p.wx1 - n.wx2; dy = p.wy1 - n.wy2; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx1; ay = p.wy1; bx = n.wx2; by = n.wy2 }
+          if (!isWheel) {
+            pAngle[i] += pRotSpeed[i] * dt
+          }
 
-          dx = p.wx2 - n.wx0; dy = p.wy2 - n.wy0; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx2; ay = p.wy2; bx = n.wx0; by = n.wy0 }
-          dx = p.wx2 - n.wx1; dy = p.wy2 - n.wy1; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx2; ay = p.wy2; bx = n.wx1; by = n.wy1 }
-          dx = p.wx2 - n.wx2; dy = p.wy2 - n.wy2; dSq = dx * dx + dy * dy
-          if (dSq < bestDistSq) { bestDistSq = dSq; ax = p.wx2; ay = p.wy2; bx = n.wx2; by = n.wy2 }
+          const pad = Math.min(pBaseSize[i] + 3, bandMaxPad)
+          const minX = Math.min(bandBounds.left + pad, midX)
+          const maxX = Math.max(bandBounds.right - pad, midX)
+          const minY = Math.min(bandBounds.top + pad, midY)
+          const maxY = Math.max(bandBounds.bottom - pad, midY)
 
-          if (bestDistSq < maxVtxDistSq) {
-            const vtxDist = Math.sqrt(bestDistSq)
-            const closeness = 1 - vtxDist / maxVtxDist
-            const edgeAlpha = Math.min(p.alpha, n.alpha)
-            const isOrange = p.isActive || n.isActive || vtxDist < closeGlowDist
+          if (bx <= minX) {
+            bx = minX
+            vx = Math.abs(vx)
+          } else if (bx >= maxX) {
+            bx = maxX
+            vx = -Math.abs(vx)
+          }
 
+          if (by <= minY) {
+            by = minY
+            vy = Math.abs(vy)
+          } else if (by >= maxY) {
+            by = maxY
+            vy = -Math.abs(vy)
+          }
+
+          pBaseX[i] = bx
+          pBaseY[i] = by
+          pVx[i] = vx
+          pVy[i] = vy
+          driftDeltaX = bx - prevBaseX
+          driftDeltaY = by - prevBaseY
+        }
+
+        const bias = pScatterBias[i]
+        const clampedScatter = scatterProgress * bias > 1 ? 1 : scatterProgress * bias
+        const homeX = bx + pScatterX[i] * clampedScatter
+        const homeY = by + pScatterY[i] * clampedScatter
+
+        const alpha = Math.max(0, 1 - clampedScatter * 0.92)
+        const size = pBaseSize[i] * (1 - clampedScatter * 0.35)
+        pAlpha[i] = alpha
+        pSize[i] = size
+
+        let desiredX = homeX
+        let desiredY = homeY
+        let hasRepel = false
+
+        if (allowRepel) {
+          const rdx = mouseX - homeX
+          const rdy = mouseY - homeY
+          const distSq = rdx * rdx + rdy * rdy
+          if (distSq > 0.0001 && distSq < hoverRadiusSq) {
+            const dist = Math.sqrt(distSq)
+            const falloff = (hoverRadius - dist) * invHoverRadius
+            const maxPush = baseMaxPush + pDensity[i] * 1.4
+            const push = (falloff * (0.45 + 0.55 * falloff) * maxPush) / dist
+            desiredX -= rdx * push
+            desiredY -= rdy * push
+            hasRepel = true
+          }
+        }
+
+        const prevX = pX[i]
+        const prevY = pY[i]
+        const follow = hasRepel
+          ? followRepel
+          : scatterProgress > 0.01
+            ? followScatter
+            : followReturn
+
+        let nx = prevX + (desiredX - prevX) * follow + driftDeltaX
+        let ny = prevY + (desiredY - prevY) * follow + driftDeltaY
+
+        if (!hasRepel) {
+          if (Math.abs(desiredX - nx) <= 0.05) nx = desiredX
+          if (Math.abs(desiredY - ny) <= 0.05) ny = desiredY
+        }
+
+        pX[i] = nx
+        pY[i] = ny
+
+        // Rolling wheel physics: angular increment proportional to screen speed / radius
+        if (isWheel && !reduceMotion) {
+          const stepX = nx - prevX
+          const stepY = ny - prevY
+          const moveSq = stepX * stepX + stepY * stepY
+          if (moveSq > 0.000001) {
+            const moveDist = Math.sqrt(moveSq)
+            const sign =
+              Math.abs(stepX) >= Math.abs(stepY) * 0.45
+                ? stepX >= 0 ? 1 : -1
+                : stepY >= 0 ? 1 : -1
+            const wheelRadius = size > 14 ? size : 14
+            const omega = Math.min(0.032 * dt, (moveDist / wheelRadius) * 0.42)
+            pAngle[i] += sign * omega
+          }
+        }
+
+        if (
+          scatterProgress > 0.02 ||
+          Math.abs(nx - homeX) > 2.0 ||
+          Math.abs(ny - homeY) > 2.0
+        ) {
+          flags |= FLAG_ACTIVE
+        } else {
+          flags &= ~FLAG_ACTIVE
+        }
+        pFlags[i] = flags
+
+        // Equilateral C_3 symmetry: 1 sin/cos rotates top vector (0, -r), +/-120 deg recovers other two
+        const r = isCircle ? size * 0.76 : size
+        const theta = pAngle[i]
+        const x0 = r * Math.sin(theta)
+        const y0 = -r * Math.cos(theta)
+        const hx0 = -0.5 * x0
+        const hy0 = -0.5 * y0
+        const sx0 = SQRT3_HALF * x0
+        const sy0 = SQRT3_HALF * y0
+
+        pWx0[i] = nx + x0
+        pWy0[i] = ny + y0
+        pWx1[i] = nx + hx0 - sy0
+        pWy1[i] = ny + sx0 + hy0
+        pWx2[i] = nx + hx0 + sy0
+        pWy2[i] = ny - sx0 + hy0
+
+        spatialGrid.insert(i, nx, ny)
+      }
+
+      // Pass 2: Draw shapes batched Light -> Dark -> Darker
+      if (scatterProgress <= 0.01) {
+        for (let layer = 0; layer <= 2; layer++) {
+          const style = LAYER_STYLES[layer]
+          ctx.beginPath()
+          for (let i = 0; i < len; i++) {
+            if (pLayer[i] === layer) traceShapePath(i)
+          }
+          ctx.strokeStyle = `rgba(${style.rgb}, ${style.alpha})`
+          ctx.lineWidth = style.width
+          ctx.stroke()
+        }
+      } else {
+        for (let layer = 0; layer <= 2; layer++) {
+          const style = LAYER_STYLES[layer]
+          for (let i = 0; i < len; i++) {
+            if (pLayer[i] !== layer || pAlpha[i] <= 0.02) continue
             ctx.beginPath()
-            ctx.strokeStyle = isOrange
-              ? `rgba(251, 156, 40, ${(0.25 + closeness * 0.6) * edgeAlpha})`
-              : `rgba(0, 0, 0, ${closeness * 0.28 * edgeAlpha})`
-            ctx.lineWidth = isOrange ? 0.65 : 0.4
-            ctx.moveTo(ax, ay)
-            ctx.lineTo(bx, by)
+            traceShapePath(i)
+            ctx.strokeStyle = `rgba(${style.rgb}, ${style.alpha * pAlpha[i]})`
+            ctx.lineWidth =
+              layer > 0 && pBaseSize[i] > 9 ? style.width + 0.15 : style.width
             ctx.stroke()
           }
         }
+      }
+
+      // Pass 3: O(N) SpatialGrid separation + Triangle-Inequality culled edge bucketing
+      const maxVtxDist = isMobileViewport ? 44 : 62
+      const maxVtxDistSq = maxVtxDist * maxVtxDist
+      const invMaxVtxDist = 1 / maxVtxDist
+      const closeGlowDistSq = isMobileViewport ? 64 : 121
+      const minCenterSep = isMobileViewport ? 18 : 26
+      const minCenterSepSq = minCenterSep * minCenterSep
+      const invMinSepSq = 1 / minCenterSepSq
+      const sepStrength = (0.075 / minCenterSep) * dt
+      const checkSep = !reduceMotion && scatterProgress < 0.05
+
+      edgeCounts.fill(0)
+
+      for (let i = 0; i < len; i++) {
+        const ai = pAlpha[i]
+        if (ai <= 0.02) continue
+
+        const px = pX[i]
+        const py = pY[i]
+        const bx = pBaseX[i]
+        const by = pBaseY[i]
+        const layerI = pLayer[i]
+        const flagsI = pFlags[i]
+        const sizeI = pSize[i]
+        const iWx0 = pWx0[i]
+        const iWy0 = pWy0[i]
+        const iWx1 = pWx1[i]
+        const iWy1 = pWy1[i]
+        const iWx2 = pWx2[i]
+        const iWy2 = pWy2[i]
+
+        const nCount = spatialGrid.queryNeighbors(px, py, neighborBuf, 1)
+
+        for (let k = 0; k < nCount; k++) {
+          const j = neighborBuf[k]
+          if (j <= i) continue
+          const aj = pAlpha[j]
+          if (aj <= 0.02) continue
+
+          // Quadratic C^1 smooth separation on same depth tier (zero Math.sqrt)
+          const flagsJ = pFlags[j]
+          if (
+            checkSep &&
+            pLayer[j] === layerI &&
+            ((flagsI | flagsJ) & FLAG_CROSSER) === 0
+          ) {
+            const cdx = bx - pBaseX[j]
+            const cdy = by - pBaseY[j]
+            const cDistSq = cdx * cdx + cdy * cdy
+            if (cDistSq > 0.01 && cDistSq < minCenterSepSq) {
+              const force = (1 - cDistSq * invMinSepSq) * sepStrength
+              pVx[i] += cdx * force
+              pVy[i] += cdy * force
+              pVx[j] -= cdx * force
+              pVy[j] -= cdy * force
+            }
+          }
+
+          // Triangle-Inequality upper bound: ||v_a - v_b|| >= ||c_i - c_j|| - (R_i + R_j)
+          const cxDiff = px - pX[j]
+          const cyDiff = py - pY[j]
+          const cutoff = maxVtxDist + sizeI + pSize[j]
+          if (cxDiff * cxDiff + cyDiff * cyDiff > cutoff * cutoff) continue
+
+          const jWx0 = pWx0[j]
+          const jWy0 = pWy0[j]
+          const jWx1 = pWx1[j]
+          const jWy1 = pWy1[j]
+          const jWx2 = pWx2[j]
+          const jWy2 = pWy2[j]
+
+          let bestDistSq = maxVtxDistSq
+          let ax = 0
+          let ay = 0
+          let bxp = 0
+          let byp = 0
+
+          let dx = iWx0 - jWx0
+          let dy = iWy0 - jWy0
+          let dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx0; ay = iWy0; bxp = jWx0; byp = jWy0 }
+          dx = iWx0 - jWx1; dy = iWy0 - jWy1; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx0; ay = iWy0; bxp = jWx1; byp = jWy1 }
+          dx = iWx0 - jWx2; dy = iWy0 - jWy2; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx0; ay = iWy0; bxp = jWx2; byp = jWy2 }
+
+          dx = iWx1 - jWx0; dy = iWy1 - jWy0; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx1; ay = iWy1; bxp = jWx0; byp = jWy0 }
+          dx = iWx1 - jWx1; dy = iWy1 - jWy1; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx1; ay = iWy1; bxp = jWx1; byp = jWy1 }
+          dx = iWx1 - jWx2; dy = iWy1 - jWy2; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx1; ay = iWy1; bxp = jWx2; byp = jWy2 }
+
+          dx = iWx2 - jWx0; dy = iWy2 - jWy0; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx2; ay = iWy2; bxp = jWx0; byp = jWy0 }
+          dx = iWx2 - jWx1; dy = iWy2 - jWy1; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx2; ay = iWy2; bxp = jWx1; byp = jWy1 }
+          dx = iWx2 - jWx2; dy = iWy2 - jWy2; dSq = dx * dx + dy * dy
+          if (dSq < bestDistSq) { bestDistSq = dSq; ax = iWx2; ay = iWy2; bxp = jWx2; byp = jWy2 }
+
+          if (bestDistSq < maxVtxDistSq) {
+            const closeness = 1 - Math.sqrt(bestDistSq) * invMaxVtxDist
+            const edgeAlpha = ai < aj ? ai : aj
+            const eff = closeness * edgeAlpha
+            const isOrange =
+              ((flagsI | flagsJ) & FLAG_ACTIVE) !== 0 || bestDistSq < closeGlowDistSq
+
+            const bucket = isOrange
+              ? eff >= 0.48
+                ? 5
+                : 4
+              : Math.min(3, (eff * 4) | 0)
+
+            const cnt = edgeCounts[bucket]
+            if (cnt < MAX_BUCKET_EDGES) {
+              const offset = cnt << 2
+              const buf = edgeBuckets[bucket]
+              buf[offset] = ax
+              buf[offset + 1] = ay
+              buf[offset + 2] = bxp
+              buf[offset + 3] = byp
+              edgeCounts[bucket] = cnt + 1
+            }
+          }
+        }
+      }
+
+      // Pass 4: Flush batched GPU line segments (max 6 strokes total vs 150-300 individual draws)
+      for (let b = 0; b < EDGE_STYLES.length; b++) {
+        const cnt = edgeCounts[b]
+        if (cnt === 0) continue
+        const buf = edgeBuckets[b]
+        const style = EDGE_STYLES[b]
+        ctx.beginPath()
+        for (let e = 0, limit = cnt << 2; e < limit; e += 4) {
+          ctx.moveTo(buf[e], buf[e + 1])
+          ctx.lineTo(buf[e + 2], buf[e + 3])
+        }
+        ctx.strokeStyle = style.stroke
+        ctx.lineWidth = style.width
+        ctx.stroke()
+      }
+
+      // Pass 5: Orange cursor dot + dot-product exact nearest-triangle corner tether
+      if (cursorLive) {
+        const dotFade = 1 - scatterProgress / 0.15
+        const tetherRadius = isMobileViewport ? 175 : 240
+        let nearestDistSq = tetherRadius * tetherRadius
+        let nearVx = 0
+        let nearVy = 0
+        let foundTri = false
+
+        const mCount = spatialGrid.queryNeighbors(mouseX, mouseY, neighborBuf, 3)
+        for (let k = 0; k < mCount; k++) {
+          const j = neighborBuf[k]
+          if ((pFlags[j] & FLAG_CIRCLE) !== 0 || pAlpha[j] <= 0.05) continue
+
+          // Dot-product lemma: closest corner on equal-radius C_3 circle maximizes (w_k - c) . (m - c)
+          const cx = pX[j]
+          const cy = pY[j]
+          const dmX = mouseX - cx
+          const dmY = mouseY - cy
+
+          const x0 = pWx0[j]
+          const y0 = pWy0[j]
+          const x1 = pWx1[j]
+          const y1 = pWy1[j]
+          const x2 = pWx2[j]
+          const y2 = pWy2[j]
+
+          const d0 = (x0 - cx) * dmX + (y0 - cy) * dmY
+          const d1 = (x1 - cx) * dmX + (y1 - cy) * dmY
+          const d2 = (x2 - cx) * dmX + (y2 - cy) * dmY
+
+          let candX = x0
+          let candY = y0
+          if (d1 >= d0 && d1 >= d2) {
+            candX = x1
+            candY = y1
+          } else if (d2 >= d0 && d2 >= d1) {
+            candX = x2
+            candY = y2
+          }
+
+          const dx = candX - mouseX
+          const dy = candY - mouseY
+          const dSq = dx * dx + dy * dy
+          if (dSq < nearestDistSq) {
+            nearestDistSq = dSq
+            nearVx = candX
+            nearVy = candY
+            foundTri = true
+          }
+        }
+
+        if (foundTri) {
+          const dist = Math.sqrt(nearestDistSq)
+          const tetherAlpha = Math.min(1, (1 - dist / tetherRadius) * 2.2) * dotFade
+          ctx.beginPath()
+          ctx.strokeStyle = `rgba(251, 156, 40, ${0.82 * tetherAlpha})`
+          ctx.lineWidth = 0.85
+          ctx.moveTo(mouseX, mouseY)
+          ctx.lineTo(nearVx, nearVy)
+          ctx.stroke()
+        }
+
+        ctx.beginPath()
+        ctx.strokeStyle = `rgba(251, 156, 40, ${0.32 * dotFade})`
+        ctx.lineWidth = 1
+        ctx.arc(mouseX, mouseY, 6, 0, Math.PI * 2)
+        ctx.stroke()
+
+        ctx.beginPath()
+        ctx.fillStyle = `rgba(251, 156, 40, ${0.95 * dotFade})`
+        ctx.arc(mouseX, mouseY, 2.8, 0, Math.PI * 2)
+        ctx.fill()
       }
 
       if (!isDestroyed && isVisible.current && !document.hidden) {
@@ -771,6 +1068,7 @@ export function Hero() {
 
     const startLoop = () => {
       if (isDestroyed || isRunning || !isVisible.current || document.hidden) return
+      lastFrameTime = 0
       isRunning = true
       animationFrameId.current = requestAnimationFrame(animate)
     }
@@ -806,8 +1104,10 @@ export function Hero() {
       window.removeEventListener("pointermove", pointerMoveHandler)
       window.removeEventListener("pointerup", pointerEndHandler)
       window.removeEventListener("pointercancel", pointerCancelHandler)
+      window.removeEventListener("blur", pointerCancelHandler)
       document.removeEventListener("mouseleave", mouseLeaveHandler)
       window.removeEventListener("scroll", markRectDirty)
+      window.removeEventListener("resize", markRectDirty)
       document.removeEventListener("visibilitychange", handleVisibilityChange)
       observer.unobserve(container)
       // Explicitly release canvas GPU backing buffer on route change so mobile back nav won't OOM
@@ -820,6 +1120,7 @@ export function Hero() {
     <div
       ref={containerRef}
       className="relative w-full bg-white min-h-[100svh] md:min-h-screen"
+      style={{ touchAction: "pan-y" }}
     >
       {/* ── Outer wrapper: right-aligned on mobile, centered on desktop ── */}
       <div
@@ -834,7 +1135,7 @@ export function Hero() {
             max-w-[1100px]"
           style={{ overflow: "visible" }}
         >
-          {/* ── Original particle band reference (defines exact initial spawn rect) ── */}
+          {/* ── Particle band reference (defines exact movement & spawn rect like before) ── */}
           <div
             ref={spawnBandRef}
             aria-hidden="true"
@@ -842,7 +1143,7 @@ export function Hero() {
             style={{ zIndex: 1 }}
           />
 
-          {/* ── Expanded unclipped canvas covering full mobile spawnBand + scatter headroom ── */}
+          {/* ── Expanded unclipped canvas covering spawnBand + hover/scatter headroom ── */}
           <div
             ref={particleLayerRef}
             className="absolute pointer-events-none left-[56%] md:left-1/2 top-[56%] md:top-1/2 -translate-x-1/2 -translate-y-1/2 w-[82%] md:w-[170%] h-[215%] md:h-[220%]"
@@ -856,10 +1157,9 @@ export function Hero() {
               role="img"
             />
           </div>
-
           {/* ── SVG name ── */}
           <div
-            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[4%] -translate-y-[2%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
+            className="absolute inset-0 pointer-events-none select-none flex items-center justify-center translate-x-[2.5%] translate-y-[8%] md:translate-x-0 md:translate-y-0 rotate-90 md:rotate-0 origin-center"
             style={{ zIndex: 0, overflow: "visible" }}
           >
             <div
@@ -904,14 +1204,14 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Seamless atmospheric transition into #about (#f4f3ef warm paper) ── */}
+      {/* ── Subtle bottom seam feather into #about (#f4f3ef warm paper) ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-40 md:h-52 bg-gradient-to-b from-transparent via-[#f4f3ef]/45 to-[#f4f3ef] z-[1]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-[#f4f3ef]/35 to-[#f4f3ef] z-[1]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 md:h-14 bg-gradient-to-b from-transparent to-[#f4f3ef] z-[4]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 md:h-4 bg-gradient-to-b from-transparent to-[#f4f3ef] z-[4]"
       />
     </div>
   )
