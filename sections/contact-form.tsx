@@ -7,10 +7,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
 
+const DEFAULT_ERROR_MSG = "Something went wrong. Please try again.";
+
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState(DEFAULT_ERROR_MSG);
   const formWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function ContactForm() {
     e.preventDefault();
     setIsSubmitting(true);
     setStatus("idle");
-    setErrorMsg("");
+    setErrorMsg(DEFAULT_ERROR_MSG);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -68,13 +70,15 @@ export function ContactForm() {
         form.reset();
       } else {
         const data = await res.json().catch(() => ({}));
-        console.error("[Contact]", data.error);
-        setErrorMsg(typeof data.error === "string" ? data.error : "");
+        setErrorMsg(
+          res.status < 500 && typeof data.error === "string" && data.error.trim()
+            ? data.error
+            : DEFAULT_ERROR_MSG
+        );
         setStatus("error");
       }
-    } catch (error) {
-      console.error("[Contact] Network error:", error);
-      setErrorMsg("");
+    } catch {
+      setErrorMsg(DEFAULT_ERROR_MSG);
       setStatus("error");
     }
 
@@ -215,7 +219,7 @@ export function ContactForm() {
           className="mt-5 flex items-center gap-2 text-sm text-red-700 font-medium border-b border-red-300 pb-2"
         >
           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{errorMsg || "Failed to send. Please email shauryatiwari120@gmail.com directly."}</span>
+          <span>{errorMsg}</span>
         </p>
       )}
     </div>
