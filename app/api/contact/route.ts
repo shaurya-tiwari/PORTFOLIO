@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   }
 
   // ── Server-side env var — never shipped to the browser
-  const contactEmail = process.env.CONTACT_EMAIL;
+  const contactEmail = process.env.CONTACT_EMAIL?.trim();
   if (!contactEmail) {
     console.error("[Contact] CONTACT_EMAIL env var is not set.");
     return NextResponse.json({ error: "Server misconfiguration." }, { status: 500 });
@@ -72,22 +72,52 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Input exceeds maximum length." }, { status: 400 });
   }
 
-  // ── Forward to Formsubmit — email is server-side only, never in the browser
+  // ── Forward to Formsubmit with domain Origin/Referer + JSON body + real response validation
   try {
-    const formData = new FormData();
-    formData.append("name", name.trim());
-    formData.append("email", email.trim());
-    formData.append("subject", subject.trim());
-    formData.append("message", message.trim());
+    const reqOrigin = req.headers.get("origin")?.trim() || "https://www.shauryatiwari.me";
+    const referer = req.headers.get("referer")?.trim() || `${reqOrigin}/`;
 
-    const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: formData,
-    });
+    const res = await fetch(
+      `https://formsubmit.co/ajax/${encodeURIComponent(contactEmail)}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Origin: reqOrigin,
+          Referer: referer,
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _subject: subject.trim(),
+          _replyto: email.trim(),
+          message: message.trim(),
+        }),
+      }
+    );
 
-    if (!res.ok) {
-      throw new Error(`Upstream returned ${res.status}`);
+    const rawText = await res.text();
+    let parsed: { success?: boolean | string; message?: string } = {};
+    try {
+      parsed = rawText ? JSON.parse(rawText) : {};
+    } catch {
+      console.error("[Contact] Non-JSON upstream response:", res.status, rawText.slice(0, 200));
+    }
+
+    const ok =
+      res.ok && (parsed.success === true || parsed.success === "true");
+
+    if (!ok) {
+      const reason =
+        typeof parsed.message === "string" && parsed.message.trim().length > 0
+          ? parsed.message.trim()
+          : `Upstream returned ${res.status}`;
+      console.error("[Contact] FormSubmit rejected request:", res.status, reason);
+      return NextResponse.json(
+        { error: `${reason} Please email shauryatiwari120@gmail.com directly.` },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({ success: true }, { status: 200 });

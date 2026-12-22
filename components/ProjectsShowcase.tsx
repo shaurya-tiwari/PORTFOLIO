@@ -130,7 +130,7 @@ export function ProjectsShowcase({
     <div
       ref={frameRef}
       data-panel-item
-      className="rounded-[16px] sm:rounded-[24px] lg:rounded-[28px] border border-white/85 bg-[#f2f1ec]/90 md:bg-[#f2f1ec]/80 md:backdrop-blur-2xl p-1.5 sm:p-3 lg:p-4 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]"
+      className="rounded-[16px] sm:rounded-[24px] lg:rounded-[28px] border border-white/85 bg-[#f2f1ec]/92 md:bg-[#f2f1ec]/85 md:backdrop-blur-md p-1.5 sm:p-3 lg:p-4 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]"
     >
       <div className="flex flex-row gap-1.5 sm:gap-3 lg:gap-4 items-stretch">
         {/* ── LEFT: Clean Project List (Same side-by-side layout on Phone & PC, scaled for phone) ── */}

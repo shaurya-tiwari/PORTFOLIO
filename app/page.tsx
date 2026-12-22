@@ -188,12 +188,13 @@ export default function Portfolio() {
         }
       };
 
-      const checkVisiblePanels = () => {
-        const vw = window.innerWidth;
-        for (let i = 1; i < panels.length; i++) {
+      const checkVisiblePanels = (progress: number) => {
+        if (entered.size >= panelCount - 1) return;
+        const activePos = progress * (panelCount - 1);
+        for (let i = 1; i < panelCount; i++) {
           if (entered.has(i)) continue;
-          const rect = panels[i].getBoundingClientRect();
-          if (rect.left < vw * 0.82 && rect.right > vw * 0.12) {
+          // Trigger smoothly as panel enters the right 82% of viewport (zero getBoundingClientRect!)
+          if (activePos >= i - 0.82) {
             revealPanel(panels[i], i);
           }
         }
@@ -205,13 +206,14 @@ export default function Portfolio() {
       const tween = gsap.to(track, {
         x: () => -getDistance(),
         ease: "none",
+        force3D: true,
         scrollTrigger: {
           id: "horizontal-gallery",
           trigger: gallery,
           start: "top top",
           end: () => `+=${getDistance()}`,
           pin: true,
-          scrub: 0.65,
+          scrub: 0.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
@@ -221,13 +223,13 @@ export default function Portfolio() {
                 self.progress * (panelCount - 1)
               );
             }
-            checkVisiblePanels();
+            checkVisiblePanels(self.progress);
           },
         },
       });
 
       // Reveal any panel already visible on mid-page refresh
-      requestAnimationFrame(checkVisiblePanels);
+      requestAnimationFrame(() => checkVisiblePanels(tween.scrollTrigger?.progress ?? 0));
 
       return () => {
         tween.kill();
@@ -313,7 +315,7 @@ export default function Portfolio() {
         <div
           ref={trackRef}
           data-h-track
-          className="relative flex flex-col lg:flex-row lg:flex-nowrap lg:h-screen lg:w-max"
+          className="relative flex flex-col lg:flex-row lg:flex-nowrap lg:h-screen lg:w-max lg:will-change-transform"
         >
           {/* ── Panel 0: Hero ────────────────────────────────────────────── */}
           <div

@@ -12,7 +12,9 @@ export function ScrollProgress() {
     if (!bar) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(bar, { scaleX: 0, autoAlpha: 0 });
+      let isShown = false;
+      bar.style.opacity = "0";
+      gsap.set(bar, { scaleX: 0 });
 
       gsap.to(bar, {
         scaleX: 1,
@@ -23,8 +25,10 @@ export function ScrollProgress() {
           end: "bottom bottom",
           scrub: prefersReducedMotion() ? true : 0.2,
           onUpdate: (self) => {
-            if (barRef.current) {
-              gsap.set(barRef.current, { autoAlpha: self.scroll() > 80 ? 1 : 0 });
+            const shouldShow = self.scroll() > 80;
+            if (shouldShow !== isShown && barRef.current) {
+              isShown = shouldShow;
+              barRef.current.style.opacity = shouldShow ? "1" : "0";
             }
           },
         },

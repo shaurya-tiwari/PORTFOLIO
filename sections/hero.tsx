@@ -639,6 +639,26 @@ export function Hero({
         return
       }
 
+      const scatterProgress =
+        externalScatterRef?.current != null
+          ? externalScatterRef.current.progress
+          : scatterStateRef.current.progress
+
+      // Skip clear/physics/stroke pass once Hero is completely scrolled off-screen
+      if (scatterProgress >= 0.995) {
+        if (lastFrameTime !== -1) {
+          ctx.clearRect(0, 0, width, height)
+          lastFrameTime = -1
+        }
+        if (!isDestroyed && isVisible.current && !document.hidden) {
+          animationFrameId.current = requestAnimationFrame(animate)
+        } else {
+          isRunning = false
+          animationFrameId.current = 0
+        }
+        return
+      }
+
       // Normalize delta-time against 60 FPS so motion matches cleanly on 60Hz-120Hz displays
       const dt =
         lastFrameTime > 0
@@ -648,10 +668,6 @@ export function Hero({
 
       ctx.clearRect(0, 0, width, height)
 
-      const scatterProgress =
-        externalScatterRef?.current != null
-          ? externalScatterRef.current.progress
-          : scatterStateRef.current.progress
       if (
         isTouchInteraction &&
         ((touchHoldUntil > 0 && now >= touchHoldUntil) || scatterProgress > 0.04)
@@ -669,7 +685,7 @@ export function Hero({
       const ptrLerp =
         1 - Math.exp((isTouchInteraction ? LN_PTR_TOUCH : LN_PTR_MOUSE) * dt)
 
-      if (pointerActive) {
+      if (pointerActive && scatterProgress < 0.15) {
         if (rectDirty) {
           syncCanvasRect()
           targetX = lastClientX - canvasLeft
@@ -710,21 +726,31 @@ export function Hero({
       const allowRepel = cursorLive
 
       // Smooth 3-plane mobile gyroscope parallax across NameSVG, particles, and portrait
-      gyroX += (targetGyroX - gyroX) * 0.08 * dt
-      gyroY += (targetGyroY - gyroY) * 0.08 * dt
-      if (Math.abs(gyroX) > 0.002 || Math.abs(gyroY) > 0.002) {
-        if (nameGyroRef.current) {
-          // Account for mobile 90deg clockwise rotation so parallax aligns with physical tilt
-          nameGyroRef.current.style.transform = `translate3d(${(gyroY * 4.5).toFixed(1)}px, ${(-gyroX * 5.5).toFixed(1)}px, 0)`
-        }
-        if (photoGyroRef.current) {
-          photoGyroRef.current.style.transform = `translate3d(${(-gyroX * 6.5).toFixed(1)}px, ${(-gyroY * 5.0).toFixed(1)}px, 0)`
+      if (isMobileViewport) {
+        gyroX += (targetGyroX - gyroX) * 0.08 * dt
+        gyroY += (targetGyroY - gyroY) * 0.08 * dt
+        if (Math.abs(gyroX) > 0.002 || Math.abs(gyroY) > 0.002) {
+          if (nameGyroRef.current) {
+            // Account for mobile 90deg clockwise rotation so parallax aligns with physical tilt
+            nameGyroRef.current.style.transform = `translate3d(${(gyroY * 4.5).toFixed(1)}px, ${(-gyroX * 5.5).toFixed(1)}px, 0)`
+          }
+          if (photoGyroRef.current) {
+            photoGyroRef.current.style.transform = `translate3d(${(-gyroX * 6.5).toFixed(1)}px, ${(-gyroY * 5.0).toFixed(1)}px, 0)`
+          }
         }
       }
 
       const maxWaveR = isMobileViewport ? 185 : 275
       const waveBand = 34
       const waveStrength = isMobileViewport ? 36 : 48
+      let anyWaveActive = false
+      for (let w = 0; w < MAX_WAVES; w++) {
+        const born = waveBorn[w]
+        if (born > 0 && now - born >= 0 && now - born < WAVE_DURATION_MS) {
+          anyWaveActive = true
+          break
+        }
+      }
 
       // Pass 1: Physics integration + C_3 rotational symmetry + SpatialHashGrid insertion
       for (let i = 0; i < len; i++) {
@@ -840,25 +866,31 @@ export function Hero({
           }
         }
 
-        // Radial shockwave pulse deflection during click/tap ripple
-        for (let w = 0; w < MAX_WAVES; w++) {
-          const born = waveBorn[w]
-          if (born <= 0) continue
-          const age = now - born
-          if (age < 0 || age >= WAVE_DURATION_MS) continue
-          const wR = 10 + (age / WAVE_DURATION_MS) * maxWaveR
-          const wdx = homeX - waveX[w]
-          const wdy = homeY - waveY[w]
-          const dist = Math.hypot(wdx, wdy)
-          const delta = Math.abs(dist - wR)
-          if (delta < waveBand && dist > 0.01) {
-            const n = delta / waveBand
-            const gain = (1 - n * n) * (1 - age / WAVE_DURATION_MS)
-            const kick = (gain * waveStrength) / dist
-            desiredX += wdx * kick
-            desiredY += wdy * kick
-            hasRepel = true
-            waveHit = true
+        // Radial shockwave pulse deflection (skipped completely when no wave active; zero wasted sqrt)
+        if (anyWaveActive) {
+          for (let w = 0; w < MAX_WAVES; w++) {
+            const born = waveBorn[w]
+            if (born <= 0) continue
+            const age = now - born
+            if (age < 0 || age >= WAVE_DURATION_MS) continue
+            const wR = 10 + (age / WAVE_DURATION_MS) * maxWaveR
+            const wdx = homeX - waveX[w]
+            const wdy = homeY - waveY[w]
+            const distSq = wdx * wdx + wdy * wdy
+            const outerR = wR + waveBand
+            const innerR = wR > waveBand ? wR - waveBand : 0
+            if (distSq > outerR * outerR || distSq < innerR * innerR || distSq < 0.01) continue
+            const dist = Math.sqrt(distSq)
+            const delta = Math.abs(dist - wR)
+            if (delta < waveBand) {
+              const n = delta / waveBand
+              const gain = (1 - n * n) * (1 - age / WAVE_DURATION_MS)
+              const kick = (gain * waveStrength) / dist
+              desiredX += wdx * kick
+              desiredY += wdy * kick
+              hasRepel = true
+              waveHit = true
+            }
           }
         }
 
@@ -1389,10 +1421,9 @@ export function Hero({
               bottom: "2%",
               left: "5%",
               width: "90%",
-              height: "50px",
+              height: "52px",
               background:
-                "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%)",
-              filter: "blur(12px)",
+                "radial-gradient(ellipse at center, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.16) 42%, rgba(0,0,0,0) 72%)",
               zIndex: 2,
             }}
           />
