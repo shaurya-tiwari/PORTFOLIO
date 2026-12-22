@@ -32,6 +32,8 @@ export function Highlighter({
       gsap.set([baseLayer, accentLayer], { scaleX: 1, opacity: 1 });
       return;
     }
+    // Inside desktop horizontal panels, the single gallery controller triggers marker sweeps
+    if (window.innerWidth >= 1024 && el.closest("[data-h-panel]")) return;
 
     const totalDelay = delay / 1000 + layer * 0.14;
 

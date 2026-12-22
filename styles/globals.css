@@ -173,3 +173,38 @@ body {
     padding: 0 2rem;
   }
 }
+
+/* Seamless section gradients: vertical on mobile (<1024px), horizontal wave on PC (>=1024px) */
+.panel-grad-about {
+  background: linear-gradient(180deg, #f4f3ef 0%, #f4f3ef 68%, #ffffff 100%);
+}
+.panel-grad-skills {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 68%, #e9eae3 100%);
+}
+.panel-grad-projects {
+  background: linear-gradient(180deg, #e9eae3 0%, #e9eae3 76%, #ffffff 100%);
+}
+.panel-grad-experience {
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 62%, #f7f6f2 100%);
+}
+.panel-grad-certifications {
+  background: linear-gradient(180deg, #f7f6f2 0%, #f7f6f2 68%, #ffffff 100%);
+}
+
+@media (min-width: 1024px) {
+  .panel-grad-about {
+    background: linear-gradient(90deg, #f4f3ef 0%, #f4f3ef 72%, #ffffff 100%);
+  }
+  .panel-grad-skills {
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 74%, #e9eae3 100%);
+  }
+  .panel-grad-projects {
+    background: linear-gradient(90deg, #e9eae3 0%, #e9eae3 76%, #ffffff 100%);
+  }
+  .panel-grad-experience {
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 74%, #f7f6f2 100%);
+  }
+  .panel-grad-certifications {
+    background: linear-gradient(90deg, #f7f6f2 0%, #f7f6f2 74%, #ffffff 100%);
+  }
+}

@@ -98,16 +98,17 @@ const CERTIFICATIONS = [
   },
 ];
 
-export const Experience = memo(() => {
+// ── Panel 4: Experience Vertical Ink Timeline ────────────────────────────────
+export const ExperiencePanel = memo(() => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     registerGsap();
     const section = sectionRef.current;
     if (!section || prefersReducedMotion()) return;
+    if (window.innerWidth >= 1024 && section.closest("[data-h-panel]")) return;
 
     const ctx = gsap.context(() => {
-      // Smooth ink stroke growth down the artistic timeline spine
       gsap.fromTo(
         ".timeline-ink-progress",
         { scaleY: 0 },
@@ -139,23 +140,6 @@ export const Experience = memo(() => {
           },
         }
       );
-
-      gsap.fromTo(
-        section.querySelectorAll(".cert-row"),
-        { y: 14, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: GSAP_EASE.editorial,
-          scrollTrigger: {
-            trigger: ".cert-list",
-            start: "top 86%",
-            once: true,
-          },
-        }
-      );
     }, section);
 
     return () => ctx.revert();
@@ -165,40 +149,28 @@ export const Experience = memo(() => {
     <section
       ref={sectionRef}
       id="experience"
-      style={{
-        background:
-          "linear-gradient(180deg, #ffffff 0%, #ffffff 48%, #f7f6f2 76%, #ffffff 100%)",
-      }}
-      className="relative w-full overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
+      className="panel-grad-experience relative w-full overflow-x-clip py-8 sm:py-12 lg:py-0 lg:h-full lg:flex lg:items-center scroll-mt-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
-        {/* ── Experience: Artistic Box-Free Vertical Ink Timeline ── */}
-        <div className="relative pb-10 sm:pb-14 md:pb-20">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12 lg:px-16">
+        <div className="relative">
           <GsapHeading title="Experience" className="mb-6 sm:mb-10" />
 
-          {/* Subtle artist contour ornament quietly behind upper-right whitespace */}
           <svg
             aria-hidden="true"
             viewBox="0 0 280 280"
-            className="pointer-events-none hidden md:block absolute right-0 top-14 w-[210px] opacity-[0.13]"
+            className="pointer-events-none hidden md:block absolute right-0 top-10 w-[210px] opacity-[0.13]"
             fill="none"
           >
             <circle cx="150" cy="140" r="105" stroke="#111111" strokeWidth="0.85" strokeDasharray="3 6" />
             <circle cx="150" cy="140" r="64" stroke="#FB9C28" strokeWidth="1" />
-            <path
-              d="M28 210 C82 145 128 84 228 52"
-              stroke="#111111"
-              strokeWidth="0.95"
-            />
+            <path d="M28 210 C82 145 128 84 228 52" stroke="#111111" strokeWidth="0.95" />
           </svg>
 
           <div className="timeline-track relative pl-6 sm:pl-10">
-            {/* Static base hairline spine */}
             <div
               aria-hidden="true"
               className="absolute left-[8px] sm:left-[10px] -translate-x-1/2 top-3 bottom-3 w-px bg-black/[0.12]"
             />
-            {/* GSAP animated warm ink progress overlay */}
             <div
               aria-hidden="true"
               className="timeline-ink-progress origin-top absolute left-[8px] sm:left-[10px] -translate-x-1/2 top-3 bottom-3 w-[1.5px] bg-gradient-to-b from-[#FB9C28] via-black/45 to-black/15"
@@ -208,11 +180,11 @@ export const Experience = memo(() => {
               {EXPERIENCE_TIMELINE.map((item, idx) => (
                 <article
                   key={item.index}
+                  data-panel-item
                   className={`timeline-entry relative ${
-                    idx === 0 ? "pb-6 sm:pb-9 pt-1" : "pt-6 sm:pt-9 pb-2"
+                    idx === 0 ? "pb-6 sm:pb-10 pt-1" : "pt-6 sm:pt-10 pb-2"
                   }`}
                 >
-                  {/* Custom Geometric Node centered on the spine */}
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[16px] sm:-left-[30px] -translate-x-1/2 top-2 sm:top-2.5 flex items-center justify-center rounded-full bg-white ${
@@ -231,7 +203,6 @@ export const Experience = memo(() => {
                   </span>
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 md:gap-8 items-start">
-                    {/* Left Spine Metadata: Period + Role + Domain */}
                     <div className="md:col-span-4 space-y-1">
                       <div className="flex items-center gap-2 font-code text-[10.5px] sm:text-xs text-black/50 tabular-nums">
                         <span className="text-[#d97706] font-semibold">{item.index}</span>
@@ -246,7 +217,6 @@ export const Experience = memo(() => {
                       </p>
                     </div>
 
-                    {/* Right Open Editorial Content (zero background boxes) */}
                     <div className="md:col-span-8">
                       <h3 className="font-editorial text-xl sm:text-3xl tracking-[-0.02em] text-black leading-[1.1] mb-2">
                         {item.company}
@@ -279,73 +249,116 @@ export const Experience = memo(() => {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+});
+ExperiencePanel.displayName = "ExperiencePanel";
 
-        {/* ── Certifications: Clean Box-Free Verified Credentials List ── */}
-        <div className="pt-8 sm:pt-12 md:pt-20">
-          <GsapHeading title="Certifications" className="mb-5 sm:mb-8 md:mb-10" />
+// ── Panel 5: Verified Certifications List (separate full panel on desktop) ───
+export const CertificationsPanel = memo(() => {
+  const sectionRef = useRef<HTMLElement>(null);
 
-          <div className="cert-list border-t border-black/[0.12] divide-y divide-black/[0.08]">
-            {CERTIFICATIONS.map((cert) => {
-              const inner = (
-                <>
-                  <span className="font-code text-[10.5px] sm:text-xs text-black/40 group-hover:text-[#d97706] transition-colors tabular-nums">
-                    {cert.index}
-                  </span>
+  useEffect(() => {
+    registerGsap();
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+    if (window.innerWidth >= 1024 && section.closest("[data-h-panel]")) return;
 
-                  <div className="min-w-0 pr-2">
-                    <h3 className="font-body text-xs sm:text-[15px] font-medium text-black leading-snug group-hover:text-black">
-                      {cert.title}
-                    </h3>
-                    <p className="sm:hidden font-code text-[10px] text-black/50 mt-0.5">
-                      {cert.issuer} · {cert.year}
-                    </p>
-                  </div>
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        section.querySelectorAll(".cert-row"),
+        { y: 14, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: GSAP_EASE.editorial,
+          scrollTrigger: {
+            trigger: ".cert-list",
+            start: "top 86%",
+            once: true,
+          },
+        }
+      );
+    }, section);
 
-                  <span className="hidden sm:block font-code text-xs text-black/55">
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="certifications"
+      className="panel-grad-certifications relative w-full overflow-x-clip py-8 sm:py-12 lg:py-0 lg:h-full lg:flex lg:items-center scroll-mt-12"
+    >
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12 lg:px-16">
+        <GsapHeading title="Certifications" className="mb-5 sm:mb-8 md:mb-10" />
+
+        <div className="cert-list border-t border-black/[0.12] divide-y divide-black/[0.08]">
+          {CERTIFICATIONS.map((cert) => {
+            const inner = (
+              <>
+                <span className="font-code text-[10.5px] sm:text-xs text-black/40 group-hover:text-[#d97706] transition-colors tabular-nums">
+                  {cert.index}
+                </span>
+
+                <div className="min-w-0 pr-2">
+                  <h3 className="font-body text-xs sm:text-[15px] font-medium text-black leading-snug group-hover:text-black">
+                    {cert.title}
+                  </h3>
+                  <p className="sm:hidden font-code text-[10px] text-black/50 mt-0.5">
                     {cert.issuer} · {cert.year}
-                  </span>
-
-                  <div className="flex items-center justify-end">
-                    {cert.href ? (
-                      <span className="inline-flex items-center gap-1 font-code text-[10.5px] sm:text-xs text-black underline decoration-black/25 underline-offset-4 group-hover:text-[#d97706] group-hover:decoration-[#d97706] transition-colors">
-                        <span className="hidden sm:inline">Certificate</span>
-                        <ArrowUpRight
-                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    ) : (
-                      <span className="font-code text-[10.5px] sm:text-xs text-black/35">
-                        {cert.year}
-                      </span>
-                    )}
-                  </div>
-                </>
-              );
-
-              return cert.href ? (
-                <Link
-                  key={cert.index}
-                  href={cert.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5 rounded-lg hover:bg-[#f7f6f3]/75 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
-                >
-                  {inner}
-                </Link>
-              ) : (
-                <div
-                  key={cert.index}
-                  className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5"
-                >
-                  {inner}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
+
+                <span className="hidden sm:block font-code text-xs text-black/55">
+                  {cert.issuer} · {cert.year}
+                </span>
+
+                <div className="flex items-center justify-end">
+                  {cert.href ? (
+                    <span className="inline-flex items-center gap-1 font-code text-[10.5px] sm:text-xs text-black underline decoration-black/25 underline-offset-4 group-hover:text-[#d97706] group-hover:decoration-[#d97706] transition-colors">
+                      <span className="hidden sm:inline">Certificate</span>
+                      <ArrowUpRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  ) : (
+                    <span className="font-code text-[10.5px] sm:text-xs text-black/35">
+                      {cert.year}
+                    </span>
+                  )}
+                </div>
+              </>
+            );
+
+            return cert.href ? (
+              <Link
+                key={cert.index}
+                href={cert.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-panel-item
+                className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5 rounded-lg hover:bg-white/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-2"
+              >
+                {inner}
+              </Link>
+            ) : (
+              <div
+                key={cert.index}
+                data-panel-item
+                className="cert-row group grid grid-cols-[24px_1fr_auto] sm:grid-cols-[36px_1fr_180px_115px] gap-x-3 sm:gap-x-6 items-center py-3 sm:py-4 px-1.5 sm:px-2.5 -mx-1.5 sm:-mx-2.5"
+              >
+                {inner}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 });
-Experience.displayName = "Experience";
+CertificationsPanel.displayName = "CertificationsPanel";

@@ -36,11 +36,12 @@ export function ProjectsShowcase({
 
   const active = projects[activeIndex] ?? projects[0];
 
-  // Scroll entrance + subtle floating workspace depth on desktop
+  // Scroll entrance on vertical/mobile mode (desktop horizontal track reveals via panel controller)
   useEffect(() => {
     registerGsap();
     const frame = frameRef.current;
     if (!frame || prefersReducedMotion()) return;
+    if (window.innerWidth >= 1024 && frame.closest("[data-h-panel]")) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -61,28 +62,7 @@ export function ProjectsShowcase({
       );
     }, frame);
 
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1024px)", () => {
-      gsap.fromTo(
-        frame,
-        { y: 14 },
-        {
-          y: -14,
-          ease: "none",
-          scrollTrigger: {
-            trigger: frame,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.75,
-          },
-        }
-      );
-    });
-
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   // Clip wipe + settle when switching projects (fast, fluid response on hover)
@@ -149,6 +129,7 @@ export function ProjectsShowcase({
   return (
     <div
       ref={frameRef}
+      data-panel-item
       className="rounded-[16px] sm:rounded-[24px] lg:rounded-[28px] border border-white/85 bg-[#f2f1ec]/90 md:bg-[#f2f1ec]/80 md:backdrop-blur-2xl p-1.5 sm:p-3 lg:p-4 shadow-[0_28px_80px_-30px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]"
     >
       <div className="flex flex-row gap-1.5 sm:gap-3 lg:gap-4 items-stretch">

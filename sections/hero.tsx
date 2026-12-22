@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type MutableRefObject } from "react"
 import Image from "next/image"
 import { NameSVG } from "@/components/ui/name-svg"
 import { SpatialHashGrid } from "@/lib/spatial-grid"
@@ -12,7 +12,11 @@ import { useLoading } from "@/scripts/hooks/loading-context"
 // Layout preserved intact; blends smoothly into #about warm paper canvas.
 // ──────────────────────────────────────────────────────────────────────────────
 
-export function Hero() {
+export function Hero({
+  externalScatterRef,
+}: {
+  externalScatterRef?: MutableRefObject<{ progress: number } | null>
+} = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const spawnBandRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -108,13 +112,14 @@ export function Hero() {
     return () => ctx.revert()
   }, [isLoading])
 
-  // ── GSAP ScrollTrigger Layered Depth + Canvas Scatter Scrub ───────────────
+  // ── GSAP ScrollTrigger Layered Depth + Canvas Scatter Scrub (Mobile / vertical mode only) ──
   useEffect(() => {
     registerGsap()
     const container = containerRef.current
     if (!container || prefersReducedMotion()) return
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add("(max-width: 1023px)", () => {
       const scrubTl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
@@ -152,9 +157,9 @@ export function Hero() {
           0
         )
       }
-    }, container)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   // ── Refresh ScrollTrigger once preloader finishes ─────────────────────────
@@ -643,7 +648,10 @@ export function Hero() {
 
       ctx.clearRect(0, 0, width, height)
 
-      const scatterProgress = scatterStateRef.current.progress
+      const scatterProgress =
+        externalScatterRef?.current != null
+          ? externalScatterRef.current.progress
+          : scatterStateRef.current.progress
       if (
         isTouchInteraction &&
         ((touchHoldUntil > 0 && now >= touchHoldUntil) || scatterProgress > 0.04)
@@ -1409,14 +1417,18 @@ export function Hero() {
         </div>
       </div>
 
-      {/* ── Subtle bottom seam feather into #about (#f4f3ef warm paper) ── */}
+      {/* ── Subtle seam feather into #about (#f4f3ef warm paper): bottom on mobile, right on PC ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-[#f4f3ef]/35 to-[#f4f3ef] z-[1]"
+        className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-10 sm:h-12 md:h-16 bg-gradient-to-b from-transparent via-[#f4f3ef]/35 to-[#f4f3ef] z-[1]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3 md:h-4 bg-gradient-to-b from-transparent to-[#f4f3ef] z-[4]"
+        className="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-3 md:h-4 bg-gradient-to-b from-transparent to-[#f4f3ef] z-[4]"
+      />
+      <div
+        aria-hidden="true"
+        className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-[#f4f3ef] z-[4]"
       />
     </div>
   )

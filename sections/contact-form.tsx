@@ -16,6 +16,7 @@ export function ContactForm() {
     registerGsap();
     const el = formWrapRef.current;
     if (!el || prefersReducedMotion()) return;
+    if (window.innerWidth >= 1024 && el.closest("[data-h-panel]")) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -78,7 +79,7 @@ export function ContactForm() {
 
   return (
     <div ref={formWrapRef} className="relative">
-      <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-8">
+      <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-8 lg:space-y-5">
         <input
           type="text"
           name="_honeypot"
@@ -94,7 +95,7 @@ export function ContactForm() {
         />
 
         {/* Reference 3 Swiss underline fields */}
-        <div className="cf-line grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
+        <div data-panel-item className="cf-line grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
           <div className="space-y-0.5 sm:space-y-1">
             <label
               htmlFor="contact-name"
@@ -131,7 +132,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div className="cf-line space-y-0.5 sm:space-y-1">
+        <div data-panel-item className="cf-line space-y-0.5 sm:space-y-1">
           <label
             htmlFor="contact-subject"
             className="block font-body text-[11px] sm:text-xs font-medium text-black"
@@ -147,7 +148,7 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="cf-line space-y-0.5 sm:space-y-1">
+        <div data-panel-item className="cf-line space-y-0.5 sm:space-y-1">
           <label
             htmlFor="contact-message"
             className="block font-body text-[11px] sm:text-xs font-medium text-black"
@@ -160,11 +161,11 @@ export function ContactForm() {
             placeholder="Brief note on what you have in mind…"
             rows={2}
             required
-            className="resize-y min-h-[64px] sm:min-h-[88px] rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2 sm:py-2.5 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
+            className="resize-y min-h-[64px] sm:min-h-[88px] lg:min-h-[64px] rounded-none border-0 border-b border-black/25 bg-transparent px-0 py-2 sm:py-2.5 text-xs sm:text-base text-black placeholder:text-black/30 focus:border-black focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-none transition-colors duration-200"
           />
         </div>
 
-        <div className="cf-line pt-1 sm:pt-2">
+        <div data-panel-item className="cf-line pt-1 sm:pt-2">
           <button
             type="submit"
             disabled={isSubmitting}

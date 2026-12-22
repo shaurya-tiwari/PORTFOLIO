@@ -44,6 +44,7 @@ export function SkillsSection() {
     registerGsap();
     const section = sectionRef.current;
     if (!section || prefersReducedMotion()) return;
+    if (window.innerWidth >= 1024 && section.closest("[data-h-panel]")) return;
 
     const ctx = gsap.context(() => {
       const rows = section.querySelectorAll<HTMLElement>(".cap-row");
@@ -73,19 +74,16 @@ export function SkillsSection() {
     <section
       ref={sectionRef}
       id="skills"
-      style={{
-        background:
-          "linear-gradient(180deg, #ffffff 0%, #ffffff 68%, #e9eae3 100%)",
-      }}
-      className="relative w-full overflow-x-clip py-8 sm:py-12 md:py-20 scroll-mt-12"
+      className="panel-grad-skills relative w-full overflow-x-clip py-8 sm:py-12 lg:py-0 lg:h-full lg:flex lg:items-center scroll-mt-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-12 lg:px-16">
         <GsapHeading title="Tech Stack & Skills" className="mb-5 sm:mb-8 md:mb-10" />
 
         <div className="cap-grid grid grid-cols-2 lg:grid-cols-3 gap-x-4 sm:gap-x-10 gap-y-4 sm:gap-y-9">
           {CAPABILITIES.map((cap) => (
             <div
               key={cap.index}
+              data-panel-item
               className="cap-row group pt-2.5 sm:pt-4 border-t border-black/[0.14] hover:border-[#FB9C28] transition-colors duration-200"
             >
               <div className="flex items-baseline justify-between gap-1.5 mb-1 sm:mb-2">

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import { GSAP_EASE, gsap, prefersReducedMotion, registerGsap } from "@/lib/gsap";
 
-// ── Unified Swiss Section Heading (compact, clean, Contact-me rhythm) ─────
+// ── Unified Swiss Section Heading (clean solid typography, zero clutter) ─────
 export function GsapHeading({
   title,
   italicWord,
@@ -23,6 +23,8 @@ export function GsapHeading({
     registerGsap();
     const el = ref.current;
     if (!el || prefersReducedMotion()) return;
+    // On desktop horizontal panels, the single gallery controller triggers reveals
+    if (window.innerWidth >= 1024 && el.closest("[data-h-panel]")) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -67,6 +69,7 @@ export function GsapHeading({
     >
       <div className="overflow-hidden">
         <h2
+          data-panel-item
           className={`gh-line font-body font-bold tracking-[-0.04em] leading-[1.02] text-[1.6rem] sm:text-4xl md:text-[2.75rem] ${
             dark ? "text-white" : "text-black"
           }`}
@@ -77,6 +80,7 @@ export function GsapHeading({
       </div>
       {subtitle && (
         <p
+          data-panel-item
           className={`gh-sub mt-2 font-body text-xs sm:text-sm max-w-lg leading-relaxed ${
             dark ? "text-white/60" : "text-black/55"
           }`}
@@ -84,55 +88,6 @@ export function GsapHeading({
           {subtitle}
         </p>
       )}
-    </div>
-  );
-}
-
-// ── GSAP Parallax Depth Layer (smooth desktop scrub, safe static on mobile) ───
-export function ParallaxLayer({
-  children,
-  offset = 40,
-  desktopOnly = true,
-  className = "",
-}: {
-  children: React.ReactNode;
-  offset?: number;
-  desktopOnly?: boolean;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    registerGsap();
-    const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-
-    const mm = gsap.matchMedia();
-    const query = desktopOnly ? "(min-width: 1024px)" : "(min-width: 1px)";
-
-    mm.add(query, () => {
-      gsap.fromTo(
-        el,
-        { y: offset * 0.45 },
-        {
-          y: -offset * 0.65,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.7,
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
-  }, [offset, desktopOnly]);
-
-  return (
-    <div ref={ref} className={`will-change-transform ${className}`}>
-      {children}
     </div>
   );
 }
