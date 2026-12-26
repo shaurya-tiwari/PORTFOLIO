@@ -119,7 +119,10 @@ export const metadata: Metadata = {
 
   // ✅ Google Search Console verification
   verification: {
-    google: '_WsDpVy0BifMHZxGgf_p5cOv3jUtfdcD_B4mCh1jLMc',
+    google: [
+      '7wC7v_aymQwn-9NI0870Hby2yDrGfYT04vy3b_leO2U',
+      '_WsDpVy0BifMHZxGgf_p5cOv3jUtfdcD_B4mCh1jLMc',
+    ],
   },
 };
 
