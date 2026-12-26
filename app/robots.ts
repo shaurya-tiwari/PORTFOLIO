@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/_next/'],
       },
     ],
-    sitemap: 'https://www.shauryatiwari.me/sitemap.xml',
-    host: 'https://www.shauryatiwari.me',
+    sitemap: 'https://shauryatiwari.is-a.dev/sitemap.xml',
+    host: 'https://shauryatiwari.is-a.dev',
   };
 }

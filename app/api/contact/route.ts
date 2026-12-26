@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
   // ── Fallback: FormSubmit AJAX endpoint (unencoded email/hash + domain Origin/Referer)
   try {
     const reqOrigin =
-      req.headers.get("origin")?.trim() || "https://www.shauryatiwari.me";
+      req.headers.get("origin")?.trim() || "https://shauryatiwari.is-a.dev";
     const referer = req.headers.get("referer")?.trim() || `${reqOrigin}/`;
 
     const res = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {

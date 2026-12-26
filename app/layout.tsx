@@ -35,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-mono-code',
 });
 
-const BASE_URL = 'https://www.shauryatiwari.me';
+const BASE_URL = 'https://shauryatiwari.is-a.dev';
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
