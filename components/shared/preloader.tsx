@@ -1,23 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { prefersReducedMotion, registerGsap, ScrollTrigger } from "@/lib/gsap";
 import { useLoading } from "@/scripts/hooks/loading-context";
 
 const NEXT_IMAGE_WIDTHS = [256, 384, 640, 750, 828, 1080, 1200, 1920] as const;
-const MAX_PRELOAD_WAIT_MS = 4500;
-const MIN_DISPLAY_MS = 550;
+const MAX_PRELOAD_WAIT_MS = 1800;
+const MIN_DISPLAY_MS = 220;
 
 const STATIC_PORTFOLIO_ASSETS = [
-  { src: "/heroshauryaimage.png", targetCssWidth: (vw: number) => (vw < 768 ? vw * 1.6 : Math.min(vw * 0.75, 1100)) },
+  { src: "/shaurya-tiwari.png", targetCssWidth: (vw: number) => (vw < 768 ? vw * 1.6 : Math.min(vw * 0.75, 1100)) },
   { src: "/creator-illustration.webp", targetCssWidth: (vw: number) => (vw < 768 ? 140 : 220) },
-  { src: "/detective-ai-ss.png", targetCssWidth: (vw: number) => (vw < 768 ? vw * 0.62 : 440) },
-  { src: "/project1.webp", targetCssWidth: (vw: number) => (vw < 768 ? vw * 0.62 : 440) },
-  { src: "/pr1.webp", targetCssWidth: (vw: number) => (vw < 768 ? vw * 0.62 : 440) },
-  { src: "/ridesheild.webp", targetCssWidth: (vw: number) => (vw < 768 ? vw * 0.62 : 440) },
-  { src: "/tube.webp", targetCssWidth: (vw: number) => (vw < 768 ? vw * 0.62 : 440) },
 ] as const;
 
 function pickNextImageWidth(targetPx: number): number {
@@ -100,6 +95,8 @@ function waitForExistingImg(img: HTMLImageElement, timeoutMs = 3200): Promise<vo
 
 export const Preloader = () => {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHomeRoute = pathname === "/";
   const { isLoading, setIsLoading, isEntryComplete, setIsEntryComplete } = useLoading();
   const isLoadingRef = useRef(isLoading);
   isLoadingRef.current = isLoading;
@@ -131,20 +128,27 @@ export const Preloader = () => {
     return () => window.removeEventListener("pageshow", onPageShow);
   }, [setIsLoading, setIsEntryComplete]);
 
+  // Do not block non-home routes (/artworks, /articles) behind homepage asset curtain
+  useEffect(() => {
+    if (isHomeRoute) return;
+    setIsLoading(false);
+    setIsEntryComplete(true);
+  }, [isHomeRoute, setIsLoading, setIsEntryComplete]);
+
   // Trigger entry-complete reveal animations once curtain exit completes
   useEffect(() => {
-    if (isLoading || isEntryComplete) return;
-    const completeDelay = prefersReducedMotion() ? 120 : 780;
+    if (!isHomeRoute || isLoading || isEntryComplete) return;
+    const completeDelay = prefersReducedMotion() ? 80 : 420;
     const timer = window.setTimeout(() => {
       setIsEntryComplete(true);
       registerGsap();
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, completeDelay);
     return () => window.clearTimeout(timer);
-  }, [isLoading, isEntryComplete, setIsEntryComplete]);
+  }, [isHomeRoute, isLoading, isEntryComplete, setIsEntryComplete]);
 
   useEffect(() => {
-    if (!isLoadingRef.current) return;
+    if (!isHomeRoute || !isLoadingRef.current) return;
     let cancelled = false;
     const reduceMotion = prefersReducedMotion();
     const minHoldMs = reduceMotion ? 180 : MIN_DISPLAY_MS;
@@ -293,7 +297,9 @@ export const Preloader = () => {
         window.clearTimeout(timers[i]);
       }
     };
-  }, [router, setIsLoading]);
+  }, [isHomeRoute, router, setIsLoading]);
+
+  if (!isHomeRoute) return null;
 
   return (
     <AnimatePresence mode="wait">
@@ -307,9 +313,9 @@ export const Preloader = () => {
           exit={{
             y: "-100vh",
             transition: {
-              duration: 0.8,
+              duration: 0.45,
               ease: [0.76, 0, 0.24, 1],
-              delay: 0.08,
+              delay: 0.04,
             },
           }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
@@ -354,7 +360,7 @@ export const Preloader = () => {
               initial={{ d: "M0 0 L100 0 L100 100 L0 100 Z" }}
               exit={{
                 d: "M0 0 L100 0 L100 66 Q50 100 0 66 Z",
-                transition: { duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.1 },
+                transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1], delay: 0.04 },
               }}
             />
           </svg>

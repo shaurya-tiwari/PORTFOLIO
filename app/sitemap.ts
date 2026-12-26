@@ -1,17 +1,26 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
 
-const BASE_URL = 'https://shauryatiwari.is-a.dev';
+const BASE_URL = "https://shauryatiwari.is-a.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      // Only the root URL — Google ignores #hash fragment URLs (they are treated as the same page)
       url: BASE_URL,
-      // Fixed date — prevents unnecessary re-crawl churn on every build.
-      // Update this manually when you make real content changes.
-      lastModified: '2026-12-27',
-      changeFrequency: 'monthly',
-      priority: 1,
+      lastModified: "2026-12-27",
+      changeFrequency: "monthly",
+      priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/artworks`,
+      lastModified: "2026-12-27",
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/articles`,
+      lastModified: "2026-12-27",
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ];
 }

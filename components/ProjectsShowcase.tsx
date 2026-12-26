@@ -198,7 +198,11 @@ export function ProjectsShowcase({
         </aside>
 
         {/* ── RIGHT: Crisp White & Soft Sage Project About + Preview ── */}
-        <div className="relative flex-1 min-w-0 overflow-hidden rounded-[12px] sm:rounded-[18px] lg:rounded-[22px] border border-black/[0.07] bg-gradient-to-br from-white via-[#fcfcfa] to-[#eef4ea]/65 p-2.5 sm:p-5 md:p-6 lg:p-8 shadow-[0_10px_34px_-18px_rgba(0,0,0,0.08)]">
+        <div
+          role="tabpanel"
+          aria-label={active.title}
+          className="relative flex-1 min-w-0 overflow-hidden rounded-[12px] sm:rounded-[18px] lg:rounded-[22px] border border-black/[0.07] bg-gradient-to-br from-white via-[#fcfcfa] to-[#eef4ea]/65 p-2.5 sm:p-5 md:p-6 lg:p-8 shadow-[0_10px_34px_-18px_rgba(0,0,0,0.08)]"
+        >
           {/* Subtle light contour lines */}
           <svg
             aria-hidden="true"
@@ -285,7 +289,7 @@ export function ProjectsShowcase({
                 <Image
                   key={active.image}
                   src={active.image}
-                  alt={active.title}
+                  alt={`${active.title} — ${active.discipline ?? "Software engineering"} project by Shaurya Tiwari (${active.tags.slice(0, 4).join(", ")})`}
                   fill
                   loading="lazy"
                   sizes="(max-width: 768px) 62vw, 440px"

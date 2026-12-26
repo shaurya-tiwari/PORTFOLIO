@@ -1358,7 +1358,7 @@ export function Hero({
   }, [])
 
   return (
-    <div
+    <header
       ref={containerRef}
       className="relative w-full bg-white min-h-[100svh] md:min-h-screen"
       style={{ touchAction: "pan-y" }}
@@ -1436,8 +1436,8 @@ export function Hero({
           >
             <div ref={photoGyroRef} className="w-full will-change-transform">
               <Image
-                src="/heroshauryaimage.png"
-                alt="Shaurya Tiwari"
+                src="/shaurya-tiwari.png"
+                alt="Shaurya Tiwari - Software & AI/ML Engineer"
                 width={1536}
                 height={1024}
                 className="object-contain relative w-full h-auto translate-y-[80px] md:translate-y-0 scale-[1.08] md:scale-100 origin-bottom"
@@ -1461,6 +1461,11 @@ export function Hero({
         aria-hidden="true"
         className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-[#f4f3ef] z-[4]"
       />
-    </div>
+
+      {/* ── Subtle editorial H1 caption anchored at the bottom of the Hero frame ── */}
+      <h1 className="pointer-events-none select-none absolute bottom-3 sm:bottom-3.5 md:bottom-4 inset-x-0 z-[5] px-4 text-center font-code text-[9px] sm:text-[10px] md:text-[10.5px] uppercase tracking-[0.14em] text-black/55 [text-shadow:0_1px_6px_rgba(255,255,255,0.95)] leading-relaxed">
+        Shaurya Tiwari · AI &amp; Machine Learning, GenAI &amp; Full-Stack Engineer · Noida, Delhi NCR
+      </h1>
+    </header>
   )
 }

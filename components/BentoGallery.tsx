@@ -43,10 +43,12 @@ function cloudinaryLoader({ src, width, quality }: ImageLoaderProps): string {
 function Lightbox({
   images,
   index,
+  collectionName,
   onClose,
 }: {
   images: CloudinaryImage[];
   index: number;
+  collectionName?: string;
   onClose: () => void;
 }) {
   const [current, setCurrent] = useState(index);
@@ -85,14 +87,22 @@ function Lightbox({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-label={capitalize(img.display_name)}
     >
-      <button className="lb-close" onClick={onClose}>
+      <button
+        type="button"
+        aria-label="Close artwork lightbox"
+        className="lb-close"
+        onClick={onClose}
+      >
         ✕
       </button>
       <div className="lb-counter">
         {safeIndex + 1} / {images.length}
       </div>
       <button
+        type="button"
+        aria-label="Previous artwork"
         className="lb-nav lb-prev"
         onClick={(e) => {
           e.stopPropagation();
@@ -112,7 +122,11 @@ function Lightbox({
           key={img.secure_url}
           loader={cloudinaryLoader}
           src={img.secure_url}
-          alt={img.display_name}
+          alt={
+            collectionName
+              ? `${capitalize(img.display_name)} — ${collectionName} artwork by Shaurya Tiwari`
+              : `${capitalize(img.display_name)} — artwork by Shaurya Tiwari`
+          }
           width={img.width}
           height={img.height}
           className={`lb-img ${loaded ? "lb-img--loaded" : ""}`}
@@ -131,6 +145,8 @@ function Lightbox({
       </div>
 
       <button
+        type="button"
+        aria-label="Next artwork"
         className="lb-nav lb-next"
         onClick={(e) => {
           e.stopPropagation();
@@ -148,14 +164,21 @@ function Lightbox({
 // ──────────────────────────────────────────────────────────────────────────────
 function MasonryCard({
   image,
+  collectionName,
   onClick,
 }: {
   image: CloudinaryImage;
+  collectionName?: string;
   onClick: () => void;
 }) {
+  const altText = collectionName
+    ? `${capitalize(image.display_name)} — ${collectionName} artwork by Shaurya Tiwari`
+    : `${capitalize(image.display_name)} — artwork by Shaurya Tiwari`;
+
   return (
     <div className="masonry-item">
       <button
+        type="button"
         className="masonry-card"
         onClick={onClick}
         aria-label={`Open ${image.display_name}`}
@@ -164,7 +187,7 @@ function MasonryCard({
           key={image.secure_url}
           loader={cloudinaryLoader}
           src={image.secure_url}
-          alt={image.display_name}
+          alt={altText}
           width={image.width}
           height={image.height}
           sizes="(max-width: 640px) 190px, (max-width: 1024px) 340px, 420px"
@@ -192,7 +215,13 @@ function MasonryCard({
 // ──────────────────────────────────────────────────────────────────────────────
 // Main Gallery Component (Exported as BentoGallery for compatibility)
 // ──────────────────────────────────────────────────────────────────────────────
-export default function BentoGallery({ images }: { images: CloudinaryImage[] }) {
+export default function BentoGallery({
+  images,
+  collectionName,
+}: {
+  images: CloudinaryImage[];
+  collectionName?: string;
+}) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   if (images.length === 0) {
@@ -209,11 +238,12 @@ export default function BentoGallery({ images }: { images: CloudinaryImage[] }) 
 
   return (
     <>
-      <div className="masonry-grid" role="list">
+      <div className="masonry-grid">
         {images.map((img, i) => (
           <MasonryCard
             key={img.public_id}
             image={img}
+            collectionName={collectionName}
             onClick={() => setLightboxIndex(i)}
           />
         ))}
@@ -223,6 +253,7 @@ export default function BentoGallery({ images }: { images: CloudinaryImage[] }) 
         <Lightbox
           images={images}
           index={lightboxIndex}
+          collectionName={collectionName}
           onClose={() => setLightboxIndex(null)}
         />
       )}

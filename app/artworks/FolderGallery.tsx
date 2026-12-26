@@ -71,7 +71,7 @@ export default function FolderGallery({
       </div>
 
       {/* Responsive Masonry Gallery */}
-      <BentoGallery images={images} />
+      <BentoGallery images={images} collectionName={displayName} />
     </section>
   );
 }

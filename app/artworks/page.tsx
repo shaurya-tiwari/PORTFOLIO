@@ -12,17 +12,39 @@ import {
   toSectionId,
 } from "@/lib/cloudinary-types";
 
+const BASE_URL = "https://shauryatiwari.is-a.dev";
+
 // ──────────────────────────────────────────────────────────────────────────────
 // SEO
 // ──────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: "Artworks",
+  title: "Artworks & Graphite Sketches",
   description:
-    "A gallery of artworks, sketches, and digital art by Shaurya Tiwari — freestyles, Greek drawings, highly detailed, medium detailed, and paintings.",
+    "Original graphite portraits, charcoal drawings, Greek mythology sketches, and digital artworks by Shaurya Tiwari — AI/ML engineer and artist from Noida, India.",
+  alternates: {
+    canonical: "/artworks",
+  },
   openGraph: {
-    title: "Artworks — Shaurya Tiwari",
-    description: "Artworks and sketches by Shaurya Tiwari.",
+    title: "Artworks & Graphite Sketches — Shaurya Tiwari",
+    description:
+      "Gallery of graphite portraits, charcoal drawings, Greek mythology sketches, and digital art by Shaurya Tiwari.",
+    url: `${BASE_URL}/artworks`,
+    images: [
+      {
+        url: "/shaurya-tiwari-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Shaurya Tiwari Artworks & Graphite Sketches",
+      },
+    ],
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Artworks & Graphite Sketches — Shaurya Tiwari",
+    description:
+      "Gallery of graphite portraits, charcoal drawings, Greek mythology sketches, and digital art by Shaurya Tiwari.",
+    images: ["/shaurya-tiwari-og.jpg"],
   },
 };
 
@@ -307,26 +329,49 @@ export default async function ArtworksPage() {
     ? [...allFolders, ROOT_ARTWORKS_FOLDER]
     : allFolders;
 
-  return (
-    <ArtworksLayout folders={layoutFolders}>
-      {allFolders.map((folder, i) => (
-        <div key={folder} id={toSectionId(folder)}>
-          <Suspense fallback={<FolderSkeleton name={toDisplayName(folder)} />}>
-            <FolderData folder={folder} index={i} />
-          </Suspense>
-        </div>
-      ))}
+  const gallerySchema = {
+    "@context": "https://schema.org",
+    "@type": ["CollectionPage", "ImageGallery"],
+    "@id": `${BASE_URL}/artworks#gallery`,
+    name: "Artworks & Graphite Sketches — Shaurya Tiwari",
+    description:
+      "Curated studio archive of graphite portraits, charcoal drawings, Greek mythology sketches, and digital artworks by Shaurya Tiwari.",
+    url: `${BASE_URL}/artworks`,
+    isPartOf: {
+      "@id": `${BASE_URL}/#website`,
+    },
+    creator: {
+      "@id": `${BASE_URL}/#shaurya-tiwari`,
+    },
+    about: layoutFolders.map((folder) => toDisplayName(folder)),
+  };
 
-      {hasRootImages && (
-        <div key={ROOT_ARTWORKS_FOLDER} id={toSectionId(ROOT_ARTWORKS_FOLDER)}>
-          <FolderGallery
-            folder={ROOT_ARTWORKS_FOLDER}
-            displayName={toDisplayName(ROOT_ARTWORKS_FOLDER)}
-            images={supplemental.rootImages}
-            index={allFolders.length}
-          />
-        </div>
-      )}
-    </ArtworksLayout>
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }}
+      />
+      <ArtworksLayout folders={layoutFolders}>
+        {allFolders.map((folder, i) => (
+          <div key={folder} id={toSectionId(folder)}>
+            <Suspense fallback={<FolderSkeleton name={toDisplayName(folder)} />}>
+              <FolderData folder={folder} index={i} />
+            </Suspense>
+          </div>
+        ))}
+
+        {hasRootImages && (
+          <div key={ROOT_ARTWORKS_FOLDER} id={toSectionId(ROOT_ARTWORKS_FOLDER)}>
+            <FolderGallery
+              folder={ROOT_ARTWORKS_FOLDER}
+              displayName={toDisplayName(ROOT_ARTWORKS_FOLDER)}
+              images={supplemental.rootImages}
+              index={allFolders.length}
+            />
+          </div>
+        )}
+      </ArtworksLayout>
+    </>
   );
 }

@@ -56,6 +56,7 @@ export function Cursor() {
 
   return (
     <motion.div
+      aria-hidden="true"
       className="fixed top-0 left-0 w-8 h-8 rounded-full border border-primary/50 pointer-events-none z-[9999] mix-blend-difference flex items-center justify-center"
       style={{
         x: smoothX,

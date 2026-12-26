@@ -75,17 +75,20 @@ export function Navbar() {
                 />
               </Link>
             ) : (
-              <button
-                type="button"
-                onClick={() => handleNavClick(item.href)}
-                className="group relative inline-block bg-transparent border-none cursor-pointer py-1 text-[11px] sm:text-xs md:text-[13px] tracking-[0.01em] text-[#1a1a1a] hover:text-black active:translate-y-px transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4 rounded-sm"
+              <a
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(item.href);
+                }}
+                className="group relative inline-block py-1 text-[11px] sm:text-xs md:text-[13px] tracking-[0.01em] text-[#1a1a1a] hover:text-black active:translate-y-px transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FB9C28] focus-visible:outline-offset-4 rounded-sm"
               >
                 {item.name}
                 <span
                   aria-hidden="true"
                   className="block absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-[#FB9C28] transition-transform duration-200 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                 />
-              </button>
+              </a>
             )}
           </li>
         ))}

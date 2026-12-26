@@ -151,7 +151,7 @@ export default function ArtworksLayout({
           </div>
 
           <p className="art-hero-sub mt-3 sm:mt-4 font-editorial text-xl sm:text-2xl md:text-[1.75rem] tracking-[-0.02em] leading-[1.25] text-black/80 max-w-2xl">
-            Studies in{" "}
+            Pencil sketches &amp; studies in{" "}
             <Highlighter color="neon" delay={150}>
               graphite, charcoal
             </Highlighter>

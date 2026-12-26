@@ -41,25 +41,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    // 55 chars — under Google's ~60 char limit
-    default: 'Shaurya Tiwari — Software & AI/ML Engineer, Noida',
+    // 54 chars — under Google's ~60 char limit
+    default: 'Shaurya Tiwari — AI & Machine Learning Engineer, Noida',
     template: '%s | Shaurya Tiwari',
   },
 
-  // 150 chars — under Google's ~155 char limit
+  // 154 chars — under Google's ~155 char limit
   description:
-    'Portfolio of Shaurya Tiwari — Software Engineer & AI/ML Developer from Noida. Building RAG systems, deep learning models & full-stack apps with Next.js.',
-
-  keywords: [
-    'Shaurya Tiwari',
-    'Shaurya Tiwari portfolio',
-    'Shaurya Tiwari software engineer',
-    'Shaurya Tiwari AI ML engineer',
-    'Shaurya Tiwari full stack developer',
-    'Shaurya Tiwari GL Bajaj',
-    'Shaurya Tiwari Noida',
-    'Shaurya Tiwari DevOps',
-  ],
+    'Shaurya Tiwari — AI & Machine Learning (AI/ML), GenAI Engineer and Full-Stack Developer in Noida, Delhi NCR. Computer vision, RAG & graphite artworks.',
 
   authors: [
     { name: 'Shaurya Tiwari', url: BASE_URL },
@@ -82,17 +71,17 @@ export const metadata: Metadata = {
 
   // ✅ Open Graph — how it looks when shared on LinkedIn / WhatsApp / FB
   openGraph: {
-    title: 'Shaurya Tiwari — Software & AI/ML Engineer',
+    title: 'Shaurya Tiwari — AI & Machine Learning, GenAI & Full-Stack Engineer',
     description:
-      'Software Engineer & AI/ML Developer from Noida. RAG systems, deep learning models & production-grade full-stack apps.',
+      'AI & Machine Learning Engineer (AI/ML), GenAI Engineer and Full-Stack Developer from Noida, Delhi NCR. Computer vision, RAG workflows, production web products & sketches.',
     url: BASE_URL,
     siteName: 'Shaurya Tiwari Portfolio',
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/shaurya-tiwari-og.jpg',
         width: 1200,
         height: 630,
-        alt: 'Shaurya Tiwari Portfolio Preview',
+        alt: 'Shaurya Tiwari - AI & Machine Learning Engineer and Full-Stack Developer Portfolio',
       },
     ],
     locale: 'en_US',
@@ -102,22 +91,14 @@ export const metadata: Metadata = {
   // ✅ Twitter / X Card — how it looks when shared on X/Twitter
   twitter: {
     card: 'summary_large_image',
-    title: 'Shaurya Tiwari — Software & AI/ML Engineer',
+    title: 'Shaurya Tiwari — AI & Machine Learning, GenAI & Full-Stack Engineer',
     description:
-      'Software Engineer & AI/ML Developer from Noida. RAG systems, deep learning models & production-grade full-stack apps.',
+      'AI & Machine Learning Engineer, GenAI Engineer and Full-Stack Developer from Noida, Delhi NCR. Computer vision, RAG pipelines & scalable full-stack apps.',
     creator: '@Shauryatiwari77',
-    images: ['/og-image.jpg'],
+    images: ['/shaurya-tiwari-og.jpg'],
   },
 
-  // ✅ Canonical URL — single-page site so homepage canonical is correct here.
-  // ⚠️ If you add more pages (e.g. /blog, /projects/xyz), move canonical
-  // out of layout.tsx and set it per-page, otherwise all pages will claim
-  // to be the homepage and Google will ignore them.
-  alternates: {
-    canonical: BASE_URL,
-  },
-
-  // ✅ Google Search Console verification
+  // ✅ Google Search Console verification (canonical is defined per-page)
   verification: {
     google: [
       '7wC7v_aymQwn-9NI0870Hby2yDrGfYT04vy3b_leO2U',
@@ -131,13 +112,14 @@ export const metadata: Metadata = {
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${BASE_URL}/#shaurya-tiwari`,
   name: 'Shaurya Tiwari',
   url: BASE_URL,
   email: 'shauryatiwari120@gmail.com',
-  jobTitle: 'Software Engineer | AI/ML Engineer | Full-Stack Developer',
+  jobTitle: 'AI & Machine Learning Engineer | GenAI & Full-Stack Engineer',
   description:
-    'Software Engineer and AI/ML Engineer from Noida, India. Builds RAG pipelines, deep learning models, and full-stack applications. Also a Greek mythology sketch artist.',
-  image: `${BASE_URL}/heroshauryaimage.png`,
+    'AI & Machine Learning (AI/ML), GenAI Engineer and Full-Stack Developer in Noida, Delhi NCR, India. Builds YOLOv8/DeepSORT computer vision pipelines, FAISS/LangChain RAG systems, real-time Socket.io apps, and graphite artworks.',
+  image: `${BASE_URL}/shaurya-tiwari.png`,
   sameAs: [
     'https://github.com/shaurya-tiwari',
     'https://www.linkedin.com/in/shauryatiwari120/',
@@ -147,43 +129,49 @@ const personSchema = {
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Noida',
-    addressRegion: 'Uttar Pradesh',
+    addressRegion: 'Delhi NCR, Uttar Pradesh',
     addressCountry: 'IN',
   },
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    name: 'Artificial Intelligence and Machine Learning',
+  homeLocation: {
+    '@type': 'Place',
+    name: 'Noida, Delhi NCR, India',
   },
   knowsAbout: [
-    'Software Engineering',
-    'Machine Learning',
     'Artificial Intelligence',
-    'Deep Learning',
-    'RAG Pipelines',
-    'LLMs',
+    'Machine Learning',
     'Generative AI',
+    'Deep Learning',
     'Computer Vision',
+    'YOLOv8',
+    'DeepSORT',
+    'RAG Pipelines',
+    'LangChain',
+    'FAISS',
+    'LLMs',
     'Python',
-    'React.js',
     'Next.js',
+    'React.js',
     'Node.js',
-    'Full-Stack Development',
+    'FastAPI',
+    'Socket.io',
+    'Full-Stack Web Development',
+    'On-Page SEO',
     'DevOps',
     'Docker',
-    'FastAPI',
-    'LangChain',
+    'Graphite Sketching',
   ],
 };
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${BASE_URL}/#website`,
   name: 'Shaurya Tiwari Portfolio',
   url: BASE_URL,
-  description: 'Portfolio website of Shaurya Tiwari — Software Engineer, AI/ML Engineer, and Full-Stack Developer.',
-  author: {
-    '@type': 'Person',
-    name: 'Shaurya Tiwari',
+  description:
+    'Portfolio website of Shaurya Tiwari — AI & Machine Learning Engineer, GenAI Engineer, Full-Stack Developer, and graphite artist in Noida, Delhi NCR.',
+  publisher: {
+    '@id': `${BASE_URL}/#shaurya-tiwari`,
   },
 };
 
