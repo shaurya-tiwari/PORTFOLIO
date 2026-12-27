@@ -27,5 +27,4 @@ yarn-error.log*
 next-env.d.ts
 
 # graphify
-graphify-out/cache/
-graphify-out/cost.json
+graphify-out/
